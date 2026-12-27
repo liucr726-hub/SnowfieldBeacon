@@ -244,13 +244,43 @@ body.sideways{position:fixed;left:100%;top:0;width:var(--gw);height:var(--gh);tr
  .touch #controls{bottom:max(14px,env(safe-area-inset-bottom));--hand:56px;--depth:68px}
  .touch #hud #points{padding:4px 6px}
 }
+
+/* Small visible controller, broad invisible touch surface. */
+#steerArea{display:none}
+.touch.floating #steerArea{display:block;position:absolute;left:0;bottom:0;width:45%;height:60%;touch-action:none}
+.touch #controls{--hand:clamp(54px,16vmin,70px);bottom:max(calc(env(safe-area-inset-bottom) + 18px),clamp(32px,10vh,64px))}
+.touch.floating #controls{--depth:clamp(50px,15vh,62px);--reach:clamp(128px,18vw,156px)}
+.touch.floating #pad{margin:0 0 clamp(10px,4.2vh,32px) clamp(9px,3vw,38px);padding:0 4px;background:#133344a6;border:1.5px solid #fff9e6ac;box-shadow:0 3px 10px #1028393b;pointer-events:none}
+.touch.floating #pad::before{display:none}
+.touch.floating #pad.pressed{background:#102f40d9;border-color:#fff7de}
+.touch.floating #pad span{font-size:28px}
+.touch.floating #pad #knob{height:81%;transition:none}
+.touch.floating #knob::before{width:2px;box-shadow:5px 0 #95795985,-5px 0 #95795985}
+.touch.floating #pad[data-turn=right] span:last-child,.touch.floating #pad[data-turn=left] span:first-child{opacity:0}
+@media(orientation:portrait){
+ .touch.floating #steerArea{width:49%;height:41%}
+ .touch #controls{--hand:clamp(49px,15vw,68px);bottom:max(calc(env(safe-area-inset-bottom) + 16px),clamp(36px,7vh,68px))}
+ .touch.floating #controls{--depth:clamp(48px,14vw,61px);--reach:clamp(120px,36vw,152px)}
+ .touch.floating #pad{margin:0 0 11px 1.5vw}
+ .touch #meter{bottom:max(calc(env(safe-area-inset-bottom) + 122px),calc(clamp(36px,7vh,68px) + 108px))}
+ .touch.floating #meter{top:calc(var(--t) + 113px);left:var(--left);bottom:auto;transform:none;text-align:left;padding:5px 8px;min-width:96px;white-space:nowrap;font-size:10px}
+ .touch.floating #meter i{margin-top:2px}
+ .touch.floating #meter small{font-size:11px}
+ .touch.floating #meter b{font-size:17px}
+ .touch.floating #notice:not(:empty){top:max(calc(var(--t) + 178px),31%)}
+ .touch.floating #hud #points{max-width:48%}
+}
+@media(max-height:350px) and (orientation:landscape){
+ .touch #controls{--hand:51px;bottom:max(27px,calc(env(safe-area-inset-bottom) + 14px))}
+ .touch.floating #pad{margin-bottom:11px}
+}
 </style></head>
 <body><div id="world"></div><canvas id="poster"></canvas><div id="snow"></div><main id="page"></main>
 <section id="hud" hidden>
 <div id="top"><div><b id="chap"></b><small id="meters"></small><i><em id="progress"></em></i></div><div id="bag"></div><button id="pause" aria-label="暂停">Ⅱ</button></div>
 <div id="points"><b id="score"></b><small id="substat"></small></div><div id="goal"></div><div id="notice" role="status"></div>
 <div id="meter"><b id="speed"></b> km/h <i><em id="energy"></em></i><small id="stamina">体力</small><span id="aid" hidden>✚ 已备药</span></div>
-<div id="controls"><div id="pad"><span>‹</span><b id="knob"></b><span>›</span></div><div id="arrows"><button data-act="left">◀</button><button data-act="right">▶</button></div>
+<div id="steerArea" aria-hidden="true"></div><div id="controls"><div id="pad"><span>‹</span><b id="knob"></b><span>›</span></div><div id="arrows"><button data-act="left">◀</button><button data-act="right">▶</button></div>
 <div id="right"><button data-act="jump">跳跃</button><button data-act="brake">制动</button><button data-act="fast">加速</button></div></div>
 <div id="keytip">← → 转向　 S 制动　 Shift 加速　 空格 跳跃　 Esc 暂停</div><div id="flash"></div>
 </section>
@@ -2228,6 +2258,7 @@ function validateSave(data){
  requireField(typeof data.open==='boolean'&&data.pb&&data.prefs&&data.classic)
  for(let [k,x] of Object.entries(data.pb))requireField(/^[0-4]$/.test(k)&&whole(x?.stars,0,3)&&inRange(x.pts,0,1e8))
  const p=data.prefs
+ requireField(p.floating===undefined||typeof p.floating==="boolean")
  requireField(p.landscape===undefined||typeof p.landscape==='boolean')
  requireField(['auto','keyboard','touch'].includes(p.input)&&[p.pad,p.assist,p.sound].every(v=>typeof v==='boolean'))
  for(let [key,value] of Object.entries(data.classic)){
@@ -2507,7 +2538,14 @@ const arrow='<span aria-hidden="true">⟶</span>'
 function btn(id,label,hot=true){return '<button type="button" id="'+id+'" class="'+(hot?'hot':'soft')+'">'+label+(hot?arrow:'')+'</button>'}
 function bind(id,fn){if(el(id))el(id).onclick=fn}
 function vibe(ms){try{if(touch&&navigator.vibrate)navigator.vibrate(ms)}catch{}}
-function clearHands(){pointers.clear();padId=null;steer=0;el('knob').style.transform='';delete el('pad').dataset.turn;showHands()}
+function floats(){return prefs.pad&&prefs.floating!==false}
+function releasePad(){
+ padId=null;steer=0
+ el('knob').style.transform=''
+ el('pad').style.transform=''
+ delete el('pad').dataset.turn
+}
+function clearHands(){pointers.clear();releasePad();showHands()}
 function showHands(){
  document.querySelectorAll('[data-act]').forEach(b=>b.classList.toggle('pressed',down(b.dataset.act)))
  el('pad').classList.toggle('pressed',padId!==null)
@@ -2515,7 +2553,7 @@ function showHands(){
 function setScreen(k,html=''){
  closePark();endFilm();clearHands();screenMode=document.body.dataset.screen=k
  el('hud').hidden=k!=='play';page.hidden=k==='play';page.innerHTML=html;page.scrollTop=0
- document.body.classList.toggle('touch',touch);document.body.classList.toggle('buttons',!prefs.pad)
+ document.body.classList.toggle('touch',touch);document.body.classList.toggle('buttons',!prefs.pad);document.body.classList.toggle('floating',floats())
 }
 function frame(type,label,title,html,actions,back=home){
  setScreen(type,'<article><div class="row"><span class="eyebrow"><i></i>'+label+'</span><button class="leave" id="back" aria-label="返回">×</button></div><h2>'+title+'</h2><div class="copy">'+html+'</div><div class="actions">'+actions+'</div></article>')
@@ -2526,11 +2564,17 @@ function reset(){
  bind('yes',()=>{book=fresh();storeBook();render()});bind('cancel',home)
 }
 function modeLabel(){return '当前使用'+(touch?'触屏':'键盘')+(prefs.input==='auto'?' · 随按键或触摸切换':' · 已固定')}
-function controlHelp(){return touch?(prefs.pad?'左手拖动圆钮微调，按住两端快速转向，松手回正。':'左手按住左右键转向。')+'右手长按加速或制动，轻点跳跃。':'按 ← → 或 A、D 转向，S 或 ↓ 制动，Shift 或 ↑ 加速，空格跳跃，按 Esc 暂停。'}
+function controlHelp(){return touch?(floats()?'左下方任意处按下，左右拖动转向，松手回正。':prefs.pad?'左手拖动圆钮微调，按住两端快速转向，松手回正。':'左手按住左右键转向。')+'右手长按加速或制动，轻点跳跃。':'按 ← → 或 A、D 转向，S 或 ↓ 制动，Shift 或 ↑ 加速，空格跳跃，按 Esc 暂停。'}
 function settings(back){
  let help=controlHelp()
- frame('settings','滑行手册','操作设置','<p>'+help+'</p><div class="options">'+[['assist','转向辅助',prefs.assist?'开启':'关闭'],['pad','触屏转向',prefs.pad?'滑动条':'左右键'],['sound','风声与音乐',prefs.sound?'开启':'关闭']].map(([id,l,v])=>'<button id="opt-'+id+'">'+l+'<b>'+v+' ⇄</b></button>').join('')+'</div><small>滑行会自动前进。松开方向键后，辅助功能会微调路线，帮助你对准附近的目标。</small>',btn('ok','返回')+(document.fullscreenEnabled?btn('full',document.fullscreenElement?'退出全屏':'进入全屏',false):''),back)
- for(let id of ['assist','pad','sound'])bind('opt-'+id,()=>{prefs[id]=!prefs[id];save('prefs',prefs);settings(back)})
+ frame('settings','滑行手册','操作设置','<p>'+help+'</p><div class="options">'+[['assist','转向辅助',prefs.assist?'开启':'关闭'],['pad','触屏转向',floats()?'浮动摇杆':prefs.pad?'固定滑杆':'左右键'],['sound','风声与音乐',prefs.sound?'开启':'关闭']].map(([id,l,v])=>'<button id="opt-'+id+'">'+l+'<b>'+v+' ⇄</b></button>').join('')+'</div><small>滑行会自动前进。松开方向键后，辅助功能会微调路线，帮助你对准附近的目标。</small>',btn('ok','返回')+(document.fullscreenEnabled?btn('full',document.fullscreenElement?'退出全屏':'进入全屏',false):''),back)
+ bind('opt-pad',()=>{
+  if(floats())prefs.floating=false
+  else if(prefs.pad)prefs.pad=false
+  else{prefs.pad=true;prefs.floating=true}
+  save('prefs',prefs);settings(back)
+ })
+ for(let id of ['assist','sound'])bind('opt-'+id,()=>{prefs[id]=!prefs[id];save('prefs',prefs);settings(back)})
  const row=document.createElement('div')
  row.className='inputChoice';row.setAttribute('role','group');row.setAttribute('aria-label','操作方式')
  for(const [value,label] of [['auto','自动'],['keyboard','键盘'],['touch','触屏']]){
@@ -2687,34 +2731,49 @@ function certificate(){
 }
 const pad=el('pad')
 const knob=el('knob')
-let grab=0,span=1
+let grab=0,span=1,restX=0,restY=0,halfPad=0,halfHeight=0
+const across=e=>sideways?gameHeight-e.clientX:e.clientY
+const within=(n,min,max)=>Math.max(min,Math.min(max,n))
 function tilt(e){
  if(padId!==e.pointerId)return
- const offset=along(e)-grab,dead=5
- const amount=Math.max(0,Math.min(1,(Math.abs(offset)-dead)/(Math.min(span,56)-dead)))
- steer=Math.sign(offset)*amount
+ const x=along(e),dead=5,freePad=floats()
+ const travel=Math.min(span,freePad?42:56)
+ if(freePad){
+  // Slide the pivot along after full deflection. A reversal never requires
+  // retracing the entire swipe. Vertical movement has no steering effect.
+  grab=within(grab,x-travel,x+travel)
+  const cx=within(grab,halfPad+6,Math.max(restX,gameWidth*.45-halfPad))
+  const cy=within(across(e),gameHeight*.40+halfHeight,gameHeight-halfHeight-8)
+  pad.style.transform='translate3d('+(cx-restX)+'px,'+(cy-restY)+'px,0)'
+ }
+ const offset=x-grab,amount=within((Math.abs(offset)-dead)/(travel-dead),0,1)
+ steer=amount?Math.sign(offset)*amount:0
  pad.dataset.turn=steer===0?'':steer<0?'left':'right'
- knob.style.transform='translateX('+(steer*span).toFixed(2)+'px)'
+ knob.style.transform='translateX('+(freePad?offset:steer*span).toFixed(2)+'px)'
 }
-pad.onpointerdown=e=>{
- if(padId!==null||screenMode!=='play')return
+function grabPad(e){
+ if(padId!==null||screenMode!=='play'||!touch||!prefs.pad)return
  e.preventDefault()
- const r=pad.getBoundingClientRect(),mid=sideways?r.top+r.height/2:r.left+r.width/2
+ const r=pad.getBoundingClientRect()
+ restX=sideways?r.top+r.height/2:r.left+r.width/2
+ restY=sideways?gameHeight-r.left-r.width/2:r.top+r.height/2
+ halfPad=pad.offsetWidth/2;halfHeight=pad.offsetHeight/2
  const radius=knob.offsetWidth/2
- span=Math.max(15,pad.clientWidth/2-radius-5)
- // Grabbing the thumb anywhere inside the disk starts from neutral.
- // Track taps outside it steer immediately, including the two edge arrows.
- grab=Math.abs(along(e)-mid)<=Math.min(radius,span*.73)?along(e):mid
- padId=e.pointerId;pad.setPointerCapture(e.pointerId)
+ span=Math.max(15,pad.clientWidth/2-radius-4)
+ grab=floats()||Math.abs(along(e)-restX)<=Math.min(radius,span*.73)?along(e):restX
+ padId=e.pointerId;e.currentTarget.setPointerCapture(e.pointerId)
  showHands();tilt(e);vibe(8)
 }
-pad.onpointermove=tilt
+for(const node of [pad,el('steerArea')]){
+ node.onpointerdown=grabPad
+ node.onpointermove=tilt
+}
 for(let b of document.querySelectorAll('[data-act]')){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);pointers.set(e.pointerId,b.dataset.act);if(b.dataset.act==='jump')engine.jump();showHands();vibe(9)}
  b.onpointermove=e=>{const over=document.elementFromPoint(e.clientX,e.clientY),a=over?.dataset.act;if(pointers.has(e.pointerId)&&a&&b.parentNode===over.parentNode&&a!=='jump'&&b.dataset.act!=='jump'&&pointers.get(e.pointerId)!==a){pointers.set(e.pointerId,a);showHands()}}
 }
 function release(e){
- if(padId===e.pointerId){padId=null;steer=0;el('knob').style.transform='';delete el('pad').dataset.turn}
+ if(padId===e.pointerId)releasePad()
  pointers.delete(e.pointerId);showHands()
 }
 for(let name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,release,true)
