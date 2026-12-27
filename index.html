@@ -187,7 +187,7 @@ footer button{display:flex;align-items:center;gap:9px;font-size:15px;color:#fff5
 
 /* Native landscape is unchanged. Rotate the whole view only inside a tall phone window. */
 body.sideways{position:fixed;left:100%;top:0;width:var(--gw);height:var(--gh);transform-origin:0 0;transform:rotate(90deg)}
-.sideways #page{touch-action:pan-x pan-y}
+.sideways #page{touch-action:none}
 #flip[hidden],#opt-wide[hidden]{display:none!important}
 #flip{color:#923724;border:1px solid #9b412f63;background:#fff7e8bb;border-radius:7px;font-size:14px;min-height:39px;padding:0 11px}
 .phoneScreen #hud,.phoneScreen #hud *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -274,6 +274,348 @@ body.sideways{position:fixed;left:100%;top:0;width:var(--gw);height:var(--gh);tr
  .touch #controls{--hand:51px;bottom:max(27px,calc(env(safe-area-inset-bottom) + 14px))}
  .touch.floating #pad{margin-bottom:11px}
 }
+
+
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow:clip}
+body{position:fixed;inset:0;width:var(--gw,100%);height:var(--gh,100%)}
+body.sideways{right:auto;bottom:auto}
+#page{grid-template-columns:minmax(0,1fr);overflow-x:hidden;overflow-anchor:none}
+#page>article{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#page>article .copy,#page>article .actions,#page>article .row{min-width:0}
+#page>article .actions{flex-wrap:wrap}
+#page>article .copy img{max-width:100%;height:auto}
+body:is([data-screen=play],[data-screen=park],[data-screen=lab]) :is(#snow,#poster){display:none}
+[data-screen=park] #world,[data-screen=lab] #world{visibility:hidden}
+[data-screen=play] #hud{contain:layout paint;isolation:isolate;overflow:clip;touch-action:none}
+[data-screen=play] #world{overflow:clip;contain:strict;transform:translateZ(0);filter:none!important}
+[data-screen=play] #hud *{touch-action:none}
+#hud #controls{isolation:isolate}
+.touch #pad,.touch #knob{will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.touch.floating #pad{transform:translate3d(0,0,0)}
+.touch #pad span{transition:opacity .12s}
+.touch.floating #pad[data-turn=right] span:last-child,.touch.floating #pad[data-turn=left] span:first-child{opacity:.55}
+#hud.rush:before{animation:none;mask-image:none;opacity:.32;background:radial-gradient(ellipse,transparent 61%,#a9dffc66)}
+#hud #meter,#hud #points,#hud #top{font-variant-numeric:tabular-nums}
+#hud #goal,#hud #notice{max-width:88%;text-align:center}
+#hud #flash{box-shadow:inset 0 0 44px #bf4421}
+[data-screen=settings] #page .setupLine{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 12px}
+[data-screen=settings] #page .inputChoice{float:none;flex:1 1 235px;min-width:0;width:auto;margin:0;gap:3px}
+[data-screen=settings] #page .inputChoice button{min-width:0;padding:0 5px;white-space:nowrap}
+[data-screen=settings] #page .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+[data-screen=settings] #page .options button{display:flex;gap:3px;align-items:center;justify-content:space-between;padding:8px 12px;min-width:0;white-space:nowrap;font-size:15px}
+[data-screen=settings] #page .options button[hidden]{display:none!important}
+[data-screen=settings] #page .options b{font-size:14px}
+[data-screen=settings] #page .row{min-height:33px}
+[data-screen=settings] #page .copy>small{display:block}
+@media(max-width:510px){
+ [data-screen=settings] #page .options button{flex-direction:column;justify-content:center;min-height:57px;font-size:14px;line-height:1.3;padding:7px 2px}
+ [data-screen=settings] #page .options b{font-size:14px}
+ [data-screen=settings] #page .setupLine{flex-direction:column;align-items:stretch}
+ [data-screen=settings] #page .inputChoice{flex:none}
+}
+@media(max-height:550px) and (orientation:landscape){
+ [data-screen=settings] #page .options{grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:6px}
+ [data-screen=settings] #page .options button{flex-direction:column;justify-content:center;line-height:1.3;font-size:14px;padding:7px 3px}
+ [data-screen=settings] #page .options b{font-size:14px}
+ [data-screen=settings] #page article{width:min(94vw,840px);padding:6px 18px 10px}
+ [data-screen=settings] #page .row{margin:0 0 7px;min-height:31px}
+ [data-screen=settings] #page .row .leave{min-height:33px;height:33px}
+ [data-screen=settings] #page h2{font-size:23px;margin:1px 0 6px}
+ [data-screen=settings] #page .inputChoice button{min-height:34px}
+ [data-screen=settings] #page .setupLine{flex-direction:row}
+ [data-screen=settings] #page .inputChoice{flex:1 1 170px}
+ [data-screen=settings] #page .copy p{font-size:14px;margin:6px 0}
+ [data-screen=settings] #page .copy>small{font-size:13px;line-height:1.45}
+ [data-screen=settings] #page .actions{margin-top:5px}
+ [data-screen=settings] #page .actions button{min-height:39px}
+ [data-screen=settings] #page #currentMode{font-size:13px}
+}
+@media(max-height:354px) and (orientation:landscape){
+ [data-screen=settings] #page article .row{display:none}
+ [data-screen=settings] #page article{padding:7px 12px 9px}
+ [data-screen=settings] #page .options{grid-template-columns:repeat(auto-fit,minmax(87px,1fr))}
+ [data-screen=settings] #page .options b{font-size:13px}
+ [data-screen=settings] #page .copy p{font-size:13px;line-height:1.45}
+}
+@media(max-width:710px) and (orientation:landscape){
+ .touch #hud #goal{top:calc(var(--t) + 57px);max-width:45%;font-size:12px;letter-spacing:0}
+ .touch #hud #notice:not(:empty){top:37%;font-size:12px;max-width:60%;padding:5px 8px}
+}
+@media(max-width:375px) and (orientation:portrait){
+ #hud #top{gap:4px}#hud #top #bag{max-width:39%;white-space:normal}#hud #goal{top:calc(var(--t) + 67px)}
+}
+[data-screen=lab] #page{overflow-anchor:none;overscroll-behavior:contain;scroll-padding-block:12px}
+#desk,#desk .labGrid>*{min-width:0}
+#desk .labActions{position:static;margin-bottom:0}
+#desk .rail input{touch-action:none;user-select:none;-webkit-user-select:none}
+#desk .rail{touch-action:pan-y}
+#desk .labLine>div,#desk .labRecord span{min-width:0}
+#desk #hintLab{min-height:3.5em}
+#desk .labRecord span{overflow-wrap:anywhere}
+#desk .labMath{overflow-wrap:anywhere}
+#desk .labGrid{align-items:start}
+#desk .rig{width:100%}
+#desk .plotLab{width:100%}
+#desk .tuner{height:auto}
+#desk .labTop button{white-space:nowrap}
+#desk .labTop b{white-space:nowrap}
+#desk #labValues>div{white-space:nowrap}
+#desk #labValues{gap:3px}
+#desk .rail input{padding:0;box-sizing:border-box}
+@media(max-width:700px) and (orientation:portrait){
+ #desk .labActions{margin:12px 0 0}
+ #desk .labTop{gap:3px}
+ #desk .labTop b{font-size:17px}
+ #desk .labTop span{display:none}
+ #desk .labActions #skiLab{padding:0 4px}
+ #desk .labMath summary{min-height:42px}
+}
+@media(max-width:360px){
+ #desk .labActions{display:grid;grid-template-columns:1fr}
+ #desk .labActions .pair button{flex:1}
+ #desk #labValues b{font-size:19px}
+ #desk .baseline{gap:4px}
+ #desk #refDesc{font-size:11px}
+ #desk .plotLab{padding:13px}
+ #desk .labLine{font-size:13px}
+ #desk .labTop button{font-size:11px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ [data-screen=lab] #page{padding-left:max(2.4vw,env(safe-area-inset-left));padding-right:max(2.4vw,env(safe-area-inset-right))}
+ #desk .labTop{padding:0}
+ #desk .labTop button{min-height:38px}
+ #desk .labGrid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:10px}
+ #desk .rig{align-self:stretch}
+ #desk .tuner{flex:1;padding:0 4% 7px}
+ #desk .tuner .labLine:first-child button{min-height:32px}
+ #desk .rail{margin:0}
+ #desk .rail input{height:clamp(22px,7vh,33px)}
+ #desk .plotLab{align-self:stretch;gap:3px}
+ #desk .labActions{margin-top:6px;padding:5px 10px}
+ #desk #hintLab{font-size:12px;line-height:1.4;min-height:2.8em}
+ #desk #curves svg{height:clamp(72px,24vh,132px)}
+ #desk .labTop b{font-size:18px}
+ #desk .labActions #helpLab{display:none}
+ #desk .labActions .pair{flex:0 0 auto}
+ #desk .labActions #skiLab{flex:0 1 auto;height:40px;min-height:40px;padding:0 15px;font-size:15px}
+}
+@media(max-height:550px) and (max-width:645px) and (orientation:landscape){
+ #desk{font-size:13px}
+ #desk #hill{display:none}
+ #desk .labLine strong,#desk .rail span,#desk .rail b{font-size:13px}
+ #desk .plotLab{padding:9px}
+ #desk .pair button{font-size:12px;min-height:30px;min-width:54px;padding:0 7px}
+ #desk .tryLab{padding:0;border:none;margin-top:3px;gap:4px}
+ #desk .tryLab span{display:none}
+ #desk .tryLab button{min-height:30px;flex:1;font-size:12px;padding:0 2px}
+ #desk #labValues{font-size:11px;margin:0;line-height:1.35}
+ #desk #labValues b{font-size:17px}
+ #desk #curves{margin-top:-3px}
+ #desk #curves svg{overflow:visible}
+ #desk .units,#desk .keyLab,#desk #refDesc{font-size:10px}
+ #desk .baseline{padding-top:4px;line-height:1.4;font-size:12px;gap:3px}
+ #desk #pinLab{min-height:30px;padding:0 6px;font-size:12px}
+ #desk #hintLab{font-size:11px}
+ #desk .labActions{margin-top:5px;padding:4px 8px}
+}
+@media(max-width:480px) and (orientation:landscape){
+ #desk .labGrid{grid-template-columns:1fr}
+}
+
+@media(orientation:portrait) and (max-height:660px){
+ [data-screen=settings] #page article{padding:8px 14px 12px}
+ [data-screen=settings] #page .row{margin-bottom:6px;min-height:32px}
+ [data-screen=settings] #page h2{font-size:22px;margin:5px 0}
+ [data-screen=settings] #page .copy p{font-size:14px;line-height:1.55;margin:8px 0}
+ [data-screen=settings] #page .copy small{font-size:13px;line-height:1.45}
+ [data-screen=settings] #page .options{margin:9px 0}
+ [data-screen=settings] #page .actions{margin-top:8px;gap:5px}
+ [data-screen=settings] #page .actions button{min-width:0;min-height:42px;padding:0 14px}
+}
+@media(orientation:landscape) and (max-height:340px){
+ #desk #curves svg{height:66px}
+ #desk .labTop button{min-height:34px}
+ #desk .labActions #skiLab{height:36px;min-height:36px}
+ #desk .labActions{padding-block:2px}
+}
+
+[data-screen=lab] #page{justify-items:stretch;scrollbar-gutter:stable both-edges}
+#desk{width:100%;min-width:0}
+#desk .tuner{justify-content:flex-start;flex:none}
+#desk #labValues{display:grid;grid-template-columns:1.17fr 1fr 1fr}
+#desk #labValues>div:last-child{text-align:right}
+#desk #hintLab{min-height:3.5em;line-height:1.55}
+#desk #hill,#desk #curves{contain:layout}
+#desk .rail input{touch-action:none;outline-offset:1px}
+@media(max-width:940px){[data-screen=lab] #page{scrollbar-gutter:auto}}
+@media(orientation:landscape) and (max-height:550px){
+ #desk #hintLab{line-height:1.4;min-height:2.85em}
+}
+@media(orientation:landscape) and (max-width:620px){
+ #desk #hintLab{min-height:4.25em}
+}
+
+@media(orientation:landscape) and (min-height:551px) and (max-height:760px) and (min-width:720px){
+ #desk{max-width:min(1060px,154vh)}
+ #desk .labTop{padding:5px 0}
+ #desk .labTop b{font-size:22px}
+ #desk .labTop button{min-height:37px}
+ #desk .plotLab{gap:7px;padding:15px 20px}
+ #desk .rig .tuner{padding:0 5% 10px}
+ #desk .rail{margin:2px 0}
+ #desk .rail input{height:clamp(23px,4vh,30px)}
+ #desk .tryLab{margin-top:5px;padding-top:5px}
+ #desk .baseline{padding-top:6px}
+ #desk .labActions{margin-top:9px;padding:6px 14px}
+ #desk #skiLab{min-height:44px}
+ #desk #hill svg{height:clamp(94px,20vh,150px);object-fit:cover}
+ #desk #curves svg{height:min(29vh,196px)}
+}
+
+
+#mapChallenge{gap:7px}
+#mapChallenge svg{flex:none}
+#hero .startrow{white-space:nowrap}
+@media(max-width:850px){
+ #hero .startrow button{min-width:0;padding:0 14px;gap:6px;font-size:15px}
+ #hero .startrow{gap:8px}
+}
+@media(max-width:540px){
+ #hero .startrow{width:86vw;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ #hero #start{grid-column:1/-1}
+ #hero .startrow button{padding:0 5px;min-height:44px}
+}
+@media(orientation:landscape) and (max-width:540px){
+ #hero .startrow{display:flex;gap:6px}
+ #hero .startrow button{padding:0 8px;font-size:13px;letter-spacing:0}
+}
+body:is([data-screen=archive],[data-screen=reading],[data-screen=museum]) :is(#poster,#snow,#world){display:none}
+body:is([data-screen=archive],[data-screen=reading]) #page{display:block;padding:0 var(--left) var(--b);background:#eee8d9}
+.shelf{max-width:1100px;width:100%;margin:auto}
+.museumBar,.shelfNav,.modes,.turns{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.museumBar{min-height:62px;font-size:15px}
+.museumBar>b{font-size:20px;letter-spacing:.08em}
+.museumBar button,.turns button,.shelfNav button{font-size:14px;color:#953822}
+.museumBar span,.shelfNav small{font-size:13px;color:#55645e}
+.mast{position:relative;background:#eee6cf;overflow:hidden;border:1px solid #d6c8a8;isolation:isolate}
+.mast canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:80% center;z-index:-2}
+.mast:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#f5ecd8 0%,#f5ecd8f5 22%,#f5ecd899 47%,transparent 68%);z-index:-1}
+.mast>div{padding:clamp(20px,4vw,46px)}
+.mast small,.essay>small{font-weight:bold;letter-spacing:.13em;color:#983f2a}
+.mast h2,.essay h2{font:700 clamp(31px,5vw,61px)/1.16 var(--serif);letter-spacing:.04em;margin:18px 0}
+.mast p{max-width:52%;line-height:1.8;font-size:16px;font-weight:600}
+.modes{justify-content:flex-start;margin-top:22px}
+.modes .soft{background:#f9f4e5dc}
+.shelfNav{margin:16px 0 6px;gap:18px;flex-wrap:wrap}
+.shelfNav strong{margin-right:auto;font:700 24px var(--serif)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.items button{display:flex;align-items:center;gap:18px;border-top:1px solid #baab8f;padding:17px 10px 17px 4px;text-align:left}
+.items button:hover,.items .here{background:#e4dbc7}
+.items button i{font:italic 24px Georgia;color:#a33f2b}
+.items button em{font-style:normal;font-size:13px;color:#8a402e;margin-left:auto;flex:none}
+.items button b{font-size:17px}
+.items button small{display:block;font-size:14px;margin-top:6px;color:#526364;font-weight:400}
+.credit{font-size:13px;border-top:1px solid #baab8f;padding:16px 0;color:#526364;line-height:1.75}
+.readingGrid{display:grid;grid-template-columns:28% 1fr;gap:28px;align-items:start}
+.readingGrid .items{grid-template-columns:100%;align-self:start}
+.readingGrid .items button{gap:10px}
+.essay{padding:clamp(20px,4vw,42px);background:#faf6eb;line-height:1.8;overflow-wrap:anywhere}
+.essay h2{font-size:clamp(30px,4vw,46px);margin:12px 0}
+.essay h3{font:700 clamp(22px,2.4vw,32px)/1.5 var(--serif);margin:14px 0}
+.essay p{margin:0 0 1em;text-align:justify;line-height:1.95;font-size:16px}
+.docDate{color:#955138;font-size:14px;padding-bottom:10px;border-bottom:1px solid #cdbd9e}
+.objectNote{background:#ede6d3;padding:13px 18px;font-size:14px;border-left:3px solid #ae553a}
+.objectNote b,.footRefs b{display:block;color:#953822}
+.footRefs{font-size:14px;margin-top:20px}
+.footRefs a{display:block;text-decoration:none;margin:8px 0;line-height:1.6;color:#244f58}
+.footRefs a:hover{text-decoration:underline}
+.footRefs a small{display:block;color:#646f69;font-size:12px}
+.turns{padding-top:5px;border-top:1px solid #ddcdb2;margin-top:20px}
+[data-screen=museum] #page{padding:0;overflow:hidden;display:block;background:#172f34}
+#hall,#room,#overlay{position:absolute;inset:0}
+#hall{color:#fff6e5;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#room,#modelView,#hall canvas,#moveZone,#walkStick{touch-action:none;-webkit-touch-callout:none}
+#hall canvas{display:block;width:100%;height:100%;cursor:grab}
+#hall canvas:active{cursor:grabbing}
+#hallTop{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:9px;padding:max(12px,env(safe-area-inset-top)) var(--right) 27px var(--left);pointer-events:none;background:linear-gradient(#0b141cb3,transparent)}
+#hallTop button,#inspectCase,.lens button{pointer-events:auto;border:1px solid #f9e0ac70;background:#132b31df;border-radius:4px;min-height:42px;padding:0 15px;color:#fff5df;font-size:15px}
+#hallTop #exitHall{margin-right:auto}
+#galleryName{position:absolute;left:50%;transform:translateX(-50%);font:700 19px var(--serif);letter-spacing:.1em;text-shadow:0 1px 4px #000}
+#crossHair{position:absolute;top:50%;left:50%;width:7px;height:7px;border:1px solid #fff9d7;border-radius:50%;background:#fffb;pointer-events:none;box-shadow:0 0 4px #13242a}
+#hallFoot{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;white-space:nowrap}
+#inspectCase{background:#973821f5;box-shadow:0 3px 14px #1116;min-height:46px;padding:0 19px}
+#moveHint{margin:7px auto 0;color:#fff8e7;font-size:13px;padding:6px 12px;background:#11252ad4;border-radius:3px}
+#moveZone{display:none;position:absolute;left:0;bottom:0;width:42%;height:52%}
+.withPad #moveZone{display:block}
+#walkStick{position:absolute;bottom:max(26px,env(safe-area-inset-bottom));left:max(6vw,env(safe-area-inset-left));width:98px;height:98px;display:grid;place-items:center;border:1px solid #fff4d2ac;background:#123239a6;border-radius:50%;box-shadow:0 3px 10px #0003}
+#walkStick i{width:40px;height:40px;border:3px solid #fffbef;border-radius:50%;background:#e5cea1}
+.moving #walkStick i{background:#f9c371}
+#hall.covered>:is(#hallTop,#hallFoot,#moveZone,#crossHair){display:none}
+#overlay{display:grid;place-items:center;background:#08181c9c;color:#19343b;padding:max(12px,env(safe-area-inset-top)) max(3vw,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(3vw,env(safe-area-inset-left));grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.guide,#displayCase{width:min(1040px,100%);max-height:100%;background:#f7f0df;color:#152f36;box-shadow:0 14px 55px #0e151b69;border-top:4px solid #a13a24}
+.guide{overflow:auto;padding:0 20px 10px}
+.guide .museumBar{position:sticky;top:0;background:#f7f0df}
+#displayCase{height:min(720px,100%);display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+#displayCase .museumBar{grid-column:1/-1;padding:0 20px;border-bottom:1px solid #c0b592}
+#infoPane{min-height:0;overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,32px);user-select:text;-webkit-user-select:text}
+#viewPlace{background:#1b3238;color:#fbe7ba;position:relative;overflow:hidden}
+#viewPlace small{position:absolute;top:12px;left:14px;pointer-events:none;color:#ffefcb}
+#modelView{position:absolute;inset:0}
+.lens{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:6px;justify-content:center}
+.lens button{min-width:42px;padding:0 10px;font-size:14px}
+@media(max-height:550px){
+ .mast>div{padding:18px 26px}.mast h2{font-size:36px;margin:10px 0}.mast p{font-size:14px}
+ .modes{margin-top:12px}.modes button{min-height:42px;padding:0 15px}
+ .museumBar{min-height:45px}.museumBar>b{font-size:17px}
+ .shelfNav{margin-top:5px}.items button{padding:9px 5px;gap:10px}
+ .items button b{font-size:15px}.items button small{font-size:12px}
+ .essay p{font-size:15px;line-height:1.72}
+ .lens{bottom:5px}.lens button{min-height:36px}
+ #hallFoot{bottom:max(10px,env(safe-area-inset-bottom))}
+ #inspectCase{min-height:40px}
+ #walkStick{width:88px;height:88px}
+}
+@media(max-width:800px){
+ .readingGrid{grid-template-columns:100%}.readingGrid .items{display:none}
+ #galleryName{display:none}
+ #hallTop button{min-height:39px;padding:0 10px;font-size:13px}
+ #moveHint{font-size:11px}
+ .items{gap:0 15px}
+ .mast p{max-width:65%}
+}
+@media(max-width:560px){
+ .shelf .items,.guide .items{grid-template-columns:100%}
+ .museumBar{min-height:50px;gap:5px}.museumBar>b{font-size:16px}.museumBar button,.museumBar span{font-size:12px}
+ .shelfNav{gap:10px}.shelfNav strong{font-size:18px}.shelfNav small{display:none}
+ .shelfNav button{font-size:12px}
+ .mast>div{padding:18px 13px}.mast small{font-size:12px}.mast h2{font-size:29px}
+ .mast p{max-width:87%;font-size:14px}
+ .mast:after{background:linear-gradient(100deg,#f6f0dff5,#f6f0df97 60%,transparent)}
+ .modes button{padding:0 10px;font-size:14px;min-height:43px}
+ #displayCase{grid-template-columns:100%;grid-template-rows:auto minmax(126px,36%) minmax(0,1fr)}
+ #displayCase .museumBar{padding:0 10px}
+ #viewPlace small{font-size:11px;top:6px;left:9px}
+ .lens{flex-direction:column;left:auto;top:6px;bottom:auto;right:6px}
+ .lens button{min-width:34px;min-height:34px;padding:0 5px;font-size:12px}
+ #hallFoot{left:auto;right:4vw;transform:none;bottom:25px}
+ #inspectCase{font-size:13px;min-height:42px;padding:0 8px}
+ #moveHint{max-width:52vw;white-space:normal}
+ #walkStick{width:84px;height:84px}
+ #hallTop{gap:4px}#hallTop button{padding:0 8px}
+}
+
+.items button em{background:none;height:auto;display:inline-block}
+#inspectCase[data-far="0"]+#moveHint{display:none}
+#hallTop button,#inspectCase{touch-action:none}
+@media(max-height:460px){#inspectCase{font-size:13px;padding:0 12px}}
+
+@media(max-height:520px) and (min-width:500px){
+ #hallFoot.near{left:auto;right:var(--right);transform:none;bottom:max(18px,env(safe-area-inset-bottom))}
+ #hallFoot.near #inspectCase{font-size:0;min-width:94px;min-height:44px}
+ #hallFoot.near #inspectCase:after{content:'查看展品';font-size:14px}
+ .guide .items button{padding-block:5px;min-height:46px}
+ .guide .items button small{margin-top:2px}
+}
 </style></head>
 <body><div id="world"></div><canvas id="poster"></canvas><div id="snow"></div><main id="page"></main>
 <section id="hud" hidden>
@@ -295,7 +637,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
 <script>'use strict'
 const resortSkin="*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}.parkRoot,.arena{margin:0;width:100%;height:100%;overflow:hidden;background:#3978ac;color:white;user-select:none;touch-action:none;font-family:Arial,\"Microsoft YaHei\",sans-serif}button{font:inherit;font-weight:700;cursor:pointer;color:inherit;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:filter .15s,background .15s,scale .15s}button:hover{filter:brightness(1.15);scale:1.05}button:active{scale:.96}button:focus-visible{outline:3px solid #ffd46c;outline-offset:4px}svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}#world,#shade,#hud,#dialog,#flash,#error{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;cursor:grab}.arena:not([data-state=menu]) canvas{cursor:default}#shade{pointer-events:none;background:linear-gradient(100deg,#032b5a92,transparent 53%),linear-gradient(0deg,#082a544a,transparent 25%)}header{position:fixed;top:4.5vh;left:4.2vw;right:4.2vw;display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}.brand{font-size:clamp(19px,1.6vw,29px);font-weight:900;letter-spacing:.16em;display:flex;align-items:center;gap:.55em;text-shadow:0 3px 8px #0b385640}.brand svg{width:2.35em;height:1.65em}.tools{display:flex;gap:10px;pointer-events:auto}.tools button,#closeBtn,.touch button{border-radius:50%;width:46px;height:46px;background:#072c5082;border:1px solid #e1faff6b;backdrop-filter:blur(12px)}.tools button:hover,.touch button:active{background:#113e6fdd}#menu{position:absolute;top:51.5%;left:8%;width:clamp(310px,min(36.5vw,69vh),740px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2.4vh,28px)}h1{width:100%;margin:0 0 1.7vh -2.5%;pointer-events:none}#word{display:block;fill:white;stroke:none;width:100%;height:auto;filter:drop-shadow(0 .024em #bedcfb) drop-shadow(0 6px 1px #0b396777) drop-shadow(0 8px 16px #0224493d)}.pick,.primary{display:flex;align-items:center;justify-content:center;gap:.6em;width:max(77%,304px);border-radius:9px;transform:skew(-9deg);font-size:clamp(16px,1.3vw,24px)}.pick{background:#092b50bb;border:1px solid #e8faff85;height:clamp(48px,6.8vh,74px);gap:0;backdrop-filter:blur(12px)}.pick>*{transform:skew(9deg)}.pick button{height:100%;width:13%;flex-shrink:0}.pick i{width:10px;height:10px;border:2px solid white;transform:rotate(45deg);border-width:0 0 2px 2px}#next i{transform:rotate(225deg)}#route{flex:auto;display:flex;align-items:center;justify-content:center;gap:.55em;white-space:nowrap}#route svg{color:#ffd777;width:1.25em}#level{font-size:.8em;letter-spacing:.05em;color:#93f8df}#meters{font-weight:bold;font-style:italic;color:#d7edff;font-size:.85em;border-left:1px solid #ffffff5c;padding-left:.68em}.primary{background:linear-gradient(110deg,#ff7132,#fc411c);box-shadow:0 5px #bc321d,0 10px 25px #66240440,inset 0 1px #ffc282;height:clamp(60px,9vh,98px);font-size:clamp(20px,1.72vw,33px);font-weight:900;letter-spacing:.11em}.primary svg{width:1em;height:1em}.best,#tips,.loot{display:flex;gap:10px;align-items:center;text-shadow:0 2px 6px #00254ca6;font-size:15px;font-weight:bold}.best{margin:1.2vh 0 0 0;width:max(77%,304px);justify-content:center}.best strong{font-size:19px;font-style:italic}.best svg{width:19px;color:#ffdd89}#tips{position:fixed;right:4.2vw;bottom:5vh;gap:23px;color:#123761;text-shadow:0 1px 3px #fff8}kbd{display:inline-block;border:1.5px solid currentColor;border-bottom-width:3px;border-radius:6px;min-width:28px;line-height:25px;padding:0 5px;text-align:center;margin-right:3px;font:700 14px/26px Arial,sans-serif}.arena:not([data-mode=\"0\"]) #tips{color:#fff;text-shadow:0 2px 5px #001b3c}#hud,#stop,[hidden],.arena:not([data-state=menu]) :is(#menu,#tips,.brand,#guide){display:none!important}.arena:not([data-state=menu]) header{justify-content:flex-end}.arena:not([data-state=menu]) :is(#hud,#stop){display:flex!important}.arena:not([data-state=menu]) #shade{background:linear-gradient(#0c2f5485,transparent 24%,transparent 74%,#09254982)}\n#hud{pointer-events:none;text-shadow:0 2px 5px #05295180;font-weight:800}.score,.progress,.speed,.loot,#toast{position:absolute}.score{top:4%;left:4%}.score strong,.speed b{display:block;font:italic 900 clamp(30px,4.2vw,70px)/1.08 Arial;letter-spacing:-.045em}#hearts{font-size:24px;color:#ff613e;letter-spacing:.14em;-webkit-text-stroke:1px #fff}.progress{top:4.7%;left:50%;transform:translateX(-50%);width:26vw;text-align:center}.progress>div,#tank{height:7px;background:#062e54a0;border-radius:9px;overflow:hidden;margin:9px auto}.progress i,#tank i{display:block;height:100%;background:white;border-radius:8px}#tank i{background:#ff7840}.speed{bottom:6%;right:4%;min-width:152px;text-align:right}.speed b{display:inline;font-size:44px}.loot{bottom:7%;left:4%;font-size:24px}.loot svg{color:#5df6ff;filter:drop-shadow(0 1px 3px #00558e)}.loot em{color:#ffea93;font-size:18px}#toast{top:26%;width:100%;text-align:center;opacity:0;font-size:clamp(23px,2.3vw,41px);font-style:italic}#toast.show{animation:float .99s ease-out}@keyframes float{0%{opacity:0;transform:translateY(12px) scale(.7)}17%,60%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-24px)}}#flash{box-shadow:inset 0 0 120px #ff341a;opacity:0}#dialog,#error{z-index:5;display:grid;place-items:center;background:#03193479;backdrop-filter:blur(8px);padding:16px}.card{width:min(416px,94vw);max-height:95vh;overflow:auto;touch-action:pan-y;padding:32px;border-radius:22px;background:linear-gradient(145deg,#153e64fa,#081d36);border:1px solid #adddfe63;text-align:center;position:relative;box-shadow:0 25px 90px #03162dab}.card h2{font-size:28px;font-style:italic;margin:0 0 19px}.card .primary{margin:22px auto 20px;width:96%;height:56px;font-size:19px}#closeBtn{position:absolute;top:15px;right:15px;width:34px;height:34px}#closeBtn svg{width:18px}.card p{font-size:15px;line-height:1.65;color:#c6e2f9;margin:9px 0;text-align:left}.card p b{color:white}.card strong{color:#ffe49a;font-size:24px}.card #again,.card #home{font-size:15px;padding:6px 13px}.touch{display:none}\n@media(pointer:coarse),(max-width:800px){.touch{display:flex;position:fixed;bottom:4%;left:4%;width:92%;gap:10px;pointer-events:auto}.touch button{width:62px;height:62px}.touch button:nth-child(3){margin-left:auto}.speed,.loot{bottom:calc(6% + 66px)}#tips{display:none}}\n@media(max-aspect-ratio:1/1){.brand{font-size:18px}.tools{gap:6px}.tools button{width:37px;height:37px}.tools svg{width:20px}header{top:3vh}#menu{top:13%;left:6%;width:88%;height:82%;transform:none;gap:13px}h1{width:min(72%,37vh);margin-bottom:auto}.pick,.primary,.best{width:min(100%,405px);align-self:center}.pick{height:46px}.primary{height:57px}.best{margin-top:7px}#shade{background:linear-gradient(#00305f61,transparent 45%,#092d5c63)}.score{top:3%}.progress{width:28vw;top:10%;font-size:13px}.speed b{font-size:34px}.speed{min-width:110px}.loot{gap:5px}.loot em{font-size:15px}#hearts{font-size:19px}.touch button{width:56px;height:56px}}\n@media(max-height:590px) and (orientation:landscape){#menu{width:44vw;left:6%;gap:10px;top:55%}h1{width:75%;margin-bottom:0}.pick,.primary{height:44px;width:265px;font-size:16px}.best{width:265px;margin:2px 0}.tools button{width:38px;height:38px}.brand{font-size:16px}.touch button{width:50px;height:50px}.speed,.loot{bottom:21%}.speed b{font-size:30px}#tips{display:none}.card{padding:17px}.card p{margin:4px 0}.card .primary{height:42px;margin:10px auto}}\n#hud:after{content:\"\";position:absolute;inset:0;background:radial-gradient(ellipse,#0000 48%,#36caff3b 100%);opacity:0;transition:opacity .35s;pointer-events:none}\n.arena.boost #hud:after{opacity:1}\n@media(max-height:590px) and (orientation:landscape){.card{padding:12px 23px}.card h2{font-size:22px;margin-bottom:6px}.card p{font-size:14px;line-height:1.45}.card strong{font-size:20px}.card .primary{height:39px;margin:7px auto}.pick{height:38px}.best{font-size:14px}.speed b{font-size:25px}}\n@media(max-width:360px){#route{gap:.34em}.pick{font-size:15px}.tools button{width:33px;height:33px}.touch button{width:50px;height:50px}}\n@media(max-height:740px) and (orientation:portrait){#menu{height:83%;top:12%;gap:9px}h1{width:35vh}.pick{height:39px}.primary{height:44px}.best{margin-top:4px}}\n@media(prefers-reduced-motion:reduce){*{transition:none!important}}\n\n#menu{width:min(39vw,62vh,680px);gap:1.7vh;top:52%;min-width:322px}\nh1{width:98%;margin-bottom:0}\n#edition{align-items:center;display:flex;gap:12px;font-size:clamp(14px,1.15vw,21px);letter-spacing:.14em;font-weight:800;text-shadow:0 2px 7px #092849}\n#edition i{width:22px;height:3px;background:#ff632f;transform:skew(-26deg)}\n#trail{font:italic bold .91em Arial,\"Microsoft YaHei\";letter-spacing:.06em}\n#types,.pick,#go,.best{width:min(95%,max(345px,83%))}\n#types{display:flex;gap:1px;background:#0c3156c9;border-radius:8px;overflow:hidden;margin-top:1vh;transform:skew(-9deg)}\n#types button{height:clamp(38px,5.3vh,60px);flex:1;font-size:clamp(14px,1.06vw,19px);color:#e6faff}\n#types button[aria-pressed=true],.action[aria-pressed=true]{color:#103967;background:#f1fbff}\n#types button:hover{scale:1;background:#56bada80;color:white}\n.pick{height:clamp(43px,6.5vh,75px)}#go{height:clamp(50px,8vh,86px)}\n.pick button:disabled{opacity:.25;cursor:default}\n#lab,#book,#quality{width:auto;border-radius:30px;padding:0 17px;font-size:14px;gap:7px}\n#lab svg,#book svg{width:18px}\n.arena:not([data-state=menu]) :is(#lab,#book,#quality),.arena[data-state=guide] #hud,.arena[data-state=replay] header,.arena[data-state=replay] #hud,.arena:not([data-state=replay]) #cinema{display:none!important}\n#cinema{position:fixed;inset:0;pointer-events:none;display:flex;align-items:flex-start;justify-content:space-between;padding:5vh 4vw}\n#cinema>*{padding:10px 20px;background:#071e38b8;border-radius:20px;font-weight:bold;pointer-events:auto}\n#surface,#mission{position:absolute;padding:.56em .96em;border-radius:6px;letter-spacing:.04em;font-size:clamp(13px,1.1vw,20px);background:#082c53ce;color:#fff;white-space:nowrap;left:50%;transform:translateX(-50%)}\n#mission{top:13.5%;background:#063966ed;border-bottom:3px solid #43e8d9}\n#mission.warn{background:#913308ed;border-color:#ffb349}#mission:empty{display:none}\n#surface{bottom:5%;font-size:14px}#toast{top:23%}\n#dialog{touch-action:pan-y}\n.card{width:min(508px,94vw);padding:26px 30px;max-height:94dvh;overscroll-behavior:contain;scrollbar-color:#5592bf #143450;scrollbar-width:thin}\n.card h2{font-size:25px;margin-bottom:12px}\n.card p{font-size:14px;line-height:1.62;margin:7px 0}\n.card .primary{height:47px;margin:16px auto 11px;font-size:18px}\n.card .pts{display:block;font:italic 900 33px/1.35 Arial,\"Microsoft YaHei\";color:#ffcc81}\n.card small,.sub,.key,#notice{font-size:13px;color:#bbdaf4}\n.tabs,.form label,.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:9px auto}\n.tabs>*{flex:1}.action,#pose{font-size:14px;background:#234d74;color:white;padding:10px 9px;border-radius:8px;border:1px solid #93c4e657;min-height:40px}\n#apply{background:#126f89;width:100%}\n.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px auto}\n.numbers div,.coach,.place{background:#05243f91;padding:9px 10px;border-radius:9px}\n.numbers b{font-size:18px;display:block;margin-bottom:2px}\n.coach,.place,details{text-align:left;margin:9px auto;font-size:14px}\n.coach b,.pickCourse,.place b{color:#74f8ee}.coach p,.place p{margin:4px 0}\n.place small{float:right}.place{padding:14px}\n.row{font-size:14px;padding:9px 0;border-bottom:1px solid #ffffff2a}\nsummary{cursor:pointer;color:#cae5fc;padding:6px 0}\n.chart{width:100%;height:auto;display:block;border-radius:10px;background:#071f38}\n.key{color:#57eee6;text-align:left;margin-top:6px}.key span{color:#aec9dd}\n.form label{font-size:14px;text-align:left}.form label b{width:54px;text-align:right}\ninput[type=range]{flex:1;min-width:0;height:25px;accent-color:#6cf2e9;touch-action:none}\n#pose{width:49%}#notice textarea{width:100%;height:72px;user-select:text}\n.touch button{background:#052d55bc;border:1px solid #eefaffb0}\n.touch button:active{background:#f76531}\n.touch button:nth-child(3){background:#9c351aaa}\n@media(pointer:coarse),(max-width:800px){#surface{bottom:6%;font-size:12px}.touch{gap:5px}.touch button{width:min(15vw,60px);height:min(15vw,60px)}}\n@media(max-width:990px){.tools{gap:5px}#lab,#book,#quality{font-size:13px;padding:0 12px}}\n@media(max-aspect-ratio:1/1){\n #menu{top:15%;width:88%;min-width:0;gap:1.05vh;height:82%;align-items:center}\n h1{align-self:flex-start;width:min(62%,29vh);margin-bottom:auto}\n #edition{font-size:14px;gap:8px}#types{margin-top:0}\n #types,.pick,#go,.best{width:min(96%,400px)}\n #types button{height:clamp(32px,4.7vh,47px)}\n #go{height:clamp(44px,6.2vh,60px)}.pick{height:clamp(36px,5.2vh,54px)}.best{margin-top:4px;font-size:13px}\n #mission{top:16%;font-size:12px;letter-spacing:0}#surface{bottom:22%}\n #toast{top:22%}\n .arena[data-state=menu] :is(#lab,#book,#quality){position:fixed;top:8.6vh;height:34px}\n #lab{left:5vw}#book{left:38vw}#quality{right:5vw}\n #lab svg,#book svg{display:none}.tools button{height:35px;width:35px}\n .progress{top:10%;width:38vw}.speed,.loot{bottom:13%}\n #hearts{font-size:15px}.speed b{font-size:28px}\n}\n@media(max-height:590px) and (orientation:landscape){\n #menu{top:56%;left:6%;gap:1.35vh;min-width:0;width:43vw}\n h1{width:min(75%,48vh)}\n #edition{font-size:12px;gap:8px}#types{margin-top:0}\n #types,.pick,#go,.best{width:min(100%,max(275px,75%))}\n #types button{font-size:12px;height:8vh}.pick{height:9vh;font-size:14px}#go{height:11vh;font-size:16px}.best{font-size:12px}.best strong{font-size:14px}\n #lab,#quality,#book,.tools button{height:32px;font-size:12px}.tools button{width:32px}\n #mission{top:15%;font-size:12px;padding:4px 10px}\n .progress{font-size:12px}.progress>div{margin:4px 0}\n #surface{font-size:11px;bottom:5%}.touch button{width:49px;height:49px;font-size:14px}\n #toast{top:24%;font-size:17px}#hearts{font-size:15px}.score strong{font-size:24px}\n .speed,.loot{bottom:20%;font-size:14px}.speed{min-width:100px}#tank{margin:4px 0}\n .brand{font-size:15px}#lab svg,#book svg{display:none}\n}\n@media(max-width:610px),(max-height:540px){\n .card{padding:18px 15px}.card h2{font-size:21px}\n .action{font-size:12px;padding:8px 4px}.numbers div{padding:7px 3px}\n .card small,.key{font-size:11px}.card p{font-size:13px}\n .card .primary{width:94%;height:42px}.card .pts{font-size:26px}\n #lab,#book,#quality{padding:0 10px;font-size:12px}\n}\n\n\n#returnMain{pointer-events:auto!important;background:#0b2e4c96;color:white;border:1px solid #dffaff66;padding:0 15px;border-radius:6px;min-height:44px;font-size:16px;white-space:nowrap;cursor:pointer}\n.parkRoot:not(.hands) .touch{display:none!important}\n.hands .touch{display:flex;position:fixed;bottom:max(4%,env(safe-area-inset-bottom));left:4%;width:92%;gap:6px;pointer-events:auto}\n.hands .touch button:nth-child(3){margin-left:auto}\n.hands #tips{display:none}\n.hands .speed,.hands .loot{bottom:calc(6% + 65px)}\n#dialog .card{overscroll-behavior:contain;touch-action:pan-y}\n@media(max-width:550px){#returnMain{padding:0 8px;font-size:14px}}\n@media(max-height:420px){.hands .speed,.hands .loot{bottom:calc(4% + 54px)}}\n\n#types button[aria-pressed=true]{background:#f1fbff!important;color:#153c5d!important}\n#dialog .card:has(#plot) #resume{background:#103455;color:#b3dbef;border:1px solid #547c97;box-shadow:none}#dialog .card:has(#plot) #apply{font-weight:bold;background:#117a87;min-height:44px;border:1px solid #85ebe4}\n@media(min-width:620px) and (max-height:600px) and (orientation:landscape){\n #dialog .card:has(#plot){width:min(94vw,890px);padding:14px 22px 13px}\n #dialog .card:has(#plot) h2{font-size:21px;margin:0 0 13px}\n #content:has(#plot){display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:4px 18px}\n #plot{grid-area:1/1/2/2}\n #plot+.key{grid-area:2/1/3/2;font-size:11px;line-height:1.3;margin-top:0}\n #content:has(#plot) .form{grid-area:1/2/3/3}\n #content:has(#plot) label{margin:2px 0;font-size:13px;line-height:1;min-height:33px}\n #content:has(#plot) label b{width:45px}\n #pose,#resetLab{font-size:12px;min-height:34px;padding:6px}\n #estimate{grid-area:3/1/4/2;text-align:left;font-size:13px;margin:0}\n #apply{grid-area:3/2/4/3}\n #content:has(#plot) details{grid-column:1/-1;margin:2px auto;font-size:12px}\n #dialog .card:has(#plot) #resume{min-height:34px;height:34px;font-size:14px;margin:2px auto}\n}\n@media(max-height:420px){.tabs .action{padding:6px 4px;font-size:12px}}\n";
 const classicSkin="*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}.parkRoot,.arena{margin:0;width:100%;height:100%;overflow:hidden;background:#3978ac;color:white;user-select:none;touch-action:none;font-family:Arial,\"Microsoft YaHei\",sans-serif}button{font:inherit;font-weight:700;cursor:pointer;color:inherit;background:none;border:0;display:inline-flex;align-items:center;justify-content:center;padding:0;transition:filter .15s,background .15s,scale .15s}button:hover{filter:brightness(1.15);scale:1.05}button:active{scale:.96}button:focus-visible{outline:3px solid #ffd46c;outline-offset:4px}svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;flex:none}#world,#shade,#hud,#dialog,#flash,#error{position:fixed;inset:0}canvas{display:block;width:100%;height:100%;cursor:grab}.arena:not([data-state=menu]) canvas{cursor:default}#shade{pointer-events:none;background:linear-gradient(100deg,#032b5a92,transparent 53%),linear-gradient(0deg,#082a544a,transparent 25%)}header{position:fixed;top:4.5vh;left:4.2vw;right:4.2vw;display:flex;align-items:center;justify-content:space-between;z-index:2;pointer-events:none}.brand{font-size:clamp(19px,1.6vw,29px);font-weight:900;letter-spacing:.16em;display:flex;align-items:center;gap:.55em;text-shadow:0 3px 8px #0b385640}.brand svg{width:2.35em;height:1.65em}.tools{display:flex;gap:10px;pointer-events:auto}.tools button,#closeBtn,.touch button{border-radius:50%;width:46px;height:46px;background:#072c5082;border:1px solid #e1faff6b;backdrop-filter:blur(12px)}.tools button:hover,.touch button:active{background:#113e6fdd}#menu{position:absolute;top:51.5%;left:8%;width:clamp(310px,min(36.5vw,69vh),740px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:clamp(14px,2.4vh,28px)}h1{width:100%;margin:0 0 1.7vh -2.5%;pointer-events:none}#word{display:block;fill:white;stroke:none;width:100%;height:auto;filter:drop-shadow(0 .024em #bedcfb) drop-shadow(0 6px 1px #0b396777) drop-shadow(0 8px 16px #0224493d)}.pick,.primary{display:flex;align-items:center;justify-content:center;gap:.6em;width:max(77%,304px);border-radius:9px;transform:skew(-9deg);font-size:clamp(16px,1.3vw,24px)}.pick{background:#092b50bb;border:1px solid #e8faff85;height:clamp(48px,6.8vh,74px);gap:0;backdrop-filter:blur(12px)}.pick>*{transform:skew(9deg)}.pick button{height:100%;width:13%;flex-shrink:0}.pick i{width:10px;height:10px;border:2px solid white;transform:rotate(45deg);border-width:0 0 2px 2px}#next i{transform:rotate(225deg)}#route{flex:auto;display:flex;align-items:center;justify-content:center;gap:.55em;white-space:nowrap}#route svg{color:#ffd777;width:1.25em}#level{font-size:.8em;letter-spacing:.05em;color:#93f8df}#meters{font-weight:bold;font-style:italic;color:#d7edff;font-size:.85em;border-left:1px solid #ffffff5c;padding-left:.68em}.primary{background:linear-gradient(110deg,#ff7132,#fc411c);box-shadow:0 5px #bc321d,0 10px 25px #66240440,inset 0 1px #ffc282;height:clamp(60px,9vh,98px);font-size:clamp(20px,1.72vw,33px);font-weight:900;letter-spacing:.11em}.primary svg{width:1em;height:1em}.best,#tips,.loot{display:flex;gap:10px;align-items:center;text-shadow:0 2px 6px #00254ca6;font-size:15px;font-weight:bold}.best{margin:1.2vh 0 0 0;width:max(77%,304px);justify-content:center}.best strong{font-size:19px;font-style:italic}.best svg{width:19px;color:#ffdd89}#tips{position:fixed;right:4.2vw;bottom:5vh;gap:23px;color:#123761;text-shadow:0 1px 3px #fff8}kbd{display:inline-block;border:1.5px solid currentColor;border-bottom-width:3px;border-radius:6px;min-width:28px;line-height:25px;padding:0 5px;text-align:center;margin-right:3px;font:700 14px/26px Arial,sans-serif}.arena:not([data-mode=\"0\"]) #tips{color:#fff;text-shadow:0 2px 5px #001b3c}#hud,#stop,[hidden],.arena:not([data-state=menu]) :is(#menu,#tips,.brand,#guide){display:none!important}.arena:not([data-state=menu]) header{justify-content:flex-end}.arena:not([data-state=menu]) :is(#hud,#stop){display:flex!important}.arena:not([data-state=menu]) #shade{background:linear-gradient(#0c2f5485,transparent 24%,transparent 74%,#09254982)}\n#hud{pointer-events:none;text-shadow:0 2px 5px #05295180;font-weight:800}.score,.progress,.speed,.loot,#toast{position:absolute}.score{top:4%;left:4%}.score strong,.speed b{display:block;font:italic 900 clamp(30px,4.2vw,70px)/1.08 Arial;letter-spacing:-.045em}#hearts{font-size:24px;color:#ff613e;letter-spacing:.14em;-webkit-text-stroke:1px #fff}.progress{top:4.7%;left:50%;transform:translateX(-50%);width:26vw;text-align:center}.progress>div,#tank{height:7px;background:#062e54a0;border-radius:9px;overflow:hidden;margin:9px auto}.progress i,#tank i{display:block;height:100%;background:white;border-radius:8px}#tank i{background:#ff7840}.speed{bottom:6%;right:4%;min-width:152px;text-align:right}.speed b{display:inline;font-size:44px}.loot{bottom:7%;left:4%;font-size:24px}.loot svg{color:#5df6ff;filter:drop-shadow(0 1px 3px #00558e)}.loot em{color:#ffea93;font-size:18px}#toast{top:26%;width:100%;text-align:center;opacity:0;font-size:clamp(23px,2.3vw,41px);font-style:italic}#toast.show{animation:float .99s ease-out}@keyframes float{0%{opacity:0;transform:translateY(12px) scale(.7)}17%,60%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-24px)}}#flash{box-shadow:inset 0 0 120px #ff341a;opacity:0}#dialog,#error{z-index:5;display:grid;place-items:center;background:#03193479;backdrop-filter:blur(8px);padding:16px}.card{width:min(416px,94vw);max-height:95vh;overflow:auto;touch-action:pan-y;padding:32px;border-radius:22px;background:linear-gradient(145deg,#153e64fa,#081d36);border:1px solid #adddfe63;text-align:center;position:relative;box-shadow:0 25px 90px #03162dab}.card h2{font-size:28px;font-style:italic;margin:0 0 19px}.card .primary{margin:22px auto 20px;width:96%;height:56px;font-size:19px}#closeBtn{position:absolute;top:15px;right:15px;width:34px;height:34px}#closeBtn svg{width:18px}.card p{font-size:15px;line-height:1.65;color:#c6e2f9;margin:9px 0;text-align:left}.card p b{color:white}.card strong{color:#ffe49a;font-size:24px}.card #again,.card #home{font-size:15px;padding:6px 13px}.touch{display:none}\n@media(pointer:coarse),(max-width:800px){.touch{display:flex;position:fixed;bottom:4%;left:4%;width:92%;gap:10px;pointer-events:auto}.touch button{width:62px;height:62px}.touch button:nth-child(3){margin-left:auto}.speed,.loot{bottom:calc(6% + 66px)}#tips{display:none}}\n@media(max-aspect-ratio:1/1){.brand{font-size:18px}.tools{gap:6px}.tools button{width:37px;height:37px}.tools svg{width:20px}header{top:3vh}#menu{top:13%;left:6%;width:88%;height:82%;transform:none;gap:13px}h1{width:min(72%,37vh);margin-bottom:auto}.pick,.primary,.best{width:min(100%,405px);align-self:center}.pick{height:46px}.primary{height:57px}.best{margin-top:7px}#shade{background:linear-gradient(#00305f61,transparent 45%,#092d5c63)}.score{top:3%}.progress{width:28vw;top:10%;font-size:13px}.speed b{font-size:34px}.speed{min-width:110px}.loot{gap:5px}.loot em{font-size:15px}#hearts{font-size:19px}.touch button{width:56px;height:56px}}\n@media(max-height:590px) and (orientation:landscape){#menu{width:44vw;left:6%;gap:10px;top:55%}h1{width:75%;margin-bottom:0}.pick,.primary{height:44px;width:265px;font-size:16px}.best{width:265px;margin:2px 0}.tools button{width:38px;height:38px}.brand{font-size:16px}.touch button{width:50px;height:50px}.speed,.loot{bottom:21%}.speed b{font-size:30px}#tips{display:none}.card{padding:17px}.card p{margin:4px 0}.card .primary{height:42px;margin:10px auto}}\n#hud:after{content:\"\";position:absolute;inset:0;background:radial-gradient(ellipse,#0000 48%,#36caff3b 100%);opacity:0;transition:opacity .35s;pointer-events:none}\n.arena.boost #hud:after{opacity:1}\n@media(max-height:590px) and (orientation:landscape){.card{padding:12px 23px}.card h2{font-size:22px;margin-bottom:6px}.card p{font-size:14px;line-height:1.45}.card strong{font-size:20px}.card .primary{height:39px;margin:7px auto}.pick{height:38px}.best{font-size:14px}.speed b{font-size:25px}}\n@media(max-width:360px){#route{gap:.34em}.pick{font-size:15px}.tools button{width:33px;height:33px}.touch button{width:50px;height:50px}}\n@media(max-height:740px) and (orientation:portrait){#menu{height:83%;top:12%;gap:9px}h1{width:35vh}.pick{height:39px}.primary{height:44px}.best{margin-top:4px}}\n@media(prefers-reduced-motion:reduce){*{transition:none!important}}\n#returnMain{pointer-events:auto!important;background:#0b2e4c96;color:white;border:1px solid #dffaff66;padding:0 15px;border-radius:6px;min-height:44px;font-size:16px;white-space:nowrap;cursor:pointer}\n.parkRoot:not(.hands) .touch{display:none!important}\n.hands .touch{display:flex;position:fixed;bottom:max(4%,env(safe-area-inset-bottom));left:4%;width:92%;gap:6px;pointer-events:auto}\n.hands .touch button:nth-child(3){margin-left:auto}\n.hands #tips{display:none}\n.hands .speed,.hands .loot{bottom:calc(6% + 65px)}\n#dialog .card{overscroll-behavior:contain;touch-action:pan-y}\n@media(max-width:550px){#returnMain{padding:0 8px;font-size:14px}}\n@media(max-height:420px){.hands .speed,.hands .loot{bottom:calc(4% + 54px)}}\n";
-const parkSkin="\n#moreSnow{position:fixed;right:max(5vw,env(safe-area-inset-right));bottom:max(6vh,env(safe-area-inset-bottom));display:flex;align-items:center;padding:5px;gap:4px;background:#092e50ce;border:1px solid #fff6;border-radius:12px;backdrop-filter:blur(8px);font-weight:bold;font-size:14px;color:white;pointer-events:auto}\n#moreSnow span{padding:0 12px;color:#afd6f2}\n#moreSnow button{height:44px;font-size:15px;background:#ffffff18;border-radius:8px;padding:0 16px;color:white;width:auto}\n#moreSnow button:hover{background:#057777}\n.arena:not([data-state=menu]) #moreSnow,.arena.autoSlide :is(.touch,#tips),.arena.testing #moreSnow{display:none!important}\n.measure{margin:10px auto;color:#d2efff;line-height:1.7;font-size:14px}\n.measure b{color:#81fbea;font-size:22px}\n@media(max-width:900px){#moreSnow span{display:none}#moreSnow button{font-size:14px;padding:0 11px}}\n@media(max-aspect-ratio:1/1){#moreSnow{bottom:max(1.8vh,env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);width:min(84vw,360px)}#moreSnow button{height:38px;flex:1}#menu:has(#types){height:75%;top:15%}}\n@media(max-height:500px) and (orientation:landscape){#moreSnow{bottom:4%;right:4%}#moreSnow button{height:36px;font-size:13px}#returnMain{min-height:34px}}\n.testing .loot,.autoSlide #charge,.autoSlide #tank{display:none!important}\n.testing .score,.testing .speed{background:#0c2c48d9;border:1px solid #c4e4ef50;border-radius:10px;padding:9px 14px;text-shadow:none}\n.testing #score{color:#9af8e7;font-size:26px}\n.testing #hearts{font-size:14px;color:#fff;letter-spacing:0}\n.testing #speed{font-size:29px}\n.testing .card:has(#retune) .primary{width:46%;min-width:0;margin:5px 1%;display:inline-flex;justify-content:center;align-items:center;font-size:16px}\n.testing .card #retune{background:#126e79;color:#fff;border:1px solid #73e9de;box-shadow:0 4px 0 #094850}\n.testing .reading{font-size:13px;color:#93dceb;text-align:left}\n.testing .measure span{display:inline-block}\n@media(max-width:550px){.testing .score,.testing .speed{padding:6px 8px}.testing #score,.testing #speed{font-size:19px}.testing #hearts{font-size:11px}.testing #runName{font-size:11px}.testing #mission{top:19%;white-space:nowrap}}\n@media(min-width:650px) and (max-height:545px) and (orientation:landscape){\n .testing .card:has(#retune){width:min(90vw,820px);padding:15px 22px}\n .testing .card:has(#retune) h2{font-size:21px;margin:0 0 6px}\n .testing .card:has(#retune) #content{display:grid;grid-template-columns:1.2fr 1fr;gap:7px 20px;align-items:center}\n .testing #content>small{grid-column:1;grid-row:1}\n .testing .measure{grid-column:1;grid-row:2;margin:0;font-size:13px}\n .testing .reading{grid-column:1;grid-row:3;text-align:center}\n .testing .numbers{grid-column:1;grid-row:4;margin:0}\n .testing details{grid-column:2;grid-row:1/3;margin:0}\n .testing .tabs{grid-column:2;grid-row:3/5;margin:0}\n .testing #notice{grid-column:1/-1;min-height:0}\n .testing .card:has(#retune) .primary{height:42px;margin-top:8px}\n .testing .score,.testing .speed{padding:5px 9px}.testing #score,.testing #speed{font-size:20px}.testing #hearts{font-size:11px}\n}\n\n/* Give the five original park actions more space on compact displays. */\n@media (orientation:landscape) and (max-height:540px) {\n .hands .arena{--thumb:clamp(52px,15.5vh,67px);--bottom-gap:max(5vh,calc(8px + env(safe-area-inset-bottom)))}\n .hands .touch{gap:clamp(7px,1.5vw,14px);bottom:var(--bottom-gap)}\n .hands .touch button{width:var(--thumb);height:var(--thumb);font-size:15px;touch-action:none}\n .hands .speed,.hands .loot{bottom:calc(var(--bottom-gap) + var(--thumb) + 8px)}\n .hands #surface{bottom:calc(var(--bottom-gap) + 4px)}\n}\n@media (orientation:landscape) and (max-width:585px){\n .hands #surface{left:44%;font-size:10px}\n}\n";
+const parkSkin="\n#moreSnow{position:fixed;right:max(5vw,env(safe-area-inset-right));bottom:max(6vh,env(safe-area-inset-bottom));display:flex;align-items:center;padding:5px;gap:4px;background:#092e50ce;border:1px solid #fff6;border-radius:12px;backdrop-filter:blur(8px);font-weight:bold;font-size:14px;color:white;pointer-events:auto}\n#moreSnow span{padding:0 12px;color:#afd6f2}\n#moreSnow button{height:44px;font-size:15px;background:#ffffff18;border-radius:8px;padding:0 16px;color:white;width:auto}\n#moreSnow button:hover{background:#057777}\n.arena:not([data-state=menu]) #moreSnow,.arena.autoSlide :is(.touch,#tips),.arena.testing #moreSnow{display:none!important}\n.measure{margin:10px auto;color:#d2efff;line-height:1.7;font-size:14px}\n.measure b{color:#81fbea;font-size:22px}\n@media(max-width:900px){#moreSnow span{display:none}#moreSnow button{font-size:14px;padding:0 11px}}\n@media(max-aspect-ratio:1/1){#moreSnow{bottom:max(1.8vh,env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);width:min(84vw,360px)}#moreSnow button{height:38px;flex:1}#menu:has(#types){height:75%;top:15%}}\n@media(max-height:500px) and (orientation:landscape){#moreSnow{bottom:4%;right:4%}#moreSnow button{height:36px;font-size:13px}#returnMain{min-height:34px}}\n.testing .loot,.autoSlide #charge,.autoSlide #tank{display:none!important}\n.testing .score,.testing .speed{background:#0c2c48d9;border:1px solid #c4e4ef50;border-radius:10px;padding:9px 14px;text-shadow:none}\n.testing #score{color:#9af8e7;font-size:26px}\n.testing #hearts{font-size:14px;color:#fff;letter-spacing:0}\n.testing #speed{font-size:29px}\n.testing .card:has(#retune) .primary{width:46%;min-width:0;margin:5px 1%;display:inline-flex;justify-content:center;align-items:center;font-size:16px}\n.testing .card #retune{background:#126e79;color:#fff;border:1px solid #73e9de;box-shadow:0 4px 0 #094850}\n.testing .reading{font-size:13px;color:#93dceb;text-align:left}\n.testing .measure span{display:inline-block}\n@media(max-width:550px){.testing .score,.testing .speed{padding:6px 8px}.testing #score,.testing #speed{font-size:19px}.testing #hearts{font-size:11px}.testing #runName{font-size:11px}.testing #mission{top:19%;white-space:nowrap}}\n@media(min-width:650px) and (max-height:545px) and (orientation:landscape){\n .testing .card:has(#retune){width:min(90vw,820px);padding:15px 22px}\n .testing .card:has(#retune) h2{font-size:21px;margin:0 0 6px}\n .testing .card:has(#retune) #content{display:grid;grid-template-columns:1.2fr 1fr;gap:7px 20px;align-items:center}\n .testing #content>small{grid-column:1;grid-row:1}\n .testing .measure{grid-column:1;grid-row:2;margin:0;font-size:13px}\n .testing .reading{grid-column:1;grid-row:3;text-align:center}\n .testing .numbers{grid-column:1;grid-row:4;margin:0}\n .testing details{grid-column:2;grid-row:1/3;margin:0}\n .testing .tabs{grid-column:2;grid-row:3/5;margin:0}\n .testing #notice{grid-column:1/-1;min-height:0}\n .testing .card:has(#retune) .primary{height:42px;margin-top:8px}\n .testing .score,.testing .speed{padding:5px 9px}.testing #score,.testing #speed{font-size:20px}.testing #hearts{font-size:11px}\n}\n\n/* Give the five original park actions more space on compact displays. */\n@media (orientation:landscape) and (max-height:540px) {\n .hands .arena{--thumb:clamp(52px,15.5vh,67px);--bottom-gap:max(5vh,calc(8px + env(safe-area-inset-bottom)))}\n .hands .touch{gap:clamp(7px,1.5vw,14px);bottom:var(--bottom-gap)}\n .hands .touch button{width:var(--thumb);height:var(--thumb);font-size:15px;touch-action:none}\n .hands .speed,.hands .loot{bottom:calc(var(--bottom-gap) + var(--thumb) + 8px)}\n .hands #surface{bottom:calc(var(--bottom-gap) + 4px)}\n}\n@media (orientation:landscape) and (max-width:585px){\n .hands #surface{left:44%;font-size:10px}\n}\n\n/* Keep the WebGL layer and all control layers in the same logical viewport. */\n.parkRoot,.arena{position:absolute;inset:0;overflow:clip;overscroll-behavior:none}\n.arena #world{contain:strict;transform:translateZ(0);overflow:clip}\n.arena #hud{contain:layout paint;isolation:isolate;font-variant-numeric:tabular-nums}\n.arena:is([data-state=guide],[data-state=pause],[data-state=result]) :is(header,#hud){visibility:hidden;pointer-events:none!important}\n.arena:is([data-state=guide],[data-state=pause],[data-state=result]) #hud .touch{display:none!important}\n.arena #dialog{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);min-height:0;overflow:hidden;overscroll-behavior:contain;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}\n.arena #dialog .card{max-height:100%;max-width:100%;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;overflow-anchor:none;overflow-wrap:anywhere;touch-action:pan-y}\n.arena #dialog .card .tabs{flex-wrap:wrap;gap:6px}\n.arena .card .tabs button{min-width:0;flex:1 1 72px}\n.arena .card #notice:empty{min-height:0;margin:0}\n.arena .card #content,.arena .card #content>*{min-width:0;max-width:100%}\n.arena .card h2{padding:0 27px}\n.arena #closeBtn{top:8px;right:8px;width:34px;height:34px}\n.arena .card .row{flex-wrap:wrap}\n.arena .pick{transform:none;overflow:hidden}\n.arena #types{transform:none}\n.arena #route{min-width:0;font-size:clamp(14px,1.36vw,19px)}\n.arena #menu .best{max-width:100%}\n.arena #surface,.arena #mission{max-width:80%;white-space:normal;text-align:center;line-height:1.28}\n.arena #mission:empty{display:none}\n.arena header{padding-top:0}\n.hands .arena button:hover,.hands .arena button:active{scale:1;filter:none}\n.hands .arena button,.hands #menu .pick{backdrop-filter:none;-webkit-backdrop-filter:none}\n.hands .arena :is(#hud,#hud *,canvas){touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}\n.hands .arena .touch button{background:#0c3454c9}\n.hands .arena .touch button:nth-child(3){background:#8f351fd9}\n.hands .arena .touch button:active{background:#d55928}\n@media(max-aspect-ratio:1/1){\n .arena header{top:max(9px,env(safe-area-inset-top))}\n .arena[data-state=menu] .tools :is(#lab,#book,#quality){top:calc(max(9px,env(safe-area-inset-top)) + 51px);padding:0 9px;font-size:12px}\n .arena #menu:has(#types){top:max(105px,15%);height:auto;bottom:max(68px,10vh);gap:clamp(5px,1vh,12px);min-height:0}\n .arena #menu h1{max-height:28%;min-height:0}\n .arena #menu h1 svg{max-height:100%}\n .arena #menu #types,.arena #menu #go,.arena #menu .pick{flex:none}\n .arena #menu #edition{font-size:13px;letter-spacing:.05em}\n .arena .score{top:12px}\n .arena .score strong{font-size:25px}\n .arena .score small{font-size:12px}\n .arena .progress{top:84px;width:42%;font-size:12px}\n .arena #mission{top:120px;font-size:12px;max-width:92%}\n .hands .arena .speed,.hands .arena .loot{bottom:calc(max(4%,env(safe-area-inset-bottom)) + 72px)}\n .hands .arena #surface{bottom:calc(max(4%,env(safe-area-inset-bottom)) + 137px);font-size:11px}\n .hands .arena .touch button{width:min(16vw,60px);height:min(16vw,60px)}\n .arena #dialog .card{padding:18px 14px}\n}\n@media(max-width:360px){\n .arena .tools{gap:4px}\n .arena #returnMain{padding:0 6px;font-size:13px}\n .arena .tools button{width:32px;height:32px}\n .arena .card #home,.arena .card #again{padding:7px 8px}\n .arena #menu #edition{font-size:12px}\n .arena #menu .best{font-size:12px}\n .arena .score small{font-size:11px}\n}\n@media(orientation:landscape) and (max-height:600px){\n .arena #dialog .card{padding:14px 20px}\n .arena .card .primary{min-height:38px;margin:8px auto}\n .arena .card #home,.arena .card #again{min-height:36px}\n .arena .tools{gap:5px}\n .arena #menu .pick{max-width:100%}\n .arena #menu .best{margin-top:0}\n .arena #mission{max-width:58%;font-size:12px;top:17%}\n .arena .score strong{font-size:24px}\n .arena .score small{font-size:12px}\n .hands .arena .touch{left:max(4%,env(safe-area-inset-left));right:max(4%,env(safe-area-inset-right));width:auto}\n}\n@media(max-width:690px) and (orientation:landscape){\n .arena header{left:3%;right:3%;top:2.5%}\n .arena #returnMain{min-height:34px;font-size:13px;padding:0 7px}\n .arena #menu{left:5%;width:45vw}\n .arena #menu .best{max-width:100%;width:100%;font-size:12px}\n .arena #menu #go,.arena #menu .pick{max-width:100%;min-width:0}\n .arena #route{font-size:13px;gap:.3em}\n .arena #route #meters{padding-left:4px}\n .arena #menu #edition{font-size:11px;gap:5px;letter-spacing:0}\n .arena .tools{gap:3px}\n .arena .tools :is(#lab,#quality,#book){padding:0 6px;font-size:11px}\n .arena .tools button{width:31px;height:31px}\n .arena #mission{max-width:49%;font-size:11px}\n .arena .speed{min-width:82px}\n .arena #surface{left:45%;font-size:10px;max-width:30%}\n .arena #moreSnow button{padding:0 7px;font-size:12px}\n .arena .loot{font-size:15px}\n}\n\n\n.arena #menu .pick>*,.arena #menu #go,.arena #menu #types{transform:none}\n\n/* Keep the keyboard guide below the left menu and the extra routes at right. */\n.tourMenu #tips{left:8%;right:auto;bottom:4%;gap:17px;font-size:14px}\n@media(max-width:949px),(max-height:589px),(orientation:portrait){\n .tourMenu #tips{display:none}\n}\n@media(min-width:950px) and (min-height:590px) and (orientation:landscape){\n .tourMenu #moreSnow{bottom:max(3.5vh,env(safe-area-inset-bottom))}\n}\n.parkSteering{display:none;position:absolute;inset:0;pointer-events:none}\n.hands.analog .arena[data-state=play]:not(.autoSlide) .parkSteering{display:block}\n.hands.analog .arena .touch [data-key=KeyA],.hands.analog .arena .touch [data-key=KeyD]{display:none}\n.hands .arena .touch{pointer-events:none}\n.hands .arena .touch button{pointer-events:auto}\n.parkZone{display:none;position:absolute;left:0;bottom:0;width:45%;height:60%;touch-action:none;pointer-events:auto}\n.freeStick .parkZone{display:block}\n.parkPad,.parkPad b{display:flex;align-items:center;justify-content:center;border-radius:100px;will-change:transform;backface-visibility:hidden;box-sizing:border-box}\n.parkPad{position:absolute;pointer-events:auto;touch-action:none;bottom:max(calc(env(safe-area-inset-bottom) + 14px),7vh);left:max(5vw,env(safe-area-inset-left));height:clamp(52px,15vh,66px);width:clamp(152px,32vw,238px);background:#123344c9;border:1.5px solid #fff9e6c9;box-shadow:0 3px 10px #1028393b;justify-content:space-between;padding:0 5px}\n.freeStick .parkPad{width:clamp(128px,18vw,156px);height:clamp(50px,15vh,62px);pointer-events:none;bottom:max(calc(env(safe-area-inset-bottom) + 18px),clamp(38px,12vh,84px));left:max(6vw,env(safe-area-inset-left));background:#133344ae}\n.parkPad>*{pointer-events:none}\n.parkPad span{width:18%;text-align:center;font:bold 28px/1 Arial;color:#fff9e6}\n.parkPad b{position:absolute;height:84%;aspect-ratio:1;left:0;right:0;margin:auto;background:#fffae7;box-shadow:0 3px 7px #071b2766}\n.parkPad b:before{content:\"\";width:3px;height:31%;background:#95795985;border-radius:4px;box-shadow:6px 0 #95795985,-6px 0 #95795985}\n.parkPad.pressed{border-color:#fff9ec;background:#102f40d9}\n.parkPad.pressed b{background:#ffd08a}\n.parkPad[data-turn=right] span:last-child,.parkPad[data-turn=left] span:first-child{opacity:0}\n.hands.analog .arena .loot{bottom:calc(max(env(safe-area-inset-bottom) + 18px,clamp(38px,12vh,84px)) + clamp(52px,15vh,66px) + 9px);pointer-events:none}\n.hands.analog .arena:has(.parkPad.pressed) .loot{opacity:.38}\n@media(orientation:portrait){\n .parkZone{width:49%;height:41%}\n .parkPad,.freeStick .parkPad{width:clamp(111px,36vw,154px);height:clamp(46px,14vw,61px);bottom:max(calc(env(safe-area-inset-bottom) + 14px),6vh);left:max(4vw,env(safe-area-inset-left))}\n .hands.analog .arena .loot{bottom:calc(max(env(safe-area-inset-bottom) + 14px,6vh) + clamp(46px,14vw,61px) + 9px)}\n .hands.analog .arena .touch{gap:min(1.3vw,8px)}\n .hands.analog .arena .touch button{width:min(15vw,62px);height:min(15vw,62px);font-size:clamp(13px,3vw,16px)}\n}\n\n@media(orientation:portrait){\n .hands .arena #surface{left:max(4%,env(safe-area-inset-left));transform:none;bottom:calc(max(6vh,env(safe-area-inset-bottom) + 14px) + clamp(46px,14vw,61px) + 42px);max-width:42%}\n .hands .arena.testing #surface{bottom:calc(max(6vh,env(safe-area-inset-bottom) + 14px) + clamp(46px,14vw,61px) + 12px)}\n}\n";
 function makeResort(host,trial=null){
  if(trial)trial.pred=labModel(trial.params)
  const root=host.attachShadow({mode:'open'}),labOnly=!!trial
@@ -306,18 +648,20 @@ function makeResort(host,trial=null){
  const wrap=root.querySelector('.parkRoot'),arena=root.querySelector('.arena'),disposer=new AbortController()
  let raf
  const listen=(type,fn,capture=false)=>window.addEventListener(type,fn,{capture,signal:disposer.signal})
+ arena.classList.add('tourMenu')
+ const stick=mountParkStick(root,wrap,arena,listen,disposer)
  const backToHub=()=>labOnly?labDesk(labSource):home()
  root.getElementById('returnMain').onclick=backToHub
 'use strict'
 const $=id=>root.getElementById(id), T=THREE,{PI,sin,cos,abs,max,min,pow,random,sqrt}=Math, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),C=c=>new T.Color(c),clamp=(x,a=0,b=1)=>min(b,max(a,x)),mix=(a,b,f)=>a+(b-a)*f,smooth=v=>clamp(v)**2*(3-2*clamp(v)),decay=(a,b,r,t)=>mix(a,b,1-Math.exp(-r*t))
 let seed=77553;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
-let renderer;try{renderer=new T.WebGLRenderer({antialias:!touch,powerPreference:'high-performance'})}catch(e){$('error').hidden=false;throw e}
+let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){$('error').hidden=false;throw e}
 $('world').appendChild(renderer.domElement)
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(44,1,.05,900),clock=new T.Clock(),sun=new T.DirectionalLight(),hemi=new T.HemisphereLight(),sunTarget=new T.Object3D()
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(44,1,.25,790),clock=new T.Clock(),sun=new T.DirectionalLight(),hemi=new T.HemisphereLight(),sunTarget=new T.Object3D()
 scene.add(sun,sunTarget,hemi);sun.target=sunTarget
 scene.fog=new T.FogExp2(0xb1deff,.009)
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
-sun.castShadow=true;sun.shadow.mapSize.set(gameWidth<850?1024:2048,gameWidth<850?1024:2048);Object.assign(sun.shadow.camera,{left:-18,right:18,bottom:-19,top:19,near:1,far:110});sun.shadow.bias=-.00032;sun.shadow.normalBias=.027
+renderer.shadowMap.enabled=!mobileGraphics;renderer.shadowMap.type=T.PCFSoftShadowMap
+sun.castShadow=true;sun.shadow.mapSize.set(gameWidth<850?1024:2048,gameWidth<850?1024:2048);Object.assign(sun.shadow.camera,{left:-18,right:18,bottom:-19,top:19,near:1,far:110});sun.shadow.bias=-.0005;sun.shadow.normalBias=.045
 const materials=new Map()
 function mat(c){if(c.isMaterial)return c;if(!materials.has(c))materials.set(c,new T.MeshStandardMaterial({color:c,roughness:.74,flatShading:true}));return materials.get(c)}
 const plain=c=>new T.MeshBasicMaterial({color:c})
@@ -355,7 +699,7 @@ const slick=d=>kind!=='train'&&kind!=='lab'&&d>120&&(d+mode*61)%425<100
 const surfaceMu=d=>kind==='lab'?lab.mu:slick(d)?.021:[.052,.047,.038,.045][mode]
 const dailySeed=()=>kind==='day'?+day%100000:0
 const bestKey=()=>'fl3.'+kind+'.'+mode+'.'+dailySeed()
-function updateQuality(){autoLite=false;slow=0;renderer.shadowMap.enabled=quality!==1;rotateLabel();resize()}
+function updateQuality(){autoLite=false;slow=0;renderer.shadowMap.enabled=quality===2||(!mobileGraphics&&quality!==1);rotateLabel();resize()}
 function rotateLabel(){$('quality').textContent=['自动画质','流畅画质','高清画质'][quality]}
 function monitor(dt){if(quality||autoLite||!['play','menu'].includes(state)||elapsed<2)return;slow=clamp(slow+(dt>.036?dt:-dt*.65),0,8);if(slow>3.5){autoLite=true;renderer.shadowMap.enabled=false;resize()}}
 
@@ -372,7 +716,7 @@ c+=vec3(1.,.84,.58)*(.48*exp(-f*4.9)+.77*exp(-f*21.)+1.5*(1.-smoothstep(.032,.03
 }else{float a=sin(p.x*6.+t*3.)*.06+sin(p.x*12.-tm*.12)*.025+.18;
 float s=p.y-a;float u=ns(vec2(p.x*115.+s*19.+tm*.22,tm*.08));
 if(phase<2.5)c+=mix(vec3(.015,.9,.51),vec3(.4,.11,.8),smoothstep(.01,.22,s))*(.42+.58*u)*exp(-abs(s)*8.)*smoothstep(-.026,.018,s);
-vec2 cell=p*144.;c+=step(.968,hash(floor(cell)))*exp(-dot(fract(cell)-.5,fract(cell)-.5)*59.)*(.6+.3*sin(tm+cell.x));
+vec2 cell=p*88.;c+=step(.968,hash(floor(cell)))*exp(-dot(fract(cell)-.5,fract(cell)-.5)*18.)*.38;
 c+=vec3(.63,.82,1.)*(.42*exp(-f*9.)+1.-smoothstep(.023,.024,f));}
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
@@ -400,7 +744,7 @@ function ridge(l){
  let col=C(0x234d80).lerp(C(0x6299bf),light).lerp(C(0x89b4dc).lerp(C(0xfffaff),light),snow)
  for(let k=0;k<3;k++)colors.setXYZ(j+k,col.r,col.g,col.b)
  }
- let m=new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide});mats.push(m);mountains.add(new T.Mesh(geom,m))
+ let m=new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide});mats.push(m);let ridgeMesh=new T.Mesh(geom,m);ridgeMesh.renderOrder=-10-l;mountains.add(ridgeMesh)
 }
 ridge(1);ridge(0)
 const groundY=d=>d<0?-d*.075:-grade()*d-(kind==="lab"?0:1.64*(cos(mode)-cos(mode+d/55))),center=d=>kind==='lab'||d<18?0:(1-Math.exp(-(d-18)*.025))*(5.3*sin(d*.026+mode)+2.2*sin(d*.042))
@@ -470,7 +814,7 @@ for(let j=0;j<6;j++){
  box(g,0,-2.87,0,1.8,.17,1.4,dark);box(g,0,-2.63,.711,.55,.09,.03,white)
 }
 const shadeTex=(()=>{let c=document.createElement('canvas');c.width=c.height=128;let x=c.getContext('2d'),s=x.createRadialGradient(64,64,0,64,64,64);s.addColorStop(0,'#ffffff');s.addColorStop(.55,'#ffffff66');s.addColorStop(1,'#ffffff00');x.fillStyle=s;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})()
-function shadow(g,x,y,z,w,d,opacity){let o=mesh(g,new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:shadeTex,color:0x234477,opacity,transparent:true,depthWrite:false}),x,y,z);o.rotation.x=-PI/2-Math.atan(slope(-z));o.castShadow=o.receiveShadow=false;return o}
+function shadow(g,x,y,z,w,d,opacity){let o=mesh(g,new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:shadeTex,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,color:0x234477,opacity,transparent:true,depthWrite:false}),x,y,z);o.rotation.x=-PI/2-Math.atan(slope(-z));o.castShadow=o.receiveShadow=false;return o}
 function flagTexture(color,text){
  let c=document.createElement('canvas');c.width=512;c.height=128;let x=c.getContext('2d');x.fillStyle=color;x.fillRect(0,0,512,128);x.fillStyle='white';x.textAlign='center';x.font='italic 900 77px Arial';x.fillText(text,256,92,460)
  let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.MeshBasicMaterial({map:t,side:T.DoubleSide})
@@ -559,7 +903,7 @@ const contact=shadow(scene,0,.025,0,3.35,.96,.63)
 const flakesN=1650,flakesData=new Float32Array(flakesN*3)
 for(let i=0;i<flakesData.length;i++)flakesData[i]=rnd()*34-17
 let snowGeo=new T.BufferGeometry();snowGeo.setAttribute('position',new T.BufferAttribute(flakesData,3))
-const flakes=new T.Points(snowGeo,new T.PointsMaterial({color:white,size:.091,map:shadeTex,transparent:true,opacity:.91,depthWrite:false}));flakes.frustumCulled=false;scene.add(flakes)
+const flakes=new T.Points(snowGeo,new T.PointsMaterial({color:white,size:.072,map:shadeTex,transparent:true,opacity:.64,depthWrite:false}));flakes.frustumCulled=false;scene.add(flakes)
 function weather(index){
  mode=index;let o=cfg[mode];arena.dataset.mode=mode
  sun.color.set(o.light);sun.intensity=o.power;hemi.color.set(o.amb);hemi.groundColor.set(o.bounce);hemi.intensity=o.fill
@@ -567,26 +911,29 @@ function weather(index){
  floorMat.color.set(o.snow);scene.fog.color.set(o.fog)
  mats.forEach((m,j)=>{m.color.set([0xffffff,0xffb4ab,0x5595cd,0x8583ce][mode]);m.transparent=true;m.opacity=j?.86:.81})
 }
+let bufferWidth=0,bufferHeight=0,bufferRatio=0
 function resize(){
  aspect=gameWidth/gameHeight;isPortrait=aspect<=1
- renderer.setPixelRatio(min(window.devicePixelRatio||1,quality===1||autoLite?1:quality===2?2:1.6,sqrt((quality===1||autoLite?1000000:quality===2?5500000:2700000)/(gameWidth*gameHeight))))
- renderer.setSize(gameWidth,gameHeight,false);cam.aspect=aspect;cam.updateProjectionMatrix()
+ const pixelRatio=min(window.devicePixelRatio||1,quality===1||autoLite?1:quality===2?2:mobileGraphics?1.35:1.6,sqrt((quality===1||autoLite?1000000:quality===2?5500000:2700000)/(gameWidth*gameHeight)))
+ if(gameWidth===bufferWidth&&gameHeight===bufferHeight&&pixelRatio===bufferRatio)return
+ bufferWidth=gameWidth;bufferHeight=gameHeight;bufferRatio=pixelRatio
+ renderer.setDrawingBufferSize(gameWidth,gameHeight,pixelRatio)
+ cam.aspect=aspect;cam.updateProjectionMatrix()
 }
 resize();listen('resize',resize)
 
-//细雪的漫反射和微小反光跟随观察角度变化
+//用连续的雪面纹理避免移动时高频亮点闪烁
 floorMat.onBeforeCompile=shader=>{
  shader.vertexShader='varying vec3 snowCoord;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n snowCoord=position;')
  shader.fragmentShader=`
  varying vec3 snowCoord;
- float grain(vec2 p){vec3 h=fract(vec3(p.xyx)*.1031);h+=dot(h,h.zxy+33.33);return fract((h.x+h.y)*h.z);}
+ 
  `+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  vec2 s=snowCoord.xz;
  float span=length(s-cameraPosition.xz);
  float roll=sin(s.x*2.3+sin(s.y*.79)*1.6)+.45*sin(s.x*4.+s.y*1.4);
- float tex=grain(floor(s*84.))-.5;
- float sparkle=step(.992,grain(floor(s*23.)))*smoothstep(.73,.96,sin(s.x*12.+s.y*.27+cameraPosition.z*.59));
- diffuseColor.rgb+=vec3(roll*.013+tex*.036+sparkle*.72)*(1.-smoothstep(5.,30.,span));`)
+ float tex=sin(s.x*4.7+s.y*.9)*cos(s.x*1.7-s.y*2.6);
+ diffuseColor.rgb+=vec3(roll*.011+tex*.006)*(1.-smoothstep(5.,30.,span));`)
 }
 const pickupN=320,shards=new Float32Array(pickupN*3).fill(-1000),burstGeo=new T.BufferGeometry(),burstState=[]
 burstGeo.setAttribute('position',new T.BufferAttribute(shards,3))
@@ -663,7 +1010,7 @@ function landmarks(start){
  let d=start+j*2,x=center(d)-12.2,y=terrain(x,d)
  box(rail,x,y+.04,-j*2,2.62,.16,.38,0x8a6147)
  for(let s of [-1,1]){let t=box(rail,x+s*.73,y+.15,-j*2,.139,.195,2.36,steel);t.rotation.x=-slope(d);t.rotation.y=-(center(d+1)-center(d-1))/2}}
- let obj=mesh(course,bake(rail),mergedMat,0,0,0);obj.userData.section=start;rail.traverse(m=>m.geometry?.dispose());course.remove(rail)
+ let obj=mesh(course,bake(rail),mergedMat,0,0,0);obj.userData.unique=true;obj.userData.section=start;rail.traverse(m=>m.geometry?.dispose());course.remove(rail)
  if(start%300===0)for(let j=0;j<3;j++){let d=start+31+j*5.9,x=center(d)-12.2
  let g=group(course,x,terrain(x,d),-d);g.rotation.x=-slope(d);g.rotation.y=-(center(d+1)-center(d-1))/2
  box(g,0,1.52,0,2.42,2.3,5.34,j?0x166255:red);box(g,0,2.78,0,2.65,.22,5.55,white)
@@ -681,9 +1028,15 @@ function landmarks(start){
  for(let j=0;j<6;j++){box(g,-j*.9,1+j*.7,0,1,2+1.4*j,17,0x324465);box(g,-j*.9,2+j*1.4,0,1,.19,17,white)}
  sign(g,-2.4,3.7,8.56,'崇礼   /   2022','#005699',6,1.4)}
  }else if(mode===2){
- let ice=group(course,0,0,-start)
- for(let i=0;i<25;i++){let d=start+i*4+2,x=center(d)+19;let slab=box(ice,x,groundY(d)+2,-i*4-2,17,.12,4.38,0x48c4ea);slab.rotation.x=-slope(d)}
- let obj=mesh(course,bake(ice),mergedMat);obj.userData.section=start;ice.traverse(m=>m.geometry?.dispose());course.remove(ice)
+ // One continuous ice strip per terrain segment. Adjacent edges share exact coordinates.
+ const vertices=[],tints=[],faces=[],iceTint=C(0x48c4ea)
+ for(let i=0;i<=50;i++){
+  const d=start+2*i,x=center(d),y=groundY(d)+2.065
+  for(const side of [10.5,27.5]){vertices.push(x+side,y,-d);tints.push(iceTint.r,iceTint.g,iceTint.b)}
+  if(i){let k=2*i;faces.push(k-2,k-1,k+1,k-2,k+1,k)}
+ }
+ let ice=mesh(course,arrayGeo(vertices,tints,faces),mergedMat)
+ ice.userData.section=start;ice.userData.unique=true;ice.castShadow=false
  for(let i=0;i<8;i++){let g=set(i%2?-1:1,start+i*12+3,8.6);box(g,0,1,0,.14,2,.14,steel);box(g,0,1.74,0,.22,.76,.22,frost)}
  if(start%300===0)chalet(center(start+28)-13,start+28,1.05)
  }else{
@@ -725,7 +1078,7 @@ function move(dt,dir){
  vel=decay(vel,dir*(help?8:boost?14:12)*(ice?.87:1),ground?(ice?4:9.25):2.25,dt)
  if(brake)stats.brake+=dt
  if(boost)stats.held+=dt
- if(dir){stats.steer+=dt;if(dir!==stats.last)stats.turns++;stats.last=dir}
+ if(dir){stats.steer+=dt;if(Math.sign(dir)!==stats.last)stats.turns++;stats.last=Math.sign(dir)}
  stats.peak=max(stats.peak,speed*3.6)
 }
 function hit(o){
@@ -783,11 +1136,12 @@ function missionHUD(){
  s=task.name+'　'+Math.ceil(task.d-dist)+' m　'+(task.v?(warn?'按住制动至 ':'保持 ≤ ')+task.v+' km/h':task.side===1?'靠右通行 →':'← 靠左通行')
  }
  if(travel<stats.until){s=stats.msg;warn=false}
- $('mission').textContent=s;$('mission').classList.toggle('warn',warn)
+ if(trial)s=stats.ten===null?(trial.auto?'自动直滑':'手动试滑')+'　·　10 秒预测 '+trial.pred.v.toFixed(1)+' km/h':'10 秒实测 '+stats.ten.toFixed(1)+' km/h'
+ if($('mission').textContent!==s)$('mission').textContent=s;$('mission').classList.toggle('warn',warn)
  $('speed').textContent=task?.v?Math.ceil(speed*3.6):Math.round(speed*3.6)
  $('charge').textContent=braking()?'制动中':boost?'极速滑行':energy<10?'恢复中':'加速能量'
  if(kind==='train')$('hearts').textContent='辅助练习'
- if(kind==='lab')$('hearts').textContent=lab.m+' kg'
+ 
 }
 function replay(dt){
  replayTime+=dt*.78
@@ -845,27 +1199,38 @@ function populate(start){
  if(start===L-L%100)gate(center(L),L,0,true)
 }
 function resetMap(){
- course.traverse(m=>{if(m.isMesh&&m.geometry!==gemGeo&&m.material!==mergedMat)m.geometry.dispose();if(m.isInstancedMesh)m.dispose()})
+ course.traverse(m=>{if(m.isMesh&&m.geometry!==gemGeo&&(m.material!==mergedMat||m.userData.unique))m.geometry.dispose();if(m.isInstancedMesh)m.dispose()})
  course.clear();objects=[];sections.clear();for(let i=-100;i<300;i+=100)populate(i)
 }
+let cameraVel=0,cameraLane=0
 function view(dt){
  let menu=state==='menu',moving=state==='play'||state==='replay',k=menu?0:smooth(travel/1.25),tempo=elapsed
  let y=groundY(dist),x=center(dist)+lane
  aim=decay(aim,0,drag?0:1.25,dt);orbit=decay(orbit,aim,7,dt)
  const a=(orbit+.079*sin(tempo*.37))*(1-k)
  let zoom=isPortrait?max(9.68,4.47/aspect):max(5.29,6.45/aspect)
- let fov=mix(42,(boost?71:62)+(isPortrait?5:0),k)
- cam.fov=decay(cam.fov,fov,7,dt)
+ let fov=mix(42,(boost?66:62)+(isPortrait?5:0),k)
+ cam.fov=decay(cam.fov,fov,travel<1?7:4,dt)
+ // Stabilize the camera independently of the actual steering and collisions.
+ if(travel<.06||menu||dt>.25){cameraVel=vel;cameraLane=lane}
+ cameraVel=decay(cameraVel,vel,11,dt)
+ cameraLane=decay(cameraLane,lane,17,dt)
  let lean=vel*.042
- let follow=isPortrait?9.4:7.16,side=(lane*.139+vel*.049)*(isPortrait?.48:1);cam.position.set(x+sin(a)*zoom*(1-k)-k*side,y+mix(1.45,(isPortrait?4.28:3.64)+alt*.41,k),-dist+mix(zoom*cos(a),follow,k))
- cam.lookAt(x+((isPortrait?.097:.25)*(center(dist+18)-center(dist))+.15*side)*k,y+mix(1.07,.93-(slope(dist)-.135)*10+alt*.16,k),-dist-4.9*k)
- if(state==="replay"){cam.position.x+=2.1*sin(replayTime*.66);cam.position.y-=1;cam.lookAt(x,y+.9+alt*.54,-dist-1.7)}if(state==='replay'&&pov){cam.position.set(x,y+1.73+alt,-dist-.22);cam.lookAt(center(dist+14)+lane+vel*.21,y+1.35+alt-14*slope(dist),-dist-14)}cam.rotateZ(-lean*.049*k)
+ // Pitch from the local grade, keeping the board near the lower quarter.
+ const follow=isPortrait?10.6:8.55,side=(lane*.088+cameraVel*.025)*(isPortrait?.48:1)
+ const gradeHere=slope(dist)
+ const high=(isPortrait?7.35:6.65)+follow*gradeHere+alt*.42
+ const pitch=Math.atan2(high-1.05-alt*.16,follow)-(isPortrait?.264:.273)
+ const focusY=high-Math.tan(pitch)*(follow+5)
+ cam.position.set(x+sin(a)*zoom*(1-k)-k*side+(cameraLane-lane)*.54*k,y+mix(1.45,high,k),-dist+mix(zoom*cos(a),follow,k))
+ cam.lookAt(x+((isPortrait?.097:.23)*(center(dist+18)-center(dist))+.15*side)*k,y+mix(1.07,focusY,k),-dist-5*k)
+ if(state==="replay"){cam.position.x+=2.1*sin(replayTime*.66);cam.position.y-=1;cam.lookAt(x,y+.9+alt*.54,-dist-1.7)}if(state==='replay'&&pov){cam.position.set(x,y+1.73+alt,-dist-.22);cam.lookAt(center(dist+14)+lane+vel*.21,y+1.35+alt-14*slope(dist),-dist-14)}cam.rotateZ(-cameraVel*.00092*k)
  cam.setViewOffset(gameWidth,gameHeight,-gameWidth*(isPortrait?.034:.186)*(1-k),gameHeight*(isPortrait?-.008:-.096)*(1-k),gameWidth,gameHeight)
  rider.position.set(x,y+alt-.041,-dist)
  rider.rotation.set(-Math.atan(slope(dist)),mix(-.46,-PI*.81,k)-lean*.44,0)
  board.rotation.y=mix(.19,.77,k)-lean*.57;board.rotation.z=alt*.062;board.rotation.x=0;board.position.y=0;board.rotation.y+=spin
  body.rotation.y=mix(.15,.72,k)+spin
- rider.visible=(state!=='replay'||!pov)&&(cool<=0||Math.floor(cool*8)%3!==1);body.rotation.z=mix(.073,-lean*.38,k)
+ rider.visible=state!=='replay'||!pov;body.rotation.z=mix(.073,-lean*.38,k)
  upper.rotation.z=.077-.4*lean;upper.rotation.x=.12+.042*sin(tempo*2.55)+.28*k+.21*Number(tucking())-.13*Number(braking());upper.rotation.y=.25-1.01*k
  upper.position.y=.905+.026*sin(tempo*2.55)-.115*k
  head.rotation.y=-.135+.115*sin(tempo*.87)+lean*.66
@@ -950,7 +1315,7 @@ function spraySnow(count,burst=false){
  }}
 const tracks=new Float32Array(170*18).fill(-2000),trackGeo=new T.BufferGeometry()
 trackGeo.setAttribute('position',new T.BufferAttribute(tracks,3))
-const track=new T.Mesh(trackGeo,new T.MeshBasicMaterial({color:0x6792c1,transparent:true,opacity:.39,depthWrite:false,side:T.DoubleSide}))
+const track=new T.Mesh(trackGeo,new T.MeshBasicMaterial({color:0x6792c1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,transparent:true,opacity:.32,depthWrite:false,side:T.DoubleSide}))
 track.frustumCulled=false;scene.add(track);let lastD=-1,lastX=0,trailN=0
 function trails(dt){
  if(alt<=.06){
@@ -959,7 +1324,7 @@ function trails(dt){
  if(dist-lastD>.43){
  if(lastD>=0){
  let w=.114+abs(vel)*.019,i=trailN++%170*18
- for(let [xx,d,s] of [[x,dist,1],[lastX,lastD,-1],[x,dist,-1],[lastX,lastD,-1],[x,dist,1],[lastX,lastD,1]]){tracks[i++]=xx+s*w;tracks[i++]=groundY(d)+.015;tracks[i++]=-d}
+ for(let [xx,d,s] of [[x,dist,1],[lastX,lastD,-1],[x,dist,-1],[lastX,lastD,-1],[x,dist,1],[lastX,lastD,1]]){tracks[i++]=xx+s*w;tracks[i++]=groundY(d)+.024;tracks[i++]=-d}
  trackGeo.attributes.position.needsUpdate=true}
  lastD=dist;lastX=x}
  }else lastD=-1
@@ -974,20 +1339,20 @@ function toast(s){
 function hud(){
  arena.classList.toggle('boost',boost)
  let length=lengthM()
- $('score').textContent=Math.floor(points+1e-6).toLocaleString('en-US')
+ if(!trial)$('score').textContent=Math.floor(points+1e-6).toLocaleString('en-US')
  $('distance').textContent=Math.floor(dist)+' / '+length+' m'
  $('fill').style.width=dist/length*100+'%'
  $('speed').textContent=Math.round(speed*3.6);$('tank').firstChild.style.width=energy+'%'
  $('gems').textContent=collected;$('hearts').textContent='♥'.repeat(health)+'♡'.repeat(3-health)
  $('combo').textContent=chain>1?'×'+min(5,chain)+' 连门':''
  $('charge').textContent=boost?'极速滑行':energy<10?'恢复中':'加速能量'
- $('flash').style.opacity=flash;missionHUD()
+ $('flash').style.opacity=flash*.28;missionHUD()
  if(trial){
   $('score').textContent=travel.toFixed(1)+' s'
   $('runName').textContent='物理实验室'
   $('speed').textContent=(speed*3.6).toFixed(1)
   $('hearts').textContent=lab.m+' kg · '+(lab.tuck?'低姿':'常姿')
-  $('mission').textContent=stats.ten===null?(trial.auto?'自动直滑':'手动试滑')+'　·　10 秒预测 '+trial.pred.v.toFixed(1)+' km/h':'10 秒实测 '+stats.ten.toFixed(1)+' km/h'
+
  }
 }
 function jump(ramp=false){
@@ -1000,7 +1365,7 @@ function jump(ramp=false){
 function update(dt){
  if(trial?.auto){keys={};buffered=0;drag=null}
  travel+=dt;cool=max(0,cool-dt);flash=decay(flash,0,5,dt)
- let dir=Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft))
+ let dir=clamp(Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft))+stick.axis,-1,1)
  boost=!!(keys.ShiftLeft||keys.ShiftRight||keys.ArrowUp||keys.KeyW)&&energy>0&&!freeze&&!braking()
  if(energy<1)freeze=1
  if(energy>18)freeze=0
@@ -1045,7 +1410,7 @@ function update(dt){
  if(health===0||dist>=lengthM())finish(health>0)
 }
 function change(s){if(labOnly&&s==='menu'){labDesk(labSource);return}
- arena.dataset.state=state=s;keys={};buffered=0;drag=null
+ arena.dataset.state=state=s;stick.reset();keys={};root.querySelectorAll('[data-key]').forEach(b=>b.pressId=null);buffered=0;drag=null
  if(state!=='play')stopAudio()
  $('dialog').hidden=['play','menu','replay'].includes(s);root.querySelector('.card').scrollTop=0
  $('closeBtn').hidden=s==='result';$('again').hidden=s!=='pause';$('home').hidden=s==='guide'||(labOnly&&s==='result')
@@ -1216,8 +1581,8 @@ listen('blur',()=>{keys={};pause()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()},{signal:disposer.signal})
 for(let b of root.querySelectorAll('[data-key]')){
  let c=b.dataset.key
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[c]=true;if(c==='Space')buffered=.16}
- b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>delete keys[c]
+ b.onpointerdown=e=>{if(state!=='play'||b.pressId!=null)return;e.preventDefault();b.pressId=e.pointerId;b.setPointerCapture(e.pointerId);keys[c]=true;if(c==='Space')buffered=.16}
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{if(b.pressId===e.pointerId){b.pressId=null;delete keys[c]}}
 }
 let canvas=renderer.domElement
 canvas.onpointerdown=e=>{if(state==='menu'){drag=[along(e),aim];canvas.setPointerCapture(e.pointerId)}}
@@ -1239,10 +1604,14 @@ updateQuality();newRun();choose(trial?0:lastResort);if(!trial)frame()
 
 
 
-const detectHands=on=>wrap.classList.toggle('hands',prefs.input==='auto'?on:prefs.input==='touch')
+const detectHands=on=>{
+ const shown=prefs.input==='auto'?on:prefs.input==='touch'
+ if(!shown&&wrap.classList.contains('hands'))stick.reset()
+ wrap.classList.toggle('hands',shown)
+}
 detectHands(touch)
 listen('pointerdown',e=>detectHands(e.pointerType!=='mouse'),true)
-listen('keydown',e=>detectHands(false),true)
+listen('keydown',e=>{if(/^(Arrow|Key[WASD]|Space|Shift|Enter)/.test(e.code))detectHands(false)},true)
 if(!prefs.sound&&!mute)$('sound').click()
 
 if(labOnly){
@@ -1251,7 +1620,7 @@ if(labOnly){
  start();frame()
 }else{
  $('origin').onclick=()=>{lastResort=mode;launchPark('classic')}
- $('tracks').onclick=()=>{lastResort=mode;trackMenu()}
+ $('tracks').onclick=()=>{lastResort=mode;challengeReturn=lodge;trackMenu()}
 }
 
  return {stop(){
@@ -1270,18 +1639,19 @@ function makeClassic(host,trial=null){
  const wrap=root.querySelector('.parkRoot'),arena=root.querySelector('.arena'),disposer=new AbortController()
  let raf
  const listen=(type,fn,capture=false)=>window.addEventListener(type,fn,{capture,signal:disposer.signal})
+ const stick=mountParkStick(root,wrap,arena,listen,disposer)
  const backToHub=()=>labOnly?labDesk(labSource):lodge()
  root.getElementById('returnMain').onclick=backToHub
 'use strict'
 const $=id=>root.getElementById(id), T=THREE,{PI,sin,cos,abs,max,min,pow,random,sqrt}=Math, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),C=c=>new T.Color(c),clamp=(x,a=0,b=1)=>min(b,max(a,x)),mix=(a,b,f)=>a+(b-a)*f,smooth=v=>clamp(v)**2*(3-2*clamp(v)),decay=(a,b,r,t)=>mix(a,b,1-Math.exp(-r*t))
 let seed=77553;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
-let renderer;try{renderer=new T.WebGLRenderer({antialias:!touch,powerPreference:'high-performance'})}catch(e){$('error').hidden=false;throw e}
+let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){$('error').hidden=false;throw e}
 $('world').appendChild(renderer.domElement)
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(44,1,.05,900),clock=new T.Clock(),sun=new T.DirectionalLight(),hemi=new T.HemisphereLight(),sunTarget=new T.Object3D()
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(44,1,.25,790),clock=new T.Clock(),sun=new T.DirectionalLight(),hemi=new T.HemisphereLight(),sunTarget=new T.Object3D()
 scene.add(sun,sunTarget,hemi);sun.target=sunTarget
 scene.fog=new T.FogExp2(0xb1deff,.009)
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap
-sun.castShadow=true;sun.shadow.mapSize.set(gameWidth<850?1024:2048,gameWidth<850?1024:2048);Object.assign(sun.shadow.camera,{left:-18,right:18,bottom:-19,top:19,near:1,far:110});sun.shadow.bias=-.00032;sun.shadow.normalBias=.027
+renderer.shadowMap.enabled=!mobileGraphics;renderer.shadowMap.type=T.PCFSoftShadowMap
+sun.castShadow=true;sun.shadow.mapSize.set(gameWidth<850?1024:2048,gameWidth<850?1024:2048);Object.assign(sun.shadow.camera,{left:-18,right:18,bottom:-19,top:19,near:1,far:110});sun.shadow.bias=-.0005;sun.shadow.normalBias=.045
 const materials=new Map()
 function mat(c){if(c.isMaterial)return c;if(!materials.has(c))materials.set(c,new T.MeshStandardMaterial({color:c,roughness:.74,flatShading:true}));return materials.get(c)}
 const plain=c=>new T.MeshBasicMaterial({color:c})
@@ -1311,7 +1681,7 @@ c+=vec3(1.,.84,.58)*(.48*exp(-f*4.9)+.77*exp(-f*21.)+1.5*(1.-smoothstep(.032,.03
 }else{float a=sin(p.x*6.+t*3.)*.06+sin(p.x*12.-tm*.12)*.025+.18;
 float s=p.y-a;float u=ns(vec2(p.x*115.+s*19.+tm*.22,tm*.08));
 c+=mix(vec3(.015,.9,.51),vec3(.4,.11,.8),smoothstep(.01,.22,s))*(.42+.58*u)*exp(-abs(s)*8.)*smoothstep(-.026,.018,s);
-vec2 cell=p*144.;c+=step(.968,hash(floor(cell)))*exp(-dot(fract(cell)-.5,fract(cell)-.5)*59.)*(.6+.3*sin(tm+cell.x));
+vec2 cell=p*88.;c+=step(.968,hash(floor(cell)))*exp(-dot(fract(cell)-.5,fract(cell)-.5)*18.)*.38;
 c+=vec3(.63,.82,1.)*(.42*exp(-f*9.)+1.-smoothstep(.023,.024,f));}
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
@@ -1339,7 +1709,7 @@ function ridge(l){
  let col=C(0x234d80).lerp(C(0x6299bf),light).lerp(C(0x89b4dc).lerp(C(0xfffaff),light),snow)
  for(let k=0;k<3;k++)colors.setXYZ(j+k,col.r,col.g,col.b)
  }
- let m=new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide});mats.push(m);mountains.add(new T.Mesh(geom,m))
+ let m=new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide});mats.push(m);let ridgeMesh=new T.Mesh(geom,m);ridgeMesh.renderOrder=-10-l;mountains.add(ridgeMesh)
 }
 ridge(1);ridge(0)
 const S=.135,groundY=d=>-d*S,center=d=>d<18?0:(1-Math.exp(-(d-18)*.025))*(5.3*sin(d*.026+mode)+2.2*sin(d*.042))
@@ -1409,7 +1779,7 @@ for(let j=0;j<6;j++){
  box(g,0,-2.87,0,1.8,.17,1.4,dark);box(g,0,-2.63,.711,.55,.09,.03,white)
 }
 const shadeTex=(()=>{let c=document.createElement('canvas');c.width=c.height=128;let x=c.getContext('2d'),s=x.createRadialGradient(64,64,0,64,64,64);s.addColorStop(0,'#ffffff');s.addColorStop(.55,'#ffffff66');s.addColorStop(1,'#ffffff00');x.fillStyle=s;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})()
-function shadow(g,x,y,z,w,d,opacity){let o=mesh(g,new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:shadeTex,color:0x234477,opacity,transparent:true,depthWrite:false}),x,y,z);o.rotation.x=-PI/2-Math.atan(S);o.castShadow=o.receiveShadow=false;return o}
+function shadow(g,x,y,z,w,d,opacity){let o=mesh(g,new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:shadeTex,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,color:0x234477,opacity,transparent:true,depthWrite:false}),x,y,z);o.rotation.x=-PI/2-Math.atan(S);o.castShadow=o.receiveShadow=false;return o}
 function flagTexture(color,text){
  let c=document.createElement('canvas');c.width=512;c.height=128;let x=c.getContext('2d');x.fillStyle=color;x.fillRect(0,0,512,128);x.fillStyle='white';x.textAlign='center';x.font='italic 900 77px Arial';x.fillText(text,256,92,460)
  let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.MeshBasicMaterial({map:t,side:T.DoubleSide})
@@ -1498,7 +1868,7 @@ const contact=shadow(scene,0,.025,0,3.35,.96,.63)
 const flakesN=1650,flakesData=new Float32Array(flakesN*3)
 for(let i=0;i<flakesData.length;i++)flakesData[i]=rnd()*34-17
 let snowGeo=new T.BufferGeometry();snowGeo.setAttribute('position',new T.BufferAttribute(flakesData,3))
-const flakes=new T.Points(snowGeo,new T.PointsMaterial({color:white,size:.091,map:shadeTex,transparent:true,opacity:.91,depthWrite:false}));flakes.frustumCulled=false;scene.add(flakes)
+const flakes=new T.Points(snowGeo,new T.PointsMaterial({color:white,size:.072,map:shadeTex,transparent:true,opacity:.64,depthWrite:false}));flakes.frustumCulled=false;scene.add(flakes)
 function weather(index){
  mode=index;let o=cfg[mode];arena.dataset.mode=mode
  sun.color.set(o.light);sun.intensity=o.power;hemi.color.set(o.amb);hemi.groundColor.set(o.bounce);hemi.intensity=o.fill
@@ -1506,26 +1876,29 @@ function weather(index){
  floorMat.color.set(o.snow);scene.fog.color.set(o.fog)
  mats.forEach((m,j)=>{m.color.set([0xffffff,0xffb4ab,0x5595cd][mode]);m.transparent=true;m.opacity=j?.86:.81})
 }
+let bufferWidth=0,bufferHeight=0,bufferRatio=0
 function resize(){
  aspect=gameWidth/gameHeight;isPortrait=aspect<=1
- renderer.setPixelRatio(min(window.devicePixelRatio||1,1.6,sqrt(2700000/(gameWidth*gameHeight))))
- renderer.setSize(gameWidth,gameHeight,false);cam.aspect=aspect;cam.updateProjectionMatrix()
+ const pixelRatio=min(window.devicePixelRatio||1,mobileGraphics?1.35:1.6,sqrt(2700000/(gameWidth*gameHeight)))
+ if(gameWidth===bufferWidth&&gameHeight===bufferHeight&&pixelRatio===bufferRatio)return
+ bufferWidth=gameWidth;bufferHeight=gameHeight;bufferRatio=pixelRatio
+ renderer.setDrawingBufferSize(gameWidth,gameHeight,pixelRatio)
+ cam.aspect=aspect;cam.updateProjectionMatrix()
 }
 resize();listen('resize',resize)
 
-//细雪的漫反射和微小反光跟随观察角度变化
+//用连续的雪面纹理避免移动时高频亮点闪烁
 floorMat.onBeforeCompile=shader=>{
  shader.vertexShader='varying vec3 snowCoord;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n snowCoord=position;')
  shader.fragmentShader=`
  varying vec3 snowCoord;
- float grain(vec2 p){vec3 h=fract(vec3(p.xyx)*.1031);h+=dot(h,h.zxy+33.33);return fract((h.x+h.y)*h.z);}
+ 
  `+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  vec2 s=snowCoord.xz;
  float span=length(s-cameraPosition.xz);
  float roll=sin(s.x*2.3+sin(s.y*.79)*1.6)+.45*sin(s.x*4.+s.y*1.4);
- float tex=grain(floor(s*84.))-.5;
- float sparkle=step(.992,grain(floor(s*23.)))*smoothstep(.73,.96,sin(s.x*12.+s.y*.27+cameraPosition.z*.59));
- diffuseColor.rgb+=vec3(roll*.013+tex*.036+sparkle*.72)*(1.-smoothstep(5.,30.,span));`)
+ float tex=sin(s.x*4.7+s.y*.9)*cos(s.x*1.7-s.y*2.6);
+ diffuseColor.rgb+=vec3(roll*.011+tex*.006)*(1.-smoothstep(5.,30.,span));`)
 }
 const pickupN=320,shards=new Float32Array(pickupN*3).fill(-1000),burstGeo=new T.BufferGeometry(),burstState=[]
 burstGeo.setAttribute('position',new T.BufferAttribute(shards,3))
@@ -1586,27 +1959,38 @@ function populate(start){
  if(start===L-L%100)gate(center(L),L,0,true)
 }
 function resetMap(){
- course.traverse(m=>{if(m.isMesh&&m.geometry!==gemGeo&&m.material!==mergedMat)m.geometry.dispose();if(m.isInstancedMesh)m.dispose()})
+ course.traverse(m=>{if(m.isMesh&&m.geometry!==gemGeo&&(m.material!==mergedMat||m.userData.unique))m.geometry.dispose();if(m.isInstancedMesh)m.dispose()})
  course.clear();objects=[];sections.clear();for(let i=-100;i<300;i+=100)populate(i)
 }
+let cameraVel=0,cameraLane=0
 function view(dt){
  let menu=state==='menu',moving=state==='play',k=menu?0:smooth(travel/1.25),tempo=elapsed
  let y=groundY(dist),x=center(dist)+lane
  aim=decay(aim,0,drag?0:1.25,dt);orbit=decay(orbit,aim,7,dt)
  const a=(orbit+.079*sin(tempo*.37))*(1-k)
  let zoom=isPortrait?max(8.35,3.87/aspect):max(5.29,6.45/aspect)
- let fov=mix(42,(boost?71:62)+(isPortrait?5:0),k)
- cam.fov=decay(cam.fov,fov,7,dt)
+ let fov=mix(42,(boost?66:62)+(isPortrait?5:0),k)
+ cam.fov=decay(cam.fov,fov,travel<1?7:4,dt)
+ // Stabilize the camera independently of the actual steering and collisions.
+ if(travel<.06||menu||dt>.25){cameraVel=vel;cameraLane=lane}
+ cameraVel=decay(cameraVel,vel,11,dt)
+ cameraLane=decay(cameraLane,lane,17,dt)
  let lean=vel*.042
- let follow=isPortrait?9.4:7.16,side=(lane*.139+vel*.049)*(isPortrait?.48:1);cam.position.set(x+sin(a)*zoom*(1-k)-k*side,y+mix(1.45,(isPortrait?4.28:3.64)+alt*.41,k),-dist+mix(zoom*cos(a),follow,k))
- cam.lookAt(x+((isPortrait?.097:.25)*(center(dist+18)-center(dist))+.15*side)*k,y+mix(1.07,.93+alt*.16,k),-dist-4.9*k)
- cam.rotateZ(-lean*.049*k)
+ // Pitch from the local grade, keeping the board near the lower quarter.
+ const follow=isPortrait?10.6:8.55,side=(lane*.088+cameraVel*.025)*(isPortrait?.48:1)
+ const gradeHere=S
+ const high=(isPortrait?7.35:6.65)+follow*gradeHere+alt*.42
+ const pitch=Math.atan2(high-1.05-alt*.16,follow)-(isPortrait?.264:.273)
+ const focusY=high-Math.tan(pitch)*(follow+5)
+ cam.position.set(x+sin(a)*zoom*(1-k)-k*side+(cameraLane-lane)*.54*k,y+mix(1.45,high,k),-dist+mix(zoom*cos(a),follow,k))
+ cam.lookAt(x+((isPortrait?.097:.23)*(center(dist+18)-center(dist))+.15*side)*k,y+mix(1.07,focusY,k),-dist-5*k)
+ cam.rotateZ(-cameraVel*.00092*k)
  cam.setViewOffset(gameWidth,gameHeight,-gameWidth*(isPortrait?.034:.186)*(1-k),gameHeight*(isPortrait?-.058:-.096)*(1-k),gameWidth,gameHeight)
  rider.position.set(x,y+alt-.041,-dist)
  rider.rotation.set(-Math.atan(S),mix(-.46,-PI*.81,k)-lean*.44,0)
  board.rotation.y=mix(.19,.77,k)-lean*.57;board.rotation.z=alt*.062;board.rotation.x=0;board.position.y=0;board.rotation.y+=spin
  body.rotation.y=mix(.15,.72,k)+spin
- rider.visible=cool<=0||Math.floor(cool*8)%3!==1;body.rotation.z=mix(.073,-lean*.38,k)
+ rider.visible=true;body.rotation.z=mix(.073,-lean*.38,k)
  upper.rotation.z=.077-.4*lean;upper.rotation.x=.12+.042*sin(tempo*2.55)+.28*k+.21*Number(boost);upper.rotation.y=.25-1.01*k
  upper.position.y=.905+.026*sin(tempo*2.55)-.115*k
  head.rotation.y=-.135+.115*sin(tempo*.87)+lean*.66
@@ -1691,7 +2075,7 @@ function spraySnow(count,burst=false){
  }}
 const tracks=new Float32Array(170*18).fill(-2000),trackGeo=new T.BufferGeometry()
 trackGeo.setAttribute('position',new T.BufferAttribute(tracks,3))
-const track=new T.Mesh(trackGeo,new T.MeshBasicMaterial({color:0x6792c1,transparent:true,opacity:.39,depthWrite:false,side:T.DoubleSide}))
+const track=new T.Mesh(trackGeo,new T.MeshBasicMaterial({color:0x6792c1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,transparent:true,opacity:.32,depthWrite:false,side:T.DoubleSide}))
 track.frustumCulled=false;scene.add(track);let lastD=-1,lastX=0,trailN=0
 function trails(dt){
  if(alt<=.06){
@@ -1700,7 +2084,7 @@ function trails(dt){
  if(dist-lastD>.43){
  if(lastD>=0){
  let w=.114+abs(vel)*.019,i=trailN++%170*18
- for(let [xx,d,s] of [[x,dist,1],[lastX,lastD,-1],[x,dist,-1],[lastX,lastD,-1],[x,dist,1],[lastX,lastD,1]]){tracks[i++]=xx+s*w;tracks[i++]=groundY(d)+.015;tracks[i++]=-d}
+ for(let [xx,d,s] of [[x,dist,1],[lastX,lastD,-1],[x,dist,-1],[lastX,lastD,-1],[x,dist,1],[lastX,lastD,1]]){tracks[i++]=xx+s*w;tracks[i++]=groundY(d)+.024;tracks[i++]=-d}
  trackGeo.attributes.position.needsUpdate=true}
  lastD=dist;lastX=x}
  }else lastD=-1
@@ -1722,7 +2106,7 @@ function hud(){
  $('gems').textContent=collected;$('hearts').textContent='♥'.repeat(health)+'♡'.repeat(3-health)
  $('combo').textContent=chain>1?'×'+min(5,chain)+' 连门':''
  $('charge').textContent=boost?'极速滑行':energy<10?'恢复中':'加速能量'
- $('flash').style.opacity=flash
+ $('flash').style.opacity=flash*.28
 }
 function jump(ramp=false){
  if(alt>0||vertical>0||state!=='play')return
@@ -1733,7 +2117,7 @@ function jump(ramp=false){
 }
 function update(dt){
  travel+=dt;cool=max(0,cool-dt);flash=decay(flash,0,5,dt)
- let dir=Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft))
+ let dir=clamp(Number(!!(keys.KeyD||keys.ArrowRight))-Number(!!(keys.KeyA||keys.ArrowLeft))+stick.axis,-1,1)
  boost=!!(keys.ShiftLeft||keys.ShiftRight||keys.ArrowUp||keys.KeyW)&&energy>0&&!freeze
  if(energy<1)freeze=1
  if(energy>18)freeze=0
@@ -1778,7 +2162,7 @@ function update(dt){
  if(health===0||dist>=cfg[mode].len)finish(health>0)
 }
 function change(s){
- arena.dataset.state=state=s;keys={};buffered=0;drag=null
+ arena.dataset.state=state=s;stick.reset();keys={};root.querySelectorAll('[data-key]').forEach(b=>b.pressId=null);buffered=0;drag=null
  if(state!=='play')stopAudio()
  $('dialog').hidden=s==='play'||s==='menu'
  $('closeBtn').hidden=s==='result';$('again').hidden=s!=='pause';$('home').hidden=s==='guide'
@@ -1832,8 +2216,8 @@ listen('blur',()=>{keys={};pause()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()},{signal:disposer.signal})
 for(let b of root.querySelectorAll('[data-key]')){
  let c=b.dataset.key
- b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keys[c]=true;if(c==='Space')buffered=.16}
- b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>delete keys[c]
+ b.onpointerdown=e=>{if(state!=='play'||b.pressId!=null)return;e.preventDefault();b.pressId=e.pointerId;b.setPointerCapture(e.pointerId);keys[c]=true;if(c==='Space')buffered=.16}
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{if(b.pressId===e.pointerId){b.pressId=null;delete keys[c]}}
 }
 let canvas=renderer.domElement
 canvas.onpointerdown=e=>{if(state==='menu'){drag=[along(e),aim];canvas.setPointerCapture(e.pointerId)}}
@@ -1842,10 +2226,14 @@ canvas.onpointerup=canvas.onpointercancel=()=>drag=null
 
 
 
-const detectHands=on=>wrap.classList.toggle('hands',prefs.input==='auto'?on:prefs.input==='touch')
+const detectHands=on=>{
+ const shown=prefs.input==='auto'?on:prefs.input==='touch'
+ if(!shown&&wrap.classList.contains('hands'))stick.reset()
+ wrap.classList.toggle('hands',shown)
+}
 detectHands(touch)
 listen('pointerdown',e=>detectHands(e.pointerType!=='mouse'),true)
-listen('keydown',e=>detectHands(false),true)
+listen('keydown',e=>{if(/^(Arrow|Key[WASD]|Space|Shift|Enter)/.test(e.code))detectHands(false)},true)
 if(!prefs.sound&&!mute)$('sound').click()
 
 
@@ -1871,7 +2259,7 @@ let lastInput=null,touch=initialTouch()
 const stages=['序章','第一章','第二章','第三章','第四章','终章'],names=['一副雪板','雪原初行','林海传信','风雪同行','黎明之前','山河无恙']
 const notes=[
 ['从猎人到滑雪队','1933 年冬，黑龙江饶河一带积雪很深。饶河抗日游击队从猎人踏雪板追赶野兽的办法中得到启发，开始探索雪地滑行。','辽报'],
-['一把借来的刨子','没有工具，就向群众借。没有经验，就向群众请教。战士们一边试、一边改，做出了自己的滑雪板，组建了“板子队”。','辽报'],
+['借来的工具','没有工具，就向群众借。没有经验，就向群众请教。战士们一边试、一边改，做出了自己的滑雪板，组建了“板子队”。','辽报'],
 ['雪板走进课堂','饶河抗日游击队是东北抗日联军第七军的前身。后来，东北抗联的政治军事学校把滑雪板练习列入军事课，个人练出的本领得以传给更多人。','新华社、辽报'],
 ['为什么踏上雪板','冬天，积雪使徒步行动十分困难。为了抗击侵略、争取民族独立，战士们从零学起，借助自制雪具在林海雪原间快速行动。','新华社'],
 ['留在展柜里的证物','哈尔滨的东北烈士纪念馆收藏着抗联队员用过的木制滑雪板和制作雪板用的刨刃子。文物留存了真实的历史，游戏中的送信、接应和运送补给是虚构情节。','新华社']]
@@ -1907,25 +2295,27 @@ const mainSheet=document.getElementById('gameStyle')
 const standardSheet=mainSheet.textContent
 let sideways=false,gameWidth=innerWidth,gameHeight=innerHeight
 function phoneScreen(){
- return !desktopOS&&(mobileOS||coarse.matches&&!fine.matches)&&Math.min(innerWidth,innerHeight)<=600
+ return (prefs.input==='touch'||(!desktopOS&&(mobileOS||coarse.matches&&!fine.matches)))&&Math.min(innerWidth,innerHeight)<=600
 }
 function along(e){return sideways?e.clientY:e.clientX}
 function gameStyleFor(css){
  if(!sideways)return css
  // A quarter turn swaps physical axes, media queries and notch insets.
  const edges={top:'right',right:'bottom',bottom:'left',left:'top'}
- return css.replace(/@media([^{]+)/g,(_,q)=>'@media'+q
+ return (css+'\n.arena #dialog .card{touch-action:none}').replace(/@media([^{]+)/g,(_,q)=>'@media'+q
    .replace(/(min|max)-aspect-ratio:\s*(\d+)\/(\d+)/g,(_,bound,a,b)=>(bound==='max'?'min':'max')+'-aspect-ratio:'+b+'/'+a)
    .replace(/width|height|portrait|landscape/g,k=>({width:'height',height:'width',portrait:'landscape',landscape:'portrait'})[k]))
-  .replace(/(\d)(vw|vh)\b/g,(_,n,u)=>n+(u==='vw'?'vh':'vw'))
+  .replace(/(\d)([dsl]?v[wh])\b/g,(_,n,u)=>n+u.slice(0,-1)+(u.endsWith('w')?'h':'w'))
   .replace(/safe-area-inset-(left|top|right|bottom)/g,(_,k)=>'safe-area-inset-'+edges[k])
 }
 function fitDisplay(){
  const prev=sideways
+ const oldW=gameWidth,oldH=gameHeight
  sideways=phoneScreen()&&prefs.landscape!==false&&innerHeight>innerWidth
  gameWidth=sideways?innerHeight:innerWidth
  gameHeight=sideways?innerWidth:innerHeight
  const body=document.body
+ if((oldW!==gameWidth||oldH!==gameHeight)&&screenMode==='play')clearHands()
  if(prev!==sideways){
   mainSheet.textContent=sideways?gameStyleFor(standardSheet):standardSheet
   body.classList.toggle('sideways',sideways)
@@ -1961,6 +2351,61 @@ function addDisplaySwitch(){
  el('saves').before(flip);fitDisplay()
 }
 addEventListener('resize',fitDisplay)
+
+// A portrait WebView still measures native pan gestures in device coordinates.
+// Map a drag to the rotated page's own scroll axis and leave taps intact.
+let panelPan=null
+document.addEventListener('touchstart',e=>{
+ panelPan=null
+ if(!sideways||e.touches.length!==1||screenMode==='play')return
+ const path=e.composedPath()
+ if(path.some(o=>o.type==='range'))return
+ const box=path.find(o=>o instanceof HTMLElement&&o.scrollHeight>o.clientHeight+1&&/auto|scroll/.test(getComputedStyle(o).overflowY))
+ if(!box)return
+ const t=e.touches[0]
+ panelPan={box,id:t.identifier,x:t.clientX,y:t.clientY,top:box.scrollTop,active:false}
+},{passive:true,capture:true})
+document.addEventListener('touchmove',e=>{
+ const g=panelPan
+ if(!g||!sideways||!g.box.isConnected||e.touches.length!==1)return
+ const t=e.touches[0]
+ if(t.identifier!==g.id)return
+ const dx=t.clientX-g.x
+ if(!g.active&&Math.abs(dx)<5)return
+ if(e.cancelable)e.preventDefault()
+ g.active=true
+ g.box.scrollTop=g.top+dx
+},{passive:false,capture:true})
+for(const name of ['touchend','touchcancel'])document.addEventListener(name,()=>{panelPan=null},{passive:true,capture:true})
+
+// Keep the HTML range's native keyboard and accessibility behavior.
+function wireLabRange(field){
+ let drag=null
+ function move(e){
+  if(!drag||drag.id!==e.pointerId)return
+  const raw=(drag.rotated?e.clientY:e.clientX)-drag.start
+  const ratio=Math.max(0,Math.min(1,raw/drag.length))
+  const before=field.value
+  field.value=Number(field.min)+(Number(field.max)-Number(field.min))*ratio
+  if(before!==field.value)field.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ field.addEventListener('pointerdown',e=>{
+  if(drag||e.button!==0)return
+  const r=field.getBoundingClientRect()
+  e.preventDefault()
+  field.setPointerCapture(e.pointerId)
+  drag={id:e.pointerId,rotated:sideways,start:(sideways?r.top:r.left)+8,length:Math.max(1,(sideways?r.height:r.width)-16),old:field.value}
+  move(e)
+ })
+ field.addEventListener('pointermove',move)
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])field.addEventListener(event,e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  if(event==='pointerup')move(e)
+  const changed=drag.old!==field.value
+  drag=null
+  if(changed)field.dispatchEvent(new Event('change',{bubbles:true}))
+ })
+}
 
 // Original procedural winter landscape and ski patrol
 function drawPoster(){
@@ -2271,6 +2716,7 @@ function validateSave(data){
   else if(key==='fl3.quality')requireField(whole(a,0,2))
   else requireField(inRange(a,0,1e9))
  }
+ if(data.museum!==undefined)requireField(whole(data.museum,0,255))
  if(data.experiment!==undefined){
   const ex=data.experiment
   const valid=x=>x&&whole(x.a,6,18)&&inRange(x.mu,.02,.09)&&whole(x.m,45,100)&&typeof x.tuck==='boolean'
@@ -2367,8 +2813,8 @@ function home(){
  const caption=book.phase==='end'?'纪念册':book.checkpoint?'继续滑行':active?'继续故事':'故事模式'
  const more=vault.open?'进入冰雪乐园　→':lockSvg+'冰雪乐园　'+book.runs.length+' / 5'
  const progress=active?(book.checkpoint?maps[book.s].name:names[book.s])+'　·　'+checkpointLabel(book):'序章　 一副雪板'
- setScreen('home','<header><div class="brand"><b>★</b> 东北抗联 · 雪地纪行</div><div>'+btn('saves','我的存档',false)+btn('gear','操作设置',false)+btn('archives','史料馆',false)+'</div></header><div id="hero"><div class="eyebrow"><i></i> 白 山 黑 水　 /　 一 九 三 三</div><h1>雪原烽火</h1><div class="tag">一副木雪板，一支穿行于林海的抗日队伍。</div><div class="startrow">'+btn('start',caption)+btn('lab','物理实验室',false)+'</div></div><footer><button id="quickSave"><i class="'+(diskOK?'ok':'')+'"></i>'+(diskOK?progress:'临时存档 · 请导出')+'</button><button id="lodge" class="'+(vault.open?'opened':'')+'">'+more+'</button></footer>')
- addDisplaySwitch();bind('start',render);bind('lab',()=>labDesk('home'));bind('lodge',lodge)
+ setScreen('home','<header><div class="brand"><b>★</b> 东北抗联 · 雪地纪行</div><div>'+btn('saves','我的存档',false)+btn('gear','操作设置',false)+btn('archives','史料馆',false)+'</div></header><div id="hero"><div class="eyebrow"><i></i> 白 山 黑 水　 /　 一 九 三 三</div><h1>雪原烽火</h1><div class="tag">一副木雪板，一支穿行于林海的抗日队伍。</div><div class="startrow">'+btn('start',caption)+btn('mapChallenge',(vault.open?'':lockSvg)+'地图挑战',false)+btn('lab','物理实验室',false)+'</div></div><footer><button id="quickSave"><i class="'+(diskOK?'ok':'')+'"></i>'+(diskOK?progress:'临时存档 · 请导出')+'</button><button id="lodge" class="'+(vault.open?'opened':'')+'">'+more+'</button></footer>')
+ addDisplaySwitch();bind('start',render);bind('mapChallenge',openMaps);bind('lab',()=>labDesk('home'));bind('lodge',lodge)
  bind('saves',()=>savePanel());bind('quickSave',()=>savePanel());bind('gear',()=>settings(home));bind('archives',archive)
 }
 
@@ -2418,23 +2864,33 @@ function trialReport(trial,ten,time){
 }
 function labSlope(p){
  const tilt=p.tuck?40:13
- return '<svg viewBox="0 0 500 170" aria-label="坡度和滑行姿态示意图" role="img"><defs><linearGradient id="cold" x2="0" y2="1"><stop stop-color="#6aa2ba"/><stop offset="1" stop-color="#dff2f4"/></linearGradient></defs>'+
+ return '<svg preserveAspectRatio="xMidYMid slice" viewBox="0 0 500 170" aria-label="坡度和滑行姿态示意图" role="img"><defs><linearGradient id="cold" x2="0" y2="1"><stop stop-color="#6aa2ba"/><stop offset="1" stop-color="#dff2f4"/></linearGradient></defs>'+
  '<path fill="url(#cold)" d="M0 0H500V170H0Z"/><circle fill="#fff6cf" cx="393" cy="45" r="23"/><path fill="#e5f3f6" d="M0 103L84 40 132 78 158 59 250 114 337 32 388 94 456 41 500 75V170H0Z"/><path fill="#a9cbd9" d="M0 103L84 40 57 90 74 81 43 139M132 78L158 59 142 91 180 84 230 127M249 115L337 32 309 84 325 76 310 119M386 95L456 41 430 105 456 88 489 140H360Z"/>'+
  '<path fill="#6a99af" d="M0 105L80 71 146 113 193 96 273 145 374 92 417 110 500 72V170H0Z"/>'+
  Array.from({length:34},(_,i)=>'<path fill="'+(i%3?'#366579':'#4c798a')+'" transform="translate('+i*16+' '+(136-15*Math.sin(i*.5))+') scale('+(.4+(i*19%13)/20)+')" d="M0 -62L-11 -37H-6L-19 -17H-11L-24 2H24L11 -17H19L6 -37H11Z"/>').join('')+
- '<g transform="translate(230 100) rotate('+p.a+')"><path fill="#f7fcff" d="M-270 0H320V260H-270Z"/><path stroke="#accbd9" d="M-270 7H90M-190 10H0M147 14H280"/><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path stroke="#1f4259" stroke-width="5" d="M-62 -2H64Q74 -2 79 -8"/><path stroke="#15354a" stroke-width="12" d="M-6 -9L10 -26 -14 -36"/><g transform="translate(-14 -36) rotate('+tilt+')"><path stroke="#b53924" stroke-width="21" d="M0 0L10 -24"/><circle fill="#193c54" cx="14" cy="-42" r="12"/><path stroke="#f6bb6c" stroke-width="5" d="M14 -43L25 -43"/><path stroke="#284458" stroke-width="2" d="M35 -17L-49 60"/><path stroke="#f06138" stroke-width="10" d="M10 -25L13 -8 35 -17"/></g><path stroke="#ce4228" stroke-width="3" d="M72 -29H'+(130+p.a*3)+'l-10 -6m10 6l-10 6"/></g></g><path stroke="#5288a0" stroke-dasharray="5 4" d="M230 100H475"/><rect x="414" y="72" width="57" height="28" rx="8" fill="#f2fcff"/><text x="428" y="93" font-family="Arial" font-weight="bold" font-size="17" fill="#16394e">'+p.a+'°</text></svg>'
+ '<g class="slope" transform="translate(230 100) rotate('+p.a+')"><path fill="#f7fcff" d="M-270 0H320V260H-270Z"/><path stroke="#accbd9" d="M-270 7H90M-190 10H0M147 14H280"/><g stroke-linejoin="round" stroke-linecap="round" fill="none"><path stroke="#1f4259" stroke-width="5" d="M-62 -2H64Q74 -2 79 -8"/><path stroke="#15354a" stroke-width="12" d="M-6 -9L10 -26 -14 -36"/><g class="posture" transform="translate(-14 -36) rotate('+tilt+')"><path stroke="#b53924" stroke-width="21" d="M0 0L10 -24"/><circle fill="#193c54" cx="14" cy="-42" r="12"/><path stroke="#f6bb6c" stroke-width="5" d="M14 -43L25 -43"/><path stroke="#284458" stroke-width="2" d="M35 -17L-49 60"/><path stroke="#f06138" stroke-width="10" d="M10 -25L13 -8 35 -17"/></g><path class="slopeArrow" stroke="#ce4228" stroke-width="3" d="M72 -29H'+(130+p.a*3)+'l-10 -6m10 6l-10 6"/></g></g><path stroke="#5288a0" stroke-dasharray="5 4" d="M230 100H475"/><rect x="414" y="72" width="57" height="28" rx="8" fill="#f2fcff"/><text x="428" y="93" font-family="Arial" font-weight="bold" font-size="17" fill="#16394e">'+p.a+'°</text></svg>'
 }
 function labChart(m,r){
- const top=Math.ceil(Math.max(...m.speeds,...r.speeds)/20)*20+10,base=Math.max(0,Math.floor(Math.min(...m.speeds,...r.speeds)/10)*10-10)
+ // Full speed range of the experiment is 14.4–122.4 km/h.
+ const top=125,base=0
  const x=i=>38+i*8.48,y=v=>167-(v-base)/(top-base)*146
  const line=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('')
+ const chart=el('curves')
+ if(chart.firstElementChild){
+  const d=line(m.speeds)
+  chart.querySelector('.wash').setAttribute('d',d+'V167H38Z')
+  chart.querySelector('.curve').setAttribute('d',d)
+  chart.querySelector('.reference').setAttribute('d',line(r.speeds))
+  chart.querySelector('circle').setAttribute('cy',y(m.v))
+  return
+ }
  let grid=''
- for(let i=0;i<=4;i++){
-  let v=base+(top-base)*i/4
+ for(let i=0;i<=5;i++){
+  let v=base+(top-base)*i/5
   grid+='<path stroke="#ffffff23" d="M38 '+y(v)+'H462"/><text x="33" y="'+(y(v)+4)+'" text-anchor="end">'+(+v.toFixed(1))+'</text>'
  }
  for(let i=0;i<=5;i++)grid+='<text x="'+x(i*10)+'" y="191" text-anchor="middle">'+2*i+(i===5?' s':'')+'</text>'
- return '<svg viewBox="0 0 485 202" role="img" aria-label="前十秒速度随时间变化曲线"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#65e0d9" stop-opacity=".28"/><stop offset="1" stop-color="#65e0d9" stop-opacity="0"/></linearGradient></defs><g class="axis" fill="#c5deea" font-size="14" font-family="Arial">'+grid+'</g><path fill="url(#wash)" d="'+line(m.speeds)+'V167H38Z"/><path stroke="#63ead7" stroke-width="3.5" fill="none" d="'+line(m.speeds)+'"/><path stroke="#ffd28b" stroke-width="2" stroke-dasharray="6 6" fill="none" d="'+line(r.speeds)+'"/><circle cx="462" cy="'+y(m.v)+'" r="5" fill="#63ead7"/></svg>'
+ chart.innerHTML='<svg viewBox="0 0 485 202" role="img" aria-label="前十秒速度随时间变化曲线"><defs><linearGradient id="wash" x2="0" y2="1"><stop stop-color="#65e0d9" stop-opacity=".28"/><stop offset="1" stop-color="#65e0d9" stop-opacity="0"/></linearGradient></defs><g class="axis" fill="#c5deea" font-size="14" font-family="Arial">'+grid+'</g><path class="wash" fill="url(#wash)" d="'+line(m.speeds)+'V167H38Z"/><path class="curve" stroke="#63ead7" stroke-width="3.5" fill="none" d="'+line(m.speeds)+'"/><path class="reference" stroke="#ffd28b" stroke-width="2" stroke-dasharray="6 6" fill="none" d="'+line(r.speeds)+'"/><circle cx="462" cy="'+y(m.v)+'" r="5" fill="#63ead7"/></svg>'
 }
 function labDesk(source){
  labSource=source
@@ -2457,24 +2913,44 @@ function labDesk(source){
   let m=labModel(p),r=labModel(ex.ref)
   const changes=Object.keys(labDefault).filter(k=>p[k]!==ex.ref[k])
   for(let k of ['a','mu','m']){
-   el('tune'+k).value=p[k];el('show'+k).textContent=k==='a'?p.a+'°':k==='mu'?p.mu.toFixed(2):p.m+' kg'
+   if(+el('tune'+k).value!==p[k])el('tune'+k).value=p[k];el('show'+k).textContent=k==='a'?p.a+'°':k==='mu'?p.mu.toFixed(2):p.m+' kg'
   }
   for(let i=0;i<2;i++){
    el('pose'+i).setAttribute('aria-pressed',i===+p.tuck);el('trial'+i).setAttribute('aria-pressed',i===+!ex.auto)
   }
   el('trySlope').textContent=p.a>=16?'换缓坡':'换陡坡'
   el('tryIce').textContent=p.mu===.02?'换雪面':'换冰面'
-  el('hill').innerHTML=labSlope(p)
-  const unit=(label,v,u)=>'<div>'+label+'<div><b>'+v+'</b> '+u+'</div></div>'
-  el('labValues').innerHTML=unit('第 10 秒速度',m.v.toFixed(1),'km/h')+unit('300 米用时',m.time.toFixed(2),'s')+unit('初始加速度',m.acc.toFixed(2),'m/s²')
-  el('curves').innerHTML=labChart(m,r)
+  const hill=el('hill')
+  if(!hill.firstElementChild)hill.innerHTML=labSlope(p)
+  if(hill.dataset.pose!==p.a+'_'+p.tuck){
+   hill.dataset.pose=p.a+'_'+p.tuck
+   hill.querySelector('.slope').setAttribute('transform','translate(230 100) rotate('+p.a+')')
+   hill.querySelector('.posture').setAttribute('transform','translate(-14 -36) rotate('+(p.tuck?40:13)+')')
+   hill.querySelector('.slopeArrow').setAttribute('d','M72 -29H'+(130+p.a*3)+'l-10 -6m10 6l-10 6')
+   hill.querySelector('text').textContent=p.a+'°'
+  }
+  const values=el('labValues')
+  if(!values.childElementCount){
+   const unit=(label,u)=>'<div>'+label+'<div><b></b> '+u+'</div></div>'
+   values.innerHTML=unit('第 10 秒速度','km/h')+unit('300 米用时','s')+unit('初始加速度','m/s²')
+  }
+  const digits=[m.v.toFixed(1),m.time.toFixed(2),m.acc.toFixed(2)]
+  values.querySelectorAll('b').forEach((b,i)=>{if(b.textContent!==digits[i])b.textContent=digits[i]})
+  labChart(m,r)
   el('refSpeed').textContent=r.v.toFixed(1)+' km/h';el('refDesc').textContent=labDesc(ex.ref)
   const tips={a:'坡度越大，沿坡向下的重力分量越大。',mu:'摩擦系数越大，雪面对滑行的阻碍越大。',m:'同速同姿态时，质量越大，风阻产生的减速度越小。',tuck:'低姿能减小迎风面积，速度越快，效果越明显。'}
   el('hintLab').innerHTML=changes.length?'<b>10 秒速度差 '+diffLab(m.v-r.v)+' km/h</b>　'+(changes.length===1?tips[changes[0]]:'已改变 '+changes.length+' 个条件。只改一项更容易判断原因。'):'当前曲线与对照组重合。切换姿态或拖动滑块，观察速度变化。'
   el('helpLab').textContent=ex.auto?'锁定方向和加减速，检验预测结果。':'自由控制转向、制动、加速和跳跃。'
  }
  for(let k of ['a','mu','m']){
-  el('tune'+k).oninput=e=>{p[k]=+e.target.value;draw()};el('tune'+k).onchange=sync
+  const field=el('tune'+k)
+  wireLabRange(field)
+  let repaint=0
+  field.oninput=()=>{
+   p[k]=Number(field.value)
+   if(!repaint)repaint=requestAnimationFrame(()=>{repaint=0;if(field.isConnected)draw()})
+  }
+  field.onchange=()=>{cancelAnimationFrame(repaint);repaint=0;draw();sync()}
  }
  for(let i=0;i<2;i++){
   bind('pose'+i,()=>{p.tuck=!!i;sync();draw()})
@@ -2493,11 +2969,533 @@ function labDesk(source){
  bind('logLab',()=>{
   const log=el('runLog');log.hidden=!log.hidden;if(log.hidden)return
   log.innerHTML='<div class="labLine"><strong>最近六次试滑</strong><button id="closeLog">收起　↑</button></div>'+(ex.runs.length?ex.runs.map((v,i)=>'<button class="labRecord" id="useRun'+i+'"><span>'+(v.auto?'自动':'手动')+'　'+labDesc(v.p)+'<br>10 秒实测 '+(v.ten===null?'未记录':v.ten.toFixed(1)+' km/h')+'　·　用时 '+v.time.toFixed(2)+' s</span><b>复用条件</b></button>').join(''):'<p>完成 300 米试滑后，这里会保留实测速度和用时。</p>')
-  bind('closeLog',()=>{log.hidden=true;el('logLab').focus()})
+  bind('closeLog',()=>{log.hidden=true;page.scrollTop=0;el('logLab').focus({preventScroll:true})})
   ex.runs.forEach((v,i)=>bind('useRun'+i,()=>{p={...v.p};ex.auto=v.auto;sync();draw();log.hidden=true;page.scrollTop=0}))
-  log.scrollIntoView({block:'nearest'})
+  page.scrollTop=log.offsetTop-12
  })
  draw()
+}
+
+// Shared labels for the reading room, case panels and the three-dimensional tour.
+const museumRefs=[...sources,
+ ['澎湃号·政务　2025.09.02','东北抗联十四年⑧｜密营岁月','https://www.thepaper.cn/newsDetail_forward_31529312'],
+ ['黑龙江省文化和旅游厅','赵一曼领导哈尔滨电车工人大罢工时的电车','https://wlt.hlj.gov.cn/wlt/c116709/202509/c00_31869888.shtml'],
+ ['哈尔滨新闻网·冰城+　抗日战争纪念网转载','一把小口琴吹出穿透黑暗的音符','https://m.krzzjn.com/show-446-125120.html'],
+ ['黑龙江省文化和旅游厅','东北烈士纪念馆 · 馆藏介绍','https://wlt.hlj.gov.cn/wlt/c114195/202011/c00_31051874.shtml'],
+ ['李文琪　《新青年》2025 年第 8 期','杨靖宇的大衫和褥子','https://m.fx361.com/news/2025/0826/29532416.html'],
+ ['新华网　国际在线转载　2025.06.29','在东北烈士纪念馆，追思东北抗联烈士','https://news.cri.cn/20250629/20f01bdc-3d8a-809b-f372-e0ecd2392ecc.html'],
+ ['抗日战争纪念网','1933 年赵一曼领导哈尔滨电车工人大罢工时的电车','https://www.krzzjn.com/show-1717-150837.html']
+]
+const wings=['雪上的路','密营的日子','城市的回声','见字如面']
+const exhibits=[
+ {name:'木制滑雪板',title:'雪深的时候，路在哪里',when:'1933 年冬起',where:'黑龙江 · 饶河',refs:[0,1],look:'沿着板面看向微微翘起的前端，再看脚下的固定带。想象把脚从深雪里一次次拔出来，和借长板滑过雪面的差别。',
+ story:['1933 年冬，饶河一带积雪很深。饶河抗日游击队在乌苏里江一带活动，步行赶路十分吃力。猎人追赶野兽时脚下的长板，让队员们看到了另一种过雪的办法。','这支游击队后来成为东北抗联第七军的前身。队员们自己制作雪具，踏上木板、用木棍撑地，在林间练习滑行。大家把这样一支队伍叫作“板子队”。','在哈尔滨的东北烈士纪念馆，记者见到了抗联队员使用过的木制雪板。游戏第一段的旗门是为练习转向设计的。留在馆中的雪板，记录的是人们为抗击侵略想出的赶路办法。']},
+ {name:'刨刃子',title:'一块木料怎样变成雪板',when:'20 世纪 30 年代',where:'黑龙江 · 饶河',refs:[0,1],look:'看展台上深色的铁片。这里用一段木料和卷曲的刨花提示它的用途，铁刃才是这一柜的主角。',
+ story:['与雪板一起被报道的，还有制作雪板用的刨刃子。它让我们把目光从滑行的人移到动手做板的人。一块木料要变成能用的雪具，先得有人懂得怎样加工。','初学时缺少工具，队员就向当地群众借。遇到不会的事，便去请教。一次次试做和改进，把猎人的经验变成一支队伍能掌握的本领。','据纪念馆讲解员张阳介绍，1936 年 4 月到 1937 年 6 月间，东北抗联政治军事学校举办了三次政治干部学习班，军事课里也有滑雪板练习。从群众传授到集体教学，这项本领传给了更多人。']},
+ {name:'小吊锅',title:'一口锅，几种用途',when:'1935—1938 年',where:'东北抗联 · 山林密营',refs:[2],look:'从侧面看锅沿和提梁。把这样一口锅悬起来，就能腾出手照看火候。展厅用深色金属和不齐的锅口提示岁月留下的痕迹。',
+ story:['在林海里停下来之后，吃什么、病了怎么办，是和赶路一样紧迫的事。东北烈士纪念馆保存的一口小吊锅，曾伴随抗联战士度过密营生活。','公开展陈资料记下了它的几种用途。食物匮乏时，战士用它煮树皮、炖野菜，也用它熬草药。同一件炊具，承担了做饭和照料病人的需要。','再回到游戏里看沿路的干粮和药包，或许会多想一步。画面上一次拾取就能恢复体力，真实的山林生活里，一口热食却要靠许多双手去寻找、收集和烹煮。']},
+ {name:'被服厂缝纫机',title:'深山里的一根线',when:'1936 年起',where:'东北抗联第六军 · 四块石',refs:[2],look:'顺着手轮、横臂和机针看过去。展台上的布片用来提示工作场景，机器依照老式缝纫机的结构作示意。',
+ story:['1936 年，东北抗联第六军缴获了一台缝纫机。在密林深处的四块石被服厂，它被用来赶制棉衣和子弹袋。队伍能在严寒中行动，也离不开留在后方做衣服的人。','敌人进山围剿时，战士把机器埋了起来。直到 1976 年，它才重见天日，后来被移交东北烈士纪念馆。','从一件棉衣往回想，可以看到布料、针线、机器和操作机器的人。与旁边的小吊锅一样，这台缝纫机留下的是队伍怎样生活、怎样相互支持的证据。']},
+ {name:'哈尔滨有轨电车',title:'清晨，电车没有来',when:'1933 年 4 月',where:'哈尔滨 · 电车工人',refs:[3,8],look:'这辆红白车身、车头有黑色灯罩的电车在这里缩小展出。请留意两侧的一排车窗，想象平日经过街头的车厢突然停驶。',
+ story:['1932 年，赵一曼受党派遣到哈尔滨开展工人运动。电车工人工资很低，还时常遭到日伪军警打骂。她在工人中串联，和大家一起筹备罢工。','1933 年 4 月 2 日晚，二百多名工人被召集起来。工人们连夜印制告市民书，写标语、画宣传画。第二天清晨，市民等不到电车，却在街头读到了停驶的缘由。','在工人和市民的压力下，当局接受了五项复工条件。黑龙江省文化和旅游厅的资料记载，东北烈士纪念馆于 1996 年从电车公司征集了这辆车。']},
+ {name:'口琴社的口琴',title:'从练习室传到电波里',when:'1935 年',where:'哈尔滨 · 道里',refs:[4],look:'这件展品在三维场景里放大了。报道记载，馆中口琴长 21.7 厘米，旁边还陈列着口琴社的招生广告。',
+ story:['1935 年 2 月，一则招募口琴教员的广告吸引了邮政职员袁亚成。他获聘后有了办学的机会。在中共满洲省委支持下，一批青年参与进来。4 月 1 日，哈尔滨口琴社成立。','同年 8 月，三十多人的口琴队组成。到了秋冬，他们两次走进哈尔滨放送局演播。曲目中有以九一八事变为背景的《战场月》，演出时改用了《沈阳月》这个名字。','年底，电影院里的观众也听到了这首乐曲。沿着一把口琴追下去，可以看见招收学员、集体排练、广播和现场演出怎样把抗日的声音带到更多人耳边。']},
+ {name:'杨靖宇的大衫',title:'一件衣服换来的路费',when:'1931—1933 年',where:'哈尔滨 · 地下工作',refs:[5,6],look:'看看长衫的下摆和补丁。公开资料记载，馆藏大衫长约 120 厘米，灰色毛哔叽面料。补丁的位置和衣褶为示意。',
+ story:['在很多人的印象中，杨靖宇的身影和林海雪原连在一起。东北烈士纪念馆收藏的一件灰色大衫，把时间带回他在哈尔滨从事地下工作的日子。','生活拮据时，他常穿着这件大衫往来于街道、工厂、学校和乡村。李文琪在《杨靖宇的大衫和褥子》中还记下，1932 年夏天，他曾把重要文件藏在这件衣服的底襟里。','大衫和一条褥子还曾被送到当铺，换取赶赴南满工作的路费。一件穿在身上的日用品，连起了日常生活、秘密工作和下一段行程。']},
+ {name:'赵一曼的家书',title:'母亲写下，儿子誊抄',when:'1936 年 8 月 2 日',where:'东北烈士纪念馆 · 誊写件',refs:[7],look:'纸页上排印的是信中节选。这里使用现代字形，没有仿造笔迹。展馆报道所示的陈列件由赵一曼的儿子陈掖贤誊写。',
+ story:['在电车展柜前，我们曾见到组织罢工的赵一曼。三年后，1936 年 8 月 2 日，在赴刑场途中，她给自己的孩子留下了一封信。写下这封信不久，她便牺牲了。','“母亲不用千言万语来教育你，就用实行来教育你。”','一封信有两次落笔。一次是母亲写给孩子，另一次是儿子把母亲留下的话重新写下来。今天透过纪念馆的展陈，我们也成为了这封家书的读者。']}
+]
+const exhibitNo=i=>String(i+1).padStart(2,'0')
+const wing=i=>wings[i>>1]
+function sourceLinks(ids){return ids.map(i=>{let [from,title,url]=museumRefs[i];return '<a href="'+url+'" target="_blank" rel="noopener noreferrer"><small>'+from+'</small>'+title+' ↗</a>'}).join('')}
+function storyBody(i){
+ const e=exhibits[i]
+ return '<div class="docDate">'+e.when+'　/　'+e.where+'</div><h3>'+e.title+'</h3>'+e.story.map(t=>'<p>'+t+'</p>').join('')+'<div class="objectNote"><b>观察展品</b>'+e.look+'</div><div class="footRefs"><b>查阅出处 · 联网打开</b>'+sourceLinks(e.refs)+'</div>'
+}
+
+let hallRun=null
+let lastPose=null
+function seenCount(){return exhibits.reduce((n,_,i)=>n+ +!!((vault.museum||0)&(1<<i)),0)}
+function markSeen(i){const mask=((vault.museum||0)&255)|(1<<i);if(vault.museum!==mask)save('museum',mask)}
+function entryButtons(){return exhibits.map((e,i)=>'<button data-object="'+i+'"><i>'+exhibitNo(i)+'</i><span><b>'+e.name+'</b><small>'+e.title+'</small></span><em>'+(((vault.museum||0)&(1<<i))?'已读':'→')+'</em></button>').join('')}
+function archive(){
+ setScreen('archive','<div class="shelf"><div class="museumBar"><button id="back">‹　雪原烽火</button><b>抗联史料馆</b><span>已读 '+seenCount()+' / 8</span></div><div class="mast"><canvas id="mural"></canvas><div><small>东北抗联　 /　 数字专题展</small><h2>雪板背后的故事</h2><p>从一副木雪板出发，读懂八件旧物与它们身后的人。</p><div class="modes"><button class="hot" id="walk">漫游展厅　→</button><button class="soft" id="readHall">文字展览</button></div></div></div><div class="shelfNav"><strong>展品目录</strong><button id="dossiers">滑雪队史料　↗</button>'+(vault.open?'<button id="replay">剧情回放</button><button id="bank">问答回顾</button>':'<small>通关后开放回放与题库</small>')+'</div><div class="items">'+entryButtons()+'</div><p class="credit">本展为独立创作的虚拟展厅。展品均为依据公开资料绘制的示意模型，非实物扫描。游戏人物、对白、滑行路线与任务为艺术创作。</p></div>')
+ paintRange(el('mural'),false)
+ bind('back',home);bind('walk',()=>walkMuseum());bind('readHall',()=>readExhibit(0))
+ bind('dossiers',skiDossiers);bind('replay',cinematheque);bind('bank',reviewBank)
+ page.querySelectorAll('[data-object]').forEach(b=>b.onclick=()=>readExhibit(+b.dataset.object))
+}
+function skiDossiers(){
+ frame('archiveNotes','史料馆　/　原始专题','滑雪队史料',notes.map((n,i)=>'<h3>'+exhibitNo(i)+'　'+n[0]+'</h3><p>'+n[1]+'</p><small>'+n[2].replace('辽报','辽宁日报')+'</small>').join('')+'<div class="footRefs">'+sourceLinks([0,1])+'</div>',btn('ok','返回史料馆'),archive);bind('ok',archive)
+}
+function readExhibit(i){
+ markSeen(i)
+ setScreen('reading','<div class="shelf"><div class="museumBar"><button id="back">‹　展品目录</button><b>文字展览</b><button id="inHall">前往展柜　↗</button></div><div class="readingGrid"><div class="items">'+entryButtons()+'</div><section class="essay"><small>第 '+exhibitNo(i)+' 件　/　'+wing(i)+'</small><h2>'+exhibits[i].name+'</h2>'+storyBody(i)+'<div class="turns"><button id="prevObj">'+(i?'‹　上一篇':'‹　目录')+'</button><button id="nextObj">'+(i===7?'返回目录':'下一篇　→')+'</button></div></section></div></div>')
+ bind('back',archive);bind('prevObj',()=>i?readExhibit(i-1):archive());bind('nextObj',()=>i<7?readExhibit(i+1):archive())
+ bind('inHall',()=>walkMuseum(i))
+ page.querySelectorAll('[data-object]').forEach((b,j)=>{b.classList.toggle('here',j===i);b.onclick=()=>readExhibit(j)})
+}
+function paintRange(c,poster){
+ c.width=1400;c.height=510
+ const g=c.getContext('2d'),r=n=>Math.sin(n*99.384)*.5+.5
+ g.fillStyle='#eee6cf';g.fillRect(0,0,c.width,c.height)
+ g.fillStyle='#b73f2a';g.beginPath();g.arc(poster?1000:1100,182,126,0,Math.PI*2);g.fill()
+ for(let k=0;k<5;k++){
+  g.fillStyle=['#c9d0bd','#94aa9f','#5e8180','#2b5157','#132f37'][k]
+  const h=x=>240+50*k+47*Math.sin(x*.007+4*k)+16*Math.sin(x*.023+5*k)+9*r(x)+38*Math.cos(x*.013+2*k)
+  g.beginPath();g.moveTo(0,510)
+  for(let x=0;x<=1410;x+=5)g.lineTo(x,h(x))
+  g.lineTo(1410,510);g.fill()
+  if(k<2)continue
+  for(let i=0;i<235;i++){
+   let x=r(i*3.131+k)*1400,y=h(x)+6,w=6+r(i*2)*k*17
+   for(let j=0;j<4;j++){let z=y-w+j*w*.2,v=w*(.066+j*.027);g.beginPath();g.moveTo(x,z);g.lineTo(x-v,z+w*.53);g.lineTo(x+v,z+w*.53);g.fill()}
+  }
+ }
+ for(let j=0;j<10000;j++){g.fillStyle=j%2?'#fff4df22':'#102f3411';g.fillRect(r(j*17.7)*1400,r(j*7.234)*510,1.5,1.5)}
+ if(poster){g.fillStyle='#122f36';g.font='bold 102px KaiTi,serif';g.fillText('白山黑水',120,176);g.font='bold 29px Microsoft YaHei,sans-serif';g.fillText('东 北 抗 联　 ·　 雪 地 纪 行',129,244)}
+}
+
+
+function galleryKit(T){
+ const unitBox=new T.BoxGeometry(),unitBall=new T.SphereGeometry(1,18,12),mats=new Map(),assets=new Set()
+ const track=a=>{assets.add(a);return a}
+ track(unitBox);track(unitBall)
+ function material(c){
+  if(typeof c!=='string')return c
+  if(!mats.has(c))mats.set(c,track(new T.MeshStandardMaterial({color:c,roughness:.69,metalness:.08})))
+  return mats.get(c)
+ }
+ function mesh(g,geo,c,x,y,z){
+  const a=new T.Mesh(track(geo),track(material(c)));a.position.set(x,y,z);g.add(a);return a
+ }
+ function box(g,c,x,y,z,w,h,d){const a=mesh(g,unitBox,c,x,y,z);a.scale.set(w,h,d);return a}
+ function ball(g,c,x,y,z,w,h=w,d=w){const a=mesh(g,unitBall,c,x,y,z);a.scale.set(w,h,d);return a}
+ function tube(g,c,x,y,z,r,h,r2=r,n=24){return mesh(g,new T.CylinderGeometry(r,r2,h,n),c,x,y,z)}
+ function hoop(g,c,x,y,z,r,w=.013){return mesh(g,new T.TorusGeometry(r,w,8,40),c,x,y,z)}
+ function rod(g,c,a,b,r=.012){
+  const p=new T.Vector3(...a),q=new T.Vector3(...b),o=tube(g,c,...p.clone().lerp(q,.5).toArray(),r,p.distanceTo(q),r,9)
+  o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),q.sub(p).normalize());return o
+ }
+ function group(g,x=0,y=0,z=0){const a=new T.Group();a.position.set(x,y,z);g.add(a);return a}
+ function ink(w,h,fn){
+  const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),c)
+  let t=track(new T.CanvasTexture(c));t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
+ }
+ function sign(g,x,y,z,w,h,map,angle=0){
+  const p=mesh(g,new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map,transparent:true,alphaTest:.04}),x,y,z);p.rotation.y=angle;return p
+ }
+ const wood=track(new T.MeshStandardMaterial({map:ink(512,128,g=>{
+  g.fillStyle='#ae6a35';g.fillRect(0,0,512,128)
+  for(let i=0;i<190;i++){g.strokeStyle=i%3?'#54270a2a':'#ffbd7155';g.lineWidth=.3+i%6*.15;g.beginPath()
+   for(let x=0;x<=512;x+=6)g.lineTo(x,i*.69+Math.cos(x/41+i*.09)*1.2+Math.sin(i*123)*2);g.stroke()}
+ })}))
+ const iron='#394345',dark='#202c30',cream='#f6dfb4',brass='#bb8844',red='#933825',hide='#583223'
+ function exhibit(i){
+  const root=new T.Group(),g=group(root)
+  if(i===0){
+   for(let k of [-1,1]){
+    const p=group(g,0,.25*k,.035*k);p.rotation.z=.12+k*.035
+    const shape=new T.Shape()
+    shape.moveTo(-1.15,.016);shape.quadraticCurveTo(-.5,.03,.7,.016);shape.bezierCurveTo(1,.018,1.02,.15,1.15,.155);shape.lineTo(1.15,.122);shape.bezierCurveTo(1.06,.113,1.03,-.022,.7,-.022);shape.lineTo(-1.15,-.023);shape.closePath()
+    mesh(p,new T.ExtrudeGeometry(shape,{depth:.145,bevelEnabled:true,bevelSize:.005,bevelThickness:.005,bevelSegments:2}),wood,0,0,-.07)
+    box(p,hide,-.1,.035,0,.44,.026,.126)
+    for(let a of [-.22,.045]){
+     for(let t of [-1,1])box(p,hide,a,.092,t*.068,.06,.146,.018).rotation.x=-t*.18
+     box(p,hide,a,.167,0,.06,.023,.126);ball(p,brass,a,.055,.083,.012)
+    }
+   }
+   for(let k of [-1,1]){
+    rod(g,wood,[-.94,-.57,k*.045],[.94,-.36+k*.12,k*.045],.015)
+    rod(g,hide,[-.95,-.57,k*.045],[-.71,-.545+k*.014,k*.045],.026)
+   }
+   g.rotation.x=.32
+  }else if(i===1){
+   box(g,wood,0,.048,0,1.4,.096,.65)
+   const blade=group(g,-.16,.29,.04);blade.rotation.x=-.5;blade.rotation.z=-.19
+   box(blade,iron,0,0,0,.31,.5,.046);box(blade,'#adc0ba',0,-.24,.012,.315,.046,.03).rotation.x=-.3
+   for(let k=0;k<9;k++)box(blade,'#81533b',-.12+.029*k,.15*Math.sin(k*11),.024,.007,.08,.002)
+   for(let k=0;k<4;k++){const curl=hoop(g,'#d8a567',.2+k*.093,.12+k*.015,-.17+.11*k,.066,.012);curl.scale.y=.64;curl.rotation.y=.52}
+   box(g,wood,.15,.075,-.4,1.35,.07,.11).rotation.y=.14
+  }else if(i===2){
+   const pts=[[.001,.07],[.22,.07],[.34,.12],[.41,.27],[.44,.53],[.47,.58],[.466,.62],[.422,.62],[.403,.29],[.31,.145],[.01,.115]]
+   mesh(g,new T.LatheGeometry(pts.map(a=>new T.Vector2(...a)),48),iron,0,0,0)
+   hoop(g,'#644738',0,.602,0,.456,.025).rotation.x=Math.PI/2
+   for(let k of [-1,1]){ball(g,dark,.456*k,.52,0,.079,.05,.057);hoop(g,brass,.481*k,.536,0,.047,.014)}
+   const handle=mesh(g,new T.TorusGeometry(.483,.018,8,48,Math.PI),dark,0,.52,0);handle.rotation.x=-.25
+   for(let j=0;j<31;j++){let a=j*2.4;ball(g,'#624737',Math.cos(a)*.44,.5+.061*Math.sin(j*16),.44*Math.sin(a),.008+j%4*.004,.008,.011)}
+  }else if(i===3){
+   box(g,wood,0,.053,0,1.5,.106,.64);box(g,dark,0,.116,0,1.29,.044,.53)
+   box(g,'#a48762',-.36,.15,.13,.49,.02,.42).rotation.y=.2
+   tube(g,dark,.36,.436,0,.143,.58,.202);ball(g,dark,.32,.72,0,.18,.14,.15)
+   box(g,dark,-.039,.748,0,.77,.19,.245);ball(g,dark,-.416,.7,0,.114,.17,.124)
+   tube(g,iron,-.426,.515,0,.077,.31);tube(g,brass,-.425,.26,0,.012,.225)
+   box(g,iron,-.391,.179,.044,.098,.026,.065)
+   for(let y of [.681,.801])box(g,brass,-.02,y,.125,.714,.012,.01)
+   ball(g,brass,-.06,.739,.126,.08,.036,.012)
+   tube(g,cream,.035,.93,0,.054,.13);rod(g,brass,[.035,.83,0],[.035,1.04,0])
+   rod(g,cream,[.035,.969,0],[-.43,.84,.06],.003)
+   const wheel=group(g,.605,.685,0);wheel.rotation.y=Math.PI/2
+   hoop(wheel,iron,0,0,0,.229,.034);tube(wheel,brass,0,0,0,.065,.29).rotation.x=1.57
+   for(let j=0;j<6;j++)rod(wheel,dark,[0,0,0],[.228*Math.cos(j*1.047),.228*Math.sin(j*1.047),0],.014)
+   g.rotation.y=-.32
+  }else if(i===4){
+   for(let k of [-1,1])box(g,iron,0,.042,k*.216,2.69,.044,.047)
+   box(g,dark,0,.234,0,2.16,.18,.537)
+   for(let k of [-1,1])for(let v of [-1,1]){
+    tube(g,dark,k*.666,.194,v*.218,.148,.076).rotation.x=1.57
+    tube(g,'#8b7659',k*.666,.194,v*.263,.082,.03).rotation.x=1.57
+   }
+   box(g,red,0,.462,0,2.35,.367,.66);box(g,cream,0,.816,0,2.35,.39,.66)
+   for(let k of [-1,1]){
+    for(let j=0;j<10;j++){const x=-1.034+j*.23;box(g,hide,x,.82,k*.331,.211,.318,.02);box(g,'#42616a',x,.826,k*.346,.178,.268,.015)}
+    box(g,brass,0,.559,k*.339,2.355,.016,.014)
+    for(let j=-1;j<=1;j++)box(g,'#2c474f',k*1.18,.81,j*.196,.02,.296,.166)
+    tube(g,dark,k*1.2,.49,0,.074,.07).rotation.z=1.57;tube(g,cream,k*1.24,.49,0,.054,.013).rotation.z=1.57
+    box(g,iron,k*1.2,.293,0,.119,.054,.625)
+   }
+   box(g,'#5f594a',0,1.039,0,2.444,.086,.722);box(g,iron,0,1.11,0,1.88,.07,.484)
+   rod(g,dark,[.34,1.14,0],[-.88,1.53,0],.019);rod(g,dark,[-.87,1.54,-.098],[-.87,1.54,.098],.026)
+   g.rotation.y=-.34
+  }else if(i===5){
+   box(g,hide,0,0,0,1.61,.205,.362)
+   for(let j=0;j<20;j++){let x=-.735+j*.0773;box(g,dark,x,0,.184,.061,.127,.016);box(g,brass,x,.034,.194,.048,.012,.008)}
+   for(let k of [-1,1]){
+    box(g,'#c4bca6',0,k*.129,0,1.694,.06,.41)
+    ball(g,'#a7a999',0,k*.15,0,.84,.094,.193)
+    for(let l of [-1,1])tube(g,brass,.753*l,k*.205,0,.026,.04)
+   }
+   g.rotation.x=.37;g.rotation.y=-.32
+  }else if(i===6){
+   const shape=new T.Shape(),coords=[[-.136,1.29],[-.37,1.228],[-.69,.803],[-.533,.686],[-.285,.972],[-.33,0],[.33,0],[.285,.972],[.533,.686],[.69,.803],[.37,1.228],[.136,1.29]]
+   coords.forEach(([x,y],j)=>j?shape.lineTo(x,y):shape.moveTo(x,y));shape.closePath()
+   mesh(g,new T.ExtrudeGeometry(shape,{depth:.08,bevelSegments:4,bevelSize:.034,bevelThickness:.028}), '#747d7b',0,0,0)
+   tube(g,'#586568',0,1.33,.04,.14,.106).scale.z=.65
+   rod(g,iron,[0,1.32,.129],[.24,1.113,.129],.008);rod(g,iron,[.24,1.113,.128],[.295,.012,.128],.007)
+   for(let j=0;j<5;j++){let x=.065+Math.min(2,j)*.09;box(g,'#414f4d',x,1.276-j*.086,.134,.084,.014,.022);ball(g,dark,x+.03,1.276-j*.086,.14,.014)}
+   box(g,'#596463',-.151,.315,.117,.112,.148,.008).rotation.z=-.04
+   for(let j=-2;j<=2;j++)ball(g,'#6c7575',j*.098,.338,.103,.022,.31,.018)
+  }else{
+   const sheet=ink(600,820,c=>{
+    c.fillStyle='#e3cda0';c.fillRect(0,0,600,820);c.fillStyle='#873524';c.font='bold 32px KaiTi,serif';c.fillText('家 书　／　节 选',57,84)
+    c.strokeStyle='#a87455';for(let j=0;j<9;j++){c.beginPath();c.moveTo(52,154+j*68);c.lineTo(548,154+j*68);c.stroke()}
+    c.fillStyle='#3e3327';c.font='39px KaiTi,serif';['母亲不用千言万语','来教育你，','就用实行来教育你。'].forEach((t,j)=>c.fillText(t,70,276+j*68))
+    c.font='27px serif';c.fillText('赵一曼　 一九三六年八月二日',140,614);c.font='23px sans-serif';c.fillText('现代排印　·　非手迹',281,768)
+   })
+   box(g,hide,0,.69,0,1.03,1.386,.055);sign(g,0,.69,.031,.96,1.312,sheet)
+   g.rotation.x=-.145
+  }
+  const bounds=new T.Box3().setFromObject(g),size=bounds.getSize(new T.Vector3()),mid=bounds.getCenter(new T.Vector3())
+  g.position.set(-mid.x,-bounds.min.y,-mid.z)
+  root.userData.size=size
+  return root
+ }
+ return {group,material,box,ball,hoop,tube,sign,rod,mesh,ink,exhibit,track,dispose(){assets.forEach(a=>a.dispose());assets.clear()}}
+}
+
+function furnish(T,kit,scene){
+ const {group,box,tube,sign,mesh,ink,rod,exhibit,track}=kit
+ const dark='#203539',gold='#bf9152',timber='#57372a',cream='#eee1c9'
+ const lit=c=>track(new T.MeshBasicMaterial({color:c}))
+ const strip=lit('#ffe0a4'),glass=track(new T.MeshPhongMaterial({color:'#c4f3ff',transparent:true,opacity:.064,depthWrite:false,shininess:64}))
+ const floorTile=ink(512,512,c=>{
+  c.fillStyle='#948773';c.fillRect(0,0,512,512)
+  for(let j=0;j<12000;j++){c.fillStyle=j%2?'#ffefd016':'#412c2012';c.fillRect(Math.random()*512,Math.random()*512,Math.random()*5,2)}
+  c.strokeStyle='#6d6256';c.lineWidth=3;c.strokeRect(0,0,512,512)
+ })
+ floorTile.wrapS=floorTile.wrapT=T.RepeatWrapping;floorTile.repeat.set(10,24)
+ const floor=mesh(scene,new T.PlaneGeometry(11,25),new T.MeshStandardMaterial({map:floorTile}),0,0,-1.5);floor.rotation.x=-Math.PI/2
+ box(scene,'#842f22',0,.008,-1.5,2.45,.012,25)
+ for(const k of [-1,1])for(const x of [1.08,1.14])box(scene,gold,k*x,.016,-1.5,.016,.004,25)
+ box(scene,dark,0,4.8,-1.5,11,.16,25)
+ for(let j=-13;j<=11;j+=1)box(scene,'#574134',0,4.67,j,11,.15,.093)
+ for(let k of [-1,1]){
+  box(scene,'#274349',k*5.33,2.4,-1.5,.25,4.8,25)
+  box(scene,timber,k*5.12,.49,-1.5,.24,.98,25)
+  box(scene,gold,k*4.98,1,-1.5,.09,.045,25)
+  box(scene,'#382b20',k*1.6,4.53,-1.5,.14,.18,25)
+  box(scene,strip,k*1.6,4.427,-1.5,.05,.018,25)
+  for(let j=0;j<6;j++){
+   let z=8.5-j*5
+   if(z<-14)break
+   box(scene,timber,k*4.96,2.35,z,.56,4.7,.32)
+   box(scene,gold,k*4.655,2.32,z,.048,4.54,.068)
+   box(scene,strip,k*4.61,2.38,z,.05,1.67,.076)
+  }
+ }
+ const mural=ink(1400,510,(_,c)=>paintRange(c,true))
+ for(let end of [-1,1]){
+  let z=end<0?-13.65:10.48
+  box(scene,dark,0,2.4,z,10.6,4.8,.22)
+  box(scene,timber,0,2.34,z-end*.14,9.48,3.64,.12)
+  sign(scene,0,2.34,z-end*.22,9.12,3.33,mural,end===1?Math.PI:0)
+  box(scene,strip,0,.395,z-end*.13,9.5,.038,.14)
+  box(scene,'#332922',0,.22,z-end*.35,10,.36,.7)
+ }
+ const glow=ink(128,128,c=>{
+  let gr=c.createRadialGradient(64,64,3,64,64,64);gr.addColorStop(0,'#160d08b5');gr.addColorStop(1,'#1c130a00');c.fillStyle=gr;c.fillRect(0,0,128,128)
+ })
+ const backing=ink(768,384,c=>{
+  c.scale(1,.64)
+  const glow=c.createRadialGradient(384,300,20,384,300,429)
+  glow.addColorStop(0,'#80948c');glow.addColorStop(.65,'#385256');glow.addColorStop(1,'#1c3236')
+  c.fillStyle=glow;c.fillRect(0,0,768,600)
+ })
+ const cases=[]
+ for(let j=0;j<4;j++){
+  let z=6-j*5
+  box(scene,timber,0,4.49,z+2.5,10.6,.28,.21)
+  box(scene,'#422a21',0,4.49,z,2.45,.24,.87)
+  box(scene,strip,0,4.355,z,2.3,.035,.72)
+  for(let k of [-1,1]){
+   const i=j*2+(k>0?1:0),e=exhibits[i],stand=group(scene,k*3.72,0,z)
+   stand.rotation.y=-k*Math.PI/2
+   const wood='#53362c'
+   const panel=ink(880,245,c=>{
+    const shade=c.createRadialGradient(408,90,0,440,142,567)
+    shade.addColorStop(0,'#fdf3d7');shade.addColorStop(1,'#bda27f');c.fillStyle=shade;c.fillRect(0,0,880,245)
+    c.fillStyle='#943626';c.fillRect(0,0,134,245);c.fillStyle='#fff2d1';c.font='bold 72px Georgia';c.fillText(exhibitNo(i),25,112)
+    c.font='bold 21px Microsoft YaHei';c.fillText(wing(i),13,175,109)
+    c.fillStyle='#163135';c.font='bold 65px KaiTi,serif';c.fillText(e.name,176,106,676)
+    c.fillStyle='#995035';c.fillRect(181,142,620,3);c.font='bold 30px Microsoft YaHei';c.fillText(e.when+'  /  '+e.where,180,197,671)
+   })
+   box(stand,wood,0,3.36,-1.29,4.17,1.26,.14)
+   box(stand,gold,0,3.36,-1.2,4.04,1.17,.065)
+   sign(stand,0,3.36,-1.15,3.98,1.11,panel)
+   sign(stand,0,1.87,-1.43,4.15,1.89,backing)
+   box(stand,strip,0,3.997,-1.1,3.96,.035,.075)
+   const shadow=sign(stand,0,.022,0,4.8,2.88,glow);shadow.rotation.x=-Math.PI/2
+   box(stand,'#271b16',0,.1,0,2.97,.2,1.32)
+   box(stand,wood,0,.51,0,3.14,.79,1.44)
+   box(stand,gold,0,.869,0,3.22,.048,1.5)
+   box(stand,dark,0,.937,0,3.25,.1,1.5)
+   box(stand,'#b39063',0,1,0,3.09,.036,1.37)
+   for(let side of [-1,1])for(let dz of [-1,1])box(stand,'#9c8461',side*1.552,1.63,.69*dz,.02,1.28,.02)
+   box(stand,glass,0,1.65,0,3.09,1.25,1.38)
+   for(const edge of [-1,1]){
+    box(stand,gold,0,2.29,edge*.69,3.14,.034,.035)
+    box(stand,gold,edge*1.55,2.29,0,.035,.034,1.4)
+   }
+   box(stand,strip,0,2.261,.63,2.96,.017,.035)
+   const shadow2=sign(stand,0,1.025,.015,2.78,1.31,glow);shadow2.rotation.x=-Math.PI/2
+   const obj=exhibit(i),v=obj.userData.size
+   const scale=Math.min(2.57/v.x,1.02/v.y,1.06/v.z)
+   obj.scale.setScalar(scale);obj.position.y=1.048;stand.add(obj)
+   const title=ink(768,150,c=>{
+    c.fillStyle='#162c30';c.fillRect(0,0,768,150);c.fillStyle='#edbb76';c.fillRect(21,16,6,118)
+    c.font='bold 50px Georgia';c.fillText(exhibitNo(i),51,92)
+    c.font='bold 44px Microsoft YaHei';c.fillStyle='#fff2cf';c.fillText(e.name,148,91,405)
+    c.font='27px Microsoft YaHei';c.fillStyle='#f0c083';c.fillText('示意模型',611,87)
+   })
+   sign(stand,0,.654,.725,1.76,.344,title)
+   const cap=group(stand,0,4.35,.2)
+   for(const dx of [-.83,.83]){tube(cap,dark,dx,0,0,.11,.29);tube(cap,strip,dx,-.15,0,.09,.012)}
+   cases.push({stand,obj,k,z,i})
+  }
+ }
+ return cases
+}
+
+function walkMuseum(start){
+ setScreen('museum','<div id="hall"><div id="room"></div><div id="hallTop"><button id="exitHall">‹　史料馆</button><div id="galleryName">雪板背后的故事</div><button id="directory">展厅导览</button><button id="toRead">文字版</button></div><div id="crossHair"></div><div id="moveZone"><div id="walkStick"><i></i></div></div><div id="hallFoot"><button id="inspectCase"></button><div id="moveHint"></div></div><div id="overlay" hidden></div></div>')
+ let renderer
+ try{
+  renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'})
+  hallRun=operateHall(THREE,renderer,start)
+ }catch(err){
+  console.error(err);if(renderer){renderer.dispose();renderer.forceContextLoss()}
+  frame('museumFail','抗联史料馆','暂时无法打开三维展厅','<p>请使用支持 WebGL 的浏览器。八件展品的故事、观察提示和资料出处也可以在文字展览中阅读。</p>',btn('readHall','阅读文字展览')+btn('ok','返回',false),archive)
+  bind('readHall',()=>readExhibit(start||0));bind('ok',archive)
+ }
+}
+function operateHall(T,renderer,start){
+ const kit=galleryKit(T),scene=new T.Scene(),detail=new T.Scene(),camera=new T.PerspectiveCamera(67,1,.046,55),eye=new T.PerspectiveCamera(38,1,.02,60)
+ const canvas=renderer.domElement,room=el('room'),hall=el('hall'),overlay=el('overlay'),zone=el('moveZone'),stick=el('walkStick'),nub=stick.firstChild
+ const ac=new AbortController(),listen=(node,event,fn)=>node.addEventListener(event,fn,{signal:ac.signal})
+ room.append(canvas)
+ function lights(s,bg,ambient){
+  s.background=new T.Color(bg);s.add(new T.HemisphereLight('#fff6e3','#fbd6b8',ambient))
+  let key=new T.DirectionalLight('#ffe6ba',1.77);key.position.set(3,8,5);s.add(key)
+  let fill=new T.DirectionalLight('#d3ecff',1.05);fill.position.set(-5,3,-4);s.add(fill)
+ }
+ lights(scene,'#334449',1.64);lights(detail,'#1b3238',1.88)
+ detail.background=kit.ink(512,512,c=>{
+  let g=c.createRadialGradient(256,247,12,256,247,325)
+  g.addColorStop(0,'#799697');g.addColorStop(.65,'#37585d');g.addColorStop(1,'#132930')
+  c.fillStyle=g;c.fillRect(0,0,512,512)
+ })
+ scene.fog=new T.FogExp2('#715e4c',.017)
+ const cases=furnish(T,kit,scene)
+ const limit=(n,a,b)=>Math.min(b,Math.max(a,n)),keys=new Set()
+ let pose=lastPose?{...lastPose}:{x:0,z:9.8,yaw:0,pitch:-.04}
+ let near=0,mode='walk',view=null,spin=0,lean=0,zoom=1,drag=null,moveId=null,mx=0,my=0,raf=0,alive=true,dirty=true,stamp=0
+ const logical=e=>sideways?[e.clientY,gameHeight-e.clientX]:[e.clientX,e.clientY]
+ function reset(){
+  keys.clear();drag=null;moveId=null;mx=my=0
+  nub.style.transform='';stick.style.transform='';zone.classList.remove('moving')
+ }
+ function size(){
+  reset()
+  const host=canvas.parentNode,w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight)
+  renderer.setDrawingBufferSize(w,h,Math.min(devicePixelRatio||1,1.65,Math.sqrt(2150000/(w*h))))
+  const cam=mode==='inspect'?eye:camera
+  cam.aspect=w/h
+  if(cam===camera)cam.fov=limit(74-9*(w/h-1),60,85)
+  cam.updateProjectionMatrix();dirty=true
+ }
+ function resume(){
+  reset()
+  if(view){detail.remove(view);view=null}
+  room.append(canvas);overlay.hidden=true;overlay.innerHTML='';mode='walk';hall.classList.remove('covered');size()
+ }
+ function goTo(i){
+  const {k,z}=cases[i]
+  pose={z,x:k*.66,yaw:-k*Math.PI/2,pitch:.027}
+  near=i;resume()
+ }
+ function cover(tag,html){
+  reset();mode=tag;hall.classList.add('covered');overlay.hidden=false;overlay.innerHTML=html
+  bind('closeObject',resume)
+ }
+ function directory(){
+  cover('guide','<section class="guide"><div class="museumBar"><b>展厅导览</b><span>点选展柜到达位置</span><button id="closeObject">关闭　×</button></div><div class="items">'+entryButtons()+'</div></section>')
+  overlay.querySelectorAll('[data-object]').forEach(b=>b.onclick=()=>goTo(+b.dataset.object))
+ }
+ function inspect(i){
+  const {obj}=cases[i],item=exhibits[i]
+  if(view)detail.remove(view)
+  markSeen(i);near=i
+  cover('inspect','<section id="displayCase"><div class="museumBar"><b>'+exhibitNo(i)+'　'+item.name+'</b><button id="closeObject">返回展厅　×</button></div><div id="viewPlace"><div id="modelView"></div><small>示意模型 · 拖动旋转</small><div class="lens"><button id="minus" aria-label="缩小">−</button><button id="resetView">复位</button><button id="plus" aria-label="放大">＋</button></div></div><div class="essay" id="infoPane">'+storyBody(i)+'<div class="turns"><button id="toText">文字版</button><button id="nextCase">下一件　→</button></div></div></section>')
+  el('modelView').append(canvas)
+  view=new T.Group();let copy=obj.clone(),sz=obj.userData.size
+  const normal=1/Math.max(sz.x,sz.y,sz.z)
+  copy.scale.setScalar(normal);copy.position.y=-sz.y*normal*.5;view.add(copy);detail.add(view)
+  view.userData={w:sz.x*normal,h:sz.y*normal,d:sz.z*normal}
+  spin=0;lean=i===7?0:.16;zoom=1;size()
+  bind('resetView',()=>{spin=0;lean=i===7?0:.16;zoom=1;dirty=true})
+  bind('plus',()=>increase(1.21));bind('minus',()=>increase(1/1.21))
+  bind('toText',()=>readExhibit(i))
+  bind('nextCase',()=>{const n=(i+1)%8;goTo(n);inspect(n)})
+ }
+ function increase(f){zoom=limit(zoom*f,.65,2.65);dirty=true}
+ function showTouch(t){
+  hall.classList.toggle('withPad',t)
+  el('moveHint').textContent=t?'左手移动 · 右手转动视角 · 点展柜查看':'W A S D 移动　拖动环顾　E 查看　M 导览'
+ }
+ function draw(){
+  if(mode==='inspect'){
+   let v=view.userData
+   let dist=(Math.max(v.h+.24*v.d,v.w/eye.aspect,.56)*1.92+.35*v.d)/zoom
+   view.rotation.set(lean,spin,0,'XYZ');eye.position.set(0,0,dist);eye.lookAt(0,0,0)
+   renderer.render(detail,eye)
+  }else if(mode==='walk'){
+   let {x,z,yaw,pitch}=pose
+   camera.position.set(x,1.61,z);camera.rotation.set(pitch,yaw,0,'YXZ')
+   let best=Infinity
+   for(const c of cases){
+    let dx=c.k*3.1-x,dz=c.z-z,d=Math.hypot(dx,dz),dot=(-dx*Math.sin(yaw)-dz*Math.cos(yaw))/d
+    let cost=d+4.7*(1-dot)
+    if(cost<best){best=cost;near=c.i}
+   }
+   const label=exhibitNo(near)+'　'+exhibits[near].name+'　'+(best>4.2?'走近':'查看')
+   const action=el('inspectCase')
+   if(action.textContent!==label)action.textContent=label
+   action.dataset.far=best>4.2?'1':'0'
+   action.parentNode.classList.toggle('near',best<=4.2)
+   const name=wing(near)+'　/　'+seenCount()+' 已读'
+   if(el('galleryName').textContent!==name)el('galleryName').textContent=name
+   renderer.render(scene,camera)
+  }
+  dirty=false
+ }
+ function frame(t){
+  if(!alive)return
+  const dt=Math.min(.06,(t-stamp)/1000);stamp=t
+  if(mode==='walk'){
+   const k=c=>+keys.has(c)
+   let forward=k('KeyW')+k('ArrowUp')-k('KeyS')-k('ArrowDown')-my
+   let right=k('KeyD')-k('KeyA')+mx,turn=k('ArrowLeft')-k('ArrowRight')
+   if(turn||forward||right){
+    pose.yaw+=dt*turn*1.72
+    const {yaw}=pose,s=dt*3.4/Math.max(1,Math.hypot(right,forward))
+    pose.x=limit(pose.x+s*(Math.cos(yaw)*right-Math.sin(yaw)*forward),-2.47,2.47)
+    pose.z=limit(pose.z-s*(Math.sin(yaw)*right+Math.cos(yaw)*forward),-12.24,9.84);dirty=true
+   }
+  }
+  if(dirty)draw()
+  raf=requestAnimationFrame(frame)
+ }
+ function mapPad(e){
+  if(e.pointerId!==moveId)return
+  const [x,y]=logical(e),dx=x-zone.cx,dy=y-zone.cy,r=Math.hypot(dx,dy)
+  const w=Math.min(1,Math.max(0,(r-3)/31))/Math.max(1,r)
+  mx=dx*w;my=dy*w
+  nub.style.transform='translate3d('+mx*27+'px,'+my*27+'px,0)'
+ }
+ zone.onpointerdown=e=>{
+  if(moveId!==null||mode!=='walk')return
+  e.preventDefault();const [x,y]=logical(e)
+  const r=stick.getBoundingClientRect(),cx=sideways?r.top+r.height/2:r.left+r.width/2,cy=sideways?gameHeight-r.left-r.width/2:r.top+r.height/2
+  zone.cx=x;zone.cy=y;moveId=e.pointerId;zone.setPointerCapture(moveId)
+  stick.style.transform='translate3d('+(limit(x,53,gameWidth*.41)-cx)+'px,'+(limit(y,gameHeight*.47,gameHeight-54)-cy)+'px,0)'
+  zone.classList.add('moving')
+ }
+ zone.onpointermove=mapPad
+ zone.onlostpointercapture=zone.onpointerup=zone.onpointercancel=e=>{if(e.pointerId===moveId){moveId=null;mx=my=0;nub.style.transform=stick.style.transform='';zone.classList.remove('moving')}}
+ canvas.onpointerdown=e=>{
+  if(drag||mode==='guide')return
+  e.preventDefault();let [x,y]=logical(e);drag={x,y,id:e.pointerId,sx:x,sy:y,far:false};canvas.setPointerCapture(e.pointerId)
+ }
+ canvas.onpointermove=e=>{
+  if(!drag||e.pointerId!==drag.id)return
+  const [x,y]=logical(e),dx=x-drag.x,dy=y-drag.y
+  if(Math.hypot(x-drag.sx,y-drag.sy)>5)drag.far=true
+  drag.x=x;drag.y=y
+  if(mode==='inspect'){spin+=dx*.014;lean=limit(lean+dy*.012,-1.51,1.51)}
+  else{let f=3.8/Math.min(980,gameWidth);pose.yaw-=dx*f;pose.pitch=limit(pose.pitch-dy*f,-1.04,.93)}
+  dirty=true
+ }
+ canvas.onpointerup=e=>{
+  if(!drag||drag.id!==e.pointerId)return
+  const tap=!drag.far;drag=null
+  if(mode==='walk'&&tap){
+   const [x,y]=logical(e),ray=new T.Raycaster()
+   ray.setFromCamera(new T.Vector2(x*2/gameWidth-1,1-y*2/gameHeight),camera)
+   const hit=ray.intersectObjects(cases.map(c=>c.stand),true)[0]
+   if(hit){let a=hit.object;while(a&&a.parent!==scene)a=a.parent;const c=cases.find(t=>t.stand===a);if(c)inspect(c.i)}
+  }
+ }
+ canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null}
+ canvas.onwheel=e=>{if(mode==='inspect'){e.preventDefault();increase(e.deltaY<0?1.09:1/1.09)}}
+ listen(window,'keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return
+  const c=e.code
+  if(c==='Escape'){e.preventDefault();if(!e.repeat)mode==='walk'?archive():resume();return}
+  if(mode!=='walk')return
+  if(c==='KeyM'&&!e.repeat)directory()
+  if(c==='KeyE'&&!e.repeat)inspect(near)
+  if(/^(Key[WASD]|Arrow)/.test(c)){e.preventDefault();keys.add(c);if(prefs.input==='auto'&&moveId===null)showTouch(false)}
+ })
+ listen(window,'keyup',e=>keys.delete(e.code));listen(window,'blur',reset)
+ listen(window,'resize',size);listen(document,'visibilitychange',reset)
+ listen(hall,'pointerdown',e=>{if(prefs.input==='auto'&&e.pointerType==='touch')showTouch(true)})
+ // Touch browsers can suppress the next synthetic click after a two-finger gesture.
+ for(const b of hall.querySelectorAll('#hallTop button,#inspectCase')){
+  let p
+  b.addEventListener('touchstart',e=>{p=e.touches.length===1?e.touches[0]:null},{passive:true})
+  b.addEventListener('touchcancel',()=>{p=null})
+  b.addEventListener('touchend',e=>{
+   const prev=p,t=e.changedTouches[0];p=null
+   if(!prev||!e.cancelable||e.touches.length||t.identifier!==prev.identifier)return
+   e.preventDefault()
+   if(Math.hypot(t.clientX-prev.clientX,t.clientY-prev.clientY)<12)b.click()
+  },{passive:false})
+ }
+ bind('exitHall',archive);bind('directory',directory);bind('toRead',()=>readExhibit(near))
+ bind('inspectCase',()=>el('inspectCase').dataset.far==='1'?goTo(near):inspect(near))
+ showTouch(touch);if(Number.isInteger(start))goTo(start);else size()
+ draw();raf=requestAnimationFrame(frame)
+ return {stop(){lastPose={...pose};alive=false;cancelAnimationFrame(raf);ac.abort();kit.dispose();renderer.dispose();renderer.forceContextLoss()}}
 }
 
 let screenMode='',engine,lite=false,steer=0,padId=null,choicePending=false,saved=true
@@ -2539,20 +3537,15 @@ function btn(id,label,hot=true){return '<button type="button" id="'+id+'" class=
 function bind(id,fn){if(el(id))el(id).onclick=fn}
 function vibe(ms){try{if(touch&&navigator.vibrate)navigator.vibrate(ms)}catch{}}
 function floats(){return prefs.pad&&prefs.floating!==false}
-function releasePad(){
- padId=null;steer=0
- el('knob').style.transform=''
- el('pad').style.transform=''
- delete el('pad').dataset.turn
-}
-function clearHands(){pointers.clear();releasePad();showHands()}
+function clearHands(){pointers.clear();mainReset?.();showHands()}
 function showHands(){
  document.querySelectorAll('[data-act]').forEach(b=>b.classList.toggle('pressed',down(b.dataset.act)))
  el('pad').classList.toggle('pressed',padId!==null)
 }
 function setScreen(k,html=''){
+ if(hallRun){hallRun.stop();hallRun=null}
  closePark();endFilm();clearHands();screenMode=document.body.dataset.screen=k
- el('hud').hidden=k!=='play';page.hidden=k==='play';page.innerHTML=html;page.scrollTop=0
+ el('hud').hidden=k!=='play';page.hidden=k==='play';page.classList.remove('setupFirst');page.innerHTML=html;page.scrollTop=0
  document.body.classList.toggle('touch',touch);document.body.classList.toggle('buttons',!prefs.pad);document.body.classList.toggle('floating',floats())
 }
 function frame(type,label,title,html,actions,back=home){
@@ -2565,38 +3558,55 @@ function reset(){
 }
 function modeLabel(){return '当前使用'+(touch?'触屏':'键盘')+(prefs.input==='auto'?' · 随按键或触摸切换':' · 已固定')}
 function controlHelp(){return touch?(floats()?'左下方任意处按下，左右拖动转向，松手回正。':prefs.pad?'左手拖动圆钮微调，按住两端快速转向，松手回正。':'左手按住左右键转向。')+'右手长按加速或制动，轻点跳跃。':'按 ← → 或 A、D 转向，S 或 ↓ 制动，Shift 或 ↑ 加速，空格跳跃，按 Esc 暂停。'}
-function settings(back){
- let help=controlHelp()
- frame('settings','滑行手册','操作设置','<p>'+help+'</p><div class="options">'+[['assist','转向辅助',prefs.assist?'开启':'关闭'],['pad','触屏转向',floats()?'浮动摇杆':prefs.pad?'固定滑杆':'左右键'],['sound','风声与音乐',prefs.sound?'开启':'关闭']].map(([id,l,v])=>'<button id="opt-'+id+'">'+l+'<b>'+v+' ⇄</b></button>').join('')+'</div><small>滑行会自动前进。松开方向键后，辅助功能会微调路线，帮助你对准附近的目标。</small>',btn('ok','返回')+(document.fullscreenEnabled?btn('full',document.fullscreenElement?'退出全屏':'进入全屏',false):''),back)
+// Confirmation belongs to this browser, independent of transferred story saves.
+const setupKey='snowfield.beacon.controls.v1'
+function openJourney(){
+ let seen=false
+ try{seen=localStorage.getItem(setupKey)==='ok'}catch{}
+ if(seen)home()
+ else settings(home,true)
+}
+function settings(back,first=false){
+ function done(){
+  if(first){
+   save('prefs',prefs)
+   try{localStorage.setItem(setupKey,'ok')}catch{}
+  }
+  back()
+ }
+ const again=()=>settings(back,first)
+ const options=[
+  ['wide','手机画面',prefs.landscape===false?'跟随手机':'横屏优先'],
+  ['assist','转向辅助',prefs.assist?'开启':'关闭'],
+  ['pad','触屏转向',floats()?'浮动摇杆':prefs.pad?'固定滑杆':'左右键'],
+  ['sound','风声与音乐',prefs.sound?'开启':'关闭']
+ ]
+ const keys=options.map(([id,l,v])=>'<button id="opt-'+id+'"><span>'+l+'</span><b>'+v+' ⇄</b></button>').join('')
+ frame('settings',first?'首次体验　/　选择操作方式':'滑行手册','操作设置','<div class="setupLine"><small id="currentMode">'+modeLabel()+'</small><div class="inputChoice" role="group" aria-label="操作方式"></div></div><p>'+controlHelp()+'</p><div class="options">'+keys+'</div><small>'+(first?'识别有误时，请直接选键盘或触屏。以后可在首页更改。':'滑行会自动前进。开启转向辅助后，松手会微调方向。')+'</small>',btn('ok',first?'确认并进入':'返回')+(!first&&document.fullscreenEnabled?btn('full',document.fullscreenElement?'退出全屏':'进入全屏',false):''),done)
+ page.classList.toggle('setupFirst',first)
+ if(first){el('back').hidden=true;el('back').onclick=null}
  bind('opt-pad',()=>{
   if(floats())prefs.floating=false
   else if(prefs.pad)prefs.pad=false
   else{prefs.pad=true;prefs.floating=true}
-  save('prefs',prefs);settings(back)
+  save('prefs',prefs);again()
  })
- for(let id of ['assist','sound'])bind('opt-'+id,()=>{prefs[id]=!prefs[id];save('prefs',prefs);settings(back)})
- const row=document.createElement('div')
- row.className='inputChoice';row.setAttribute('role','group');row.setAttribute('aria-label','操作方式')
+ for(let id of ['assist','sound'])bind('opt-'+id,()=>{prefs[id]=!prefs[id];save('prefs',prefs);again()})
+ const row=page.querySelector('.inputChoice')
  for(const [value,label] of [['auto','自动'],['keyboard','键盘'],['touch','触屏']]){
   const b=document.createElement('button')
   b.id='mode-'+value;b.textContent=label;b.setAttribute('aria-pressed',String(value===prefs.input))
-  b.onclick=()=>{prefs.input=value;save('prefs',prefs);resolveControls();settings(back);el(b.id).focus({preventScroll:true})}
+  b.onclick=()=>{
+   prefs.input=value;save('prefs',prefs);resolveControls();fitDisplay();drawPoster()
+   again();el(b.id).focus({preventScroll:true})
+  }
   row.append(b)
  }
- const output=document.createElement('small')
- output.id='currentMode';output.textContent=modeLabel()
- page.querySelector('.copy').prepend(row,output)
- const wide=document.createElement('button')
- wide.id='opt-wide';wide.hidden=!phoneScreen()
- wide.innerHTML='手机画面<b>'+(prefs.landscape===false?'跟随手机':'横屏优先')+' ⇄</b>'
- wide.onclick=()=>{flipDisplay();settings(back)}
- page.querySelector('.options').prepend(wide)
+ el('opt-wide').hidden=!phoneScreen()
+ bind('opt-wide',()=>{flipDisplay();again()})
  el('opt-pad').hidden=!touch
- bind('ok',back);bind('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();settings(back)}catch{el('full').textContent='浏览器不支持'}})
-}
-function archive(){
- frame('archive','史料与创作说明','雪板背后的故事','<p>本作以东北抗联滑雪队为历史背景。学生视角、人物对白、五段任务、雪道与冰城夜景均为艺术创作，场景未按真实地点复原。</p>'+notes.map((a,i)=>'<details><summary>0'+(i+1)+'　'+a[0]+'</summary><p>'+a[1]+'</p></details>').join('')+'<h3>延伸阅读 · 联网打开</h3>'+sources.map(a=>'<p><small>'+a[0]+'</small><br><a href="'+a[2]+'" rel="noopener" target="_blank">'+a[1]+' ↗</a></p>').join(''),(vault.open?btn('replay','剧情回放',false)+btn('bank','问答回顾',false):btn('lockInfo','通关后开放回放与题库',false))+btn('ok','返回首页'))
- bind('lockInfo',lodge);bind('replay',cinematheque);bind('bank',reviewBank);bind('ok',home)
+ bind('ok',done)
+ bind('full',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();again()}catch{el('full').textContent='浏览器不支持'}})
 }
 function step(phase){delete book.clip;book.phase=phase;storeBook();render()}
 const maps=[
@@ -2610,11 +3620,17 @@ const goals=maps.map(m=>m.tip)
 let free=false,selected=0,variant=0,records=load('pb',{}),fullQuiz=false
 const starText=k=>'★'.repeat(k)+'☆'.repeat(3-k)
 const activeMap=()=>free?selected:book.s
+let challengeReturn=home
+function openMaps(){
+ if(vault.open){challengeReturn=home;trackMenu();return}
+ frame('mapLock','地图挑战　 /　 已通过 '+book.runs.length+' 路段','通关后自由选图','<p>完成故事模式的五段滑行后，可随时重返任意地图，或随机挑战变化的路线。</p>'+maps.map((m,i)=>'<div class="stageLine"><span>'+exhibitNo(i)+'　'+m.name+'　'+m.len+' m</span><b>'+(book.runs[i]?.ok?'已通过':'待完成')+'</b></div>').join(''),btn('home','返回首页',false)+btn('continueMap',book.s||book.clip||book.phase!=='story'?'继续故事':'故事模式'))
+ bind('home',home);bind('continueMap',render)
+}
 function trackMenu(){
  if(!vault.open)return lodge()
  free=true
- frame('tracks','自由挑战　 /　 任选路线','选一条雪道','<div class="courses">'+maps.map((m,i)=>'<button class="course" id="course'+i+'" style="--c:'+m.color+'"><svg viewBox="0 0 110 54"><path fill="none" stroke="#fff7dc" stroke-width="3" stroke-linecap="round" d="'+m.shape+'"/></svg><div><b>'+m.name+'</b><small>'+m.bio+'　'+m.len+' m</small></div><span>'+starText(records[i]?.stars||0)+'<small>'+(records[i]?.pts?records[i].pts+' 分':'未挑战')+'</small></span></button>').join('')+'</div>',btn('home','返回乐园',false)+btn('random','随机出发'),lodge)
- bind('home',lodge)
+ frame('tracks','雪原烽火　 /　 自由挑战','地图挑战','<div class="courses">'+maps.map((m,i)=>'<button class="course" id="course'+i+'" style="--c:'+m.color+'"><svg viewBox="0 0 110 54"><path fill="none" stroke="#fff7dc" stroke-width="3" stroke-linecap="round" d="'+m.shape+'"/></svg><div><b>'+m.name+'</b><small>'+m.bio+'　'+m.len+' m</small></div><span>'+starText(records[i]?.stars||0)+'<small>'+(records[i]?.pts?records[i].pts+' 分':'未挑战')+'</small></span></button>').join('')+'</div>',btn('home',challengeReturn===home?'返回首页':'返回乐园',false)+btn('random','随机出发'),challengeReturn)
+ bind('home',challengeReturn)
  maps.forEach((m,i)=>bind('course'+i,()=>{selected=i;variant=0;ready()}))
  bind('random',()=>{selected=Math.floor(Math.random()*5);variant=Math.floor(Math.random()*10000)+1;ready()})
 }
@@ -2694,7 +3710,7 @@ function quiz(){
    if(book.editEnding){delete book.editEnding;book.s=5;book.q=0;step('end');return}
    book.q=0;step('ready')
   })
-  if(sideways?el('next').getBoundingClientRect().left<8:el('next').getBoundingClientRect().bottom>gameHeight-8)el('next').scrollIntoView({block:'end'})
+  if(el('next'))page.scrollTop=page.scrollHeight
  }))
  if(book.pending?.id===k&&whole(book.pending.answer,0,opts.length-1))el('a'+book.pending.answer).click()
 }
@@ -2729,11 +3745,35 @@ function certificate(){
  frame('photo','研学纪念册','保存图片','<img alt="研学纪念册" src="'+url+'"><small>手机可长按图片保存，电脑可点下方下载。</small>',btn('done','返回',false)+'<a class="hot" download="雪原烽火_纪念册.png" href="'+url+'">下载 PNG</a>',finale)
  bind('done',finale)
 }
-const pad=el('pad')
-const knob=el('knob')
+// One controller for the story, both park editions and manual test runs.
+function createStick(pad,knob,zone,active,output){
+let padId=null,steer=0
+function reset(){
+ cancelAnimationFrame(pad.moveFrame)
+ pad.moveFrame=0;padId=null;steer=0
+ knob.style.transform=pad.style.transform=''
+ pad.classList.remove('pressed')
+ delete pad.dataset.turn
+ output(0,null)
+}
 let grab=0,span=1,restX=0,restY=0,halfPad=0,halfHeight=0
 const across=e=>sideways?gameHeight-e.clientX:e.clientY
 const within=(n,min,max)=>Math.max(min,Math.min(max,n))
+let displayX=0,displayY=0,currentY=0,thumbShift=0
+function paintPad(){
+ pad.moveFrame=0
+ if(padId===null)return
+ if(floats()){
+  // Discard vertical finger jitter. The thumb still steers on the horizontal axis immediately.
+  currentY+=.42*(displayY-currentY)
+  if(Math.abs(displayY-currentY)<.65)currentY=displayY
+  pad.style.transform='translate3d('+Math.round(displayX-restX)+'px,'+Math.round(currentY-restY)+'px,0)'
+  if(currentY!==displayY)pad.moveFrame=requestAnimationFrame(paintPad)
+ }
+ const side=steer<-.12?'left':steer>.12?'right':''
+ if(pad.dataset.turn!==side)pad.dataset.turn=side
+ knob.style.transform='translate3d('+Math.round(thumbShift)+'px,0,0)'
+}
 function tilt(e){
  if(padId!==e.pointerId)return
  const x=along(e),dead=5,freePad=floats()
@@ -2744,15 +3784,18 @@ function tilt(e){
   grab=within(grab,x-travel,x+travel)
   const cx=within(grab,halfPad+6,Math.max(restX,gameWidth*.45-halfPad))
   const cy=within(across(e),gameHeight*.40+halfHeight,gameHeight-halfHeight-8)
-  pad.style.transform='translate3d('+(cx-restX)+'px,'+(cy-restY)+'px,0)'
+  displayX=cx
+  if(e.type==='pointerdown')currentY=displayY=cy
+  else if(Math.abs(cy-displayY)>5)displayY=cy
  }
  const offset=x-grab,amount=within((Math.abs(offset)-dead)/(travel-dead),0,1)
  steer=amount?Math.sign(offset)*amount:0
- pad.dataset.turn=steer===0?'':steer<0?'left':'right'
- knob.style.transform='translateX('+(freePad?offset:steer*span).toFixed(2)+'px)'
+ output(steer,padId)
+ thumbShift=freePad?offset:steer*span
+ if(!pad.moveFrame)pad.moveFrame=requestAnimationFrame(paintPad)
 }
 function grabPad(e){
- if(padId!==null||screenMode!=='play'||!touch||!prefs.pad)return
+ if(padId!==null||!active()||!prefs.pad||e.button!==0)return
  e.preventDefault()
  const r=pad.getBoundingClientRect()
  restX=sideways?r.top+r.height/2:r.left+r.width/2
@@ -2762,25 +3805,55 @@ function grabPad(e){
  span=Math.max(15,pad.clientWidth/2-radius-4)
  grab=floats()||Math.abs(along(e)-restX)<=Math.min(radius,span*.73)?along(e):restX
  padId=e.pointerId;e.currentTarget.setPointerCapture(e.pointerId)
- showHands();tilt(e);vibe(8)
+ pad.classList.add('pressed');tilt(e)
 }
-for(const node of [pad,el('steerArea')]){
+for(const node of [pad,zone]){
  node.onpointerdown=grabPad
  node.onpointermove=tilt
+ node.onpointerup=node.onpointercancel=node.onlostpointercapture=e=>{if(e.pointerId===padId)reset()}
+}
+return reset
+}
+var mainReset=createStick(el('pad'),el('knob'),el('steerArea'),
+ ()=>screenMode==='play'&&touch,(v,id)=>{steer=v;padId=id})
+function mountParkStick(root,wrap,arena,listen,disposer){
+ const surface=document.createElement('div')
+ surface.className='parkSteering'
+ surface.innerHTML='<div class="parkZone"></div><div class="parkPad"><span>‹</span><b></b><span>›</span></div>'
+ const hud=root.getElementById('hud')
+ hud.append(surface)
+ let axis=0
+ const enabled=()=>arena.dataset.state==='play'&&wrap.classList.contains('hands')&&!arena.classList.contains('autoSlide')
+ const reset=createStick(surface.lastElementChild,surface.querySelector('b'),surface.firstElementChild,enabled,v=>axis=v)
+ wrap.classList.toggle('analog',!!prefs.pad)
+ wrap.classList.toggle('freeStick',!!floats())
+ listen('resize',reset)
+ listen('blur',reset)
+ disposer.signal.addEventListener('abort',reset,{once:true})
+ return {reset,get axis(){return axis}}
 }
 for(let b of document.querySelectorAll('[data-act]')){
  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);pointers.set(e.pointerId,b.dataset.act);if(b.dataset.act==='jump')engine.jump();showHands();vibe(9)}
  b.onpointermove=e=>{const over=document.elementFromPoint(e.clientX,e.clientY),a=over?.dataset.act;if(pointers.has(e.pointerId)&&a&&b.parentNode===over.parentNode&&a!=='jump'&&b.dataset.act!=='jump'&&pointers.get(e.pointerId)!==a){pointers.set(e.pointerId,a);showHands()}}
 }
 function release(e){
- if(padId===e.pointerId)releasePad()
  pointers.delete(e.pointerId);showHands()
 }
 for(let name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,release,true)
+// The WebView must not turn a diagonal two-thumb drag into scrolling or zooming.
+function blockGameDrag(e){
+ if(!e.cancelable)return
+ if(screenMode==='play'){e.preventDefault();return}
+ if(screenMode==='park'){
+  const a=el('parkScene')?.shadowRoot?.querySelector('.arena')
+  if(a?.dataset.state==='play')e.preventDefault()
+ }
+}
+for(const type of ['touchmove','gesturestart','gesturechange'])document.addEventListener(type,blockGameDrag,{passive:false,capture:true})
 el('hud').addEventListener('contextmenu',e=>e.preventDefault())
 bind('pause',pause)
 addEventListener('keydown',e=>{
- if(screenMode==='park'||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return
+ if(screenMode==='museum'||screenMode==='park'||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return
  if(screenMode==='play'){
   e.preventDefault();if(['Escape','KeyP'].includes(e.code))pause();else engine.press(e.code);return}
  if(screenMode==='film'&&e.code==='Space'){e.preventDefault();el('holdFilm').click();return}
@@ -2799,13 +3872,13 @@ addEventListener('orientationchange',()=>{
 function createEngine(){
 const $=id=>document.getElementById(id), T=THREE,{PI,sin,cos,abs,max,min,pow,random,sqrt}=Math, V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),C=c=>new T.Color(c),clamp=(x,a=0,b=1)=>min(b,max(a,x)),mix=(a,b,f)=>a+(b-a)*f,smooth=v=>clamp(v)**2*(3-2*clamp(v)),decay=(a,b,r,t)=>mix(a,b,1-Math.exp(-r*t))
 let seed=77553;function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
-let renderer;try{renderer=new T.WebGLRenderer({antialias:!mobileGraphics,powerPreference:'high-performance'})}catch(e){window.noGL=true;throw e}
+let renderer;try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){window.noGL=true;throw e}
 $('world').appendChild(renderer.domElement)
-const scene=new T.Scene(),cam=new T.PerspectiveCamera(44,1,.05,900),clock=new T.Clock(),sun=new T.DirectionalLight(),hemi=new T.HemisphereLight(),sunTarget=new T.Object3D()
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(44,1,.25,790),clock=new T.Clock(),sun=new T.DirectionalLight(),hemi=new T.HemisphereLight(),sunTarget=new T.Object3D()
 scene.add(sun,sunTarget,hemi);sun.target=sunTarget
 scene.fog=new T.FogExp2(0xb1deff,.009)
 renderer.shadowMap.enabled=!mobileGraphics;renderer.shadowMap.type=T.PCFSoftShadowMap
-sun.castShadow=true;sun.shadow.mapSize.set(mobileGraphics?512:1024,mobileGraphics?512:1024);Object.assign(sun.shadow.camera,{left:-18,right:18,bottom:-19,top:19,near:1,far:110});sun.shadow.bias=-.00032;sun.shadow.normalBias=.027
+sun.castShadow=true;sun.shadow.mapSize.set(mobileGraphics?512:1024,mobileGraphics?512:1024);Object.assign(sun.shadow.camera,{left:-18,right:18,bottom:-19,top:19,near:1,far:110});sun.shadow.bias=-.0005;sun.shadow.normalBias=.045
 const materials=new Map()
 function mat(c){if(c.isMaterial)return c;if(!materials.has(c))materials.set(c,new T.MeshStandardMaterial({color:c,roughness:.74,flatShading:true}));return materials.get(c)}
 const plain=c=>new T.MeshBasicMaterial({color:c})
@@ -2877,7 +3950,7 @@ c+=vec3(1.,.84,.58)*(.48*exp(-f*4.9)+.77*exp(-f*21.)+1.5*(1.-smoothstep(.032,.03
 }else{float a=sin(p.x*6.+t*3.)*.06+sin(p.x*12.-tm*.12)*.025+.18;
 float s=p.y-a;float u=ns(vec2(p.x*115.+s*19.+tm*.22,tm*.08));
 if(phase>3.5)c+=mix(vec3(.015,.9,.51),vec3(.4,.11,.8),smoothstep(.01,.22,s))*(.42+.58*u)*exp(-abs(s)*8.)*smoothstep(-.026,.018,s);
-vec2 cell=p*144.;c+=step(.968,hash(floor(cell)))*exp(-dot(fract(cell)-.5,fract(cell)-.5)*59.)*(.6+.3*sin(tm+cell.x));
+vec2 cell=p*88.;c+=step(.968,hash(floor(cell)))*exp(-dot(fract(cell)-.5,fract(cell)-.5)*18.)*.38;
 c+=vec3(.63,.82,1.)*(.42*exp(-f*9.)+1.-smoothstep(.023,.024,f));}
 gl_FragColor=vec4(c,1.);
 #include <colorspace_fragment>
@@ -2905,7 +3978,7 @@ function ridge(l){
  let col=C(0x234d80).lerp(C(0x6299bf),light).lerp(C(0x89b4dc).lerp(C(0xfffaff),light),snow)
  for(let k=0;k<3;k++)colors.setXYZ(j+k,col.r,col.g,col.b)
  }
- let m=new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide});mats.push(m);mountains.add(new T.Mesh(geom,m))
+ let m=new T.MeshBasicMaterial({vertexColors:true,fog:false,side:T.DoubleSide});mats.push(m);let ridgeMesh=new T.Mesh(geom,m);ridgeMesh.renderOrder=-10-l;mountains.add(ridgeMesh)
 }
 ridge(1);ridge(0)
 const floorMat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
@@ -2963,7 +4036,7 @@ function chalet(x,d,s){
  plant(bake(g),x,d,s,-.52* Math.sign(x))
 }
 const shadeTex=(()=>{let c=document.createElement('canvas');c.width=c.height=128;let x=c.getContext('2d'),s=x.createRadialGradient(64,64,0,64,64,64);s.addColorStop(0,'#ffffff');s.addColorStop(.55,'#ffffff66');s.addColorStop(1,'#ffffff00');x.fillStyle=s;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})()
-function shadow(g,x,y,z,w,d,opacity){let o=mesh(g,new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:shadeTex,color:0x234477,opacity,transparent:true,depthWrite:false}),x,y,z);o.rotation.x=-PI/2-Math.atan(slope(-z));o.castShadow=o.receiveShadow=false;return o}
+function shadow(g,x,y,z,w,d,opacity){let o=mesh(g,new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:shadeTex,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1,color:0x234477,opacity,transparent:true,depthWrite:false}),x,y,z);o.rotation.x=-PI/2-Math.atan(slope(-z));o.castShadow=o.receiveShadow=false;return o}
 const rider=group(scene),body=group(rider,0,.12,0),upper=group(body,0,.92,0),head=group(upper,0,.706,.044),board=group(rider),arms=[],scarf=[]
 const jacket=0x6c7353,zip=0x362a25,belt=0x574837
 function buildRider(){
@@ -3016,7 +4089,7 @@ const contact=shadow(scene,0,.025,0,3.35,.96,.63)
 const flakesN=mobileGraphics?720:1470,flakesData=new Float32Array(flakesN*3)
 for(let i=0;i<flakesData.length;i++)flakesData[i]=rnd()*34-17
 let snowGeo=new T.BufferGeometry();snowGeo.setAttribute('position',new T.BufferAttribute(flakesData,3))
-const flakes=new T.Points(snowGeo,new T.PointsMaterial({color:white,size:.091,map:shadeTex,transparent:true,opacity:.91,depthWrite:false}));flakes.frustumCulled=false;scene.add(flakes)
+const flakes=new T.Points(snowGeo,new T.PointsMaterial({color:white,size:.072,map:shadeTex,transparent:true,opacity:.64,depthWrite:false}));flakes.frustumCulled=false;scene.add(flakes)
 function weather(index){
  mode=index;let o=cfg[mode];document.body.dataset.mode=mode
  sun.color.set(o.light);sun.intensity=o.power;hemi.color.set(o.amb);hemi.groundColor.set(o.bounce);hemi.intensity=o.fill
@@ -3024,26 +4097,29 @@ function weather(index){
  floorMat.color.set(o.snow);scene.fog.color.set(o.fog)
  mats.forEach((m,j)=>{m.color.set([0xe3e6df,0xe2b3a0,0x6c8ba7,0xefbea1,0x8686cc][mode]);m.transparent=true;m.opacity=j?.86:.81})
 }
+let bufferWidth=0,bufferHeight=0,bufferRatio=0
 function resize(){
  aspect=gameWidth/gameHeight;isPortrait=aspect<=1
- renderer.setPixelRatio(min(devicePixelRatio||1,mobileGraphics?1.35:1.65,sqrt((lite?480000:mobileGraphics?1000000:2450000)/(gameWidth*gameHeight))))
- renderer.setSize(gameWidth,gameHeight,false);cam.aspect=aspect;cam.updateProjectionMatrix()
+ const pixelRatio=min(devicePixelRatio||1,mobileGraphics?1.35:1.65,sqrt((lite?480000:mobileGraphics?1000000:2450000)/(gameWidth*gameHeight)))
+ if(gameWidth===bufferWidth&&gameHeight===bufferHeight&&pixelRatio===bufferRatio)return
+ bufferWidth=gameWidth;bufferHeight=gameHeight;bufferRatio=pixelRatio
+ renderer.setDrawingBufferSize(gameWidth,gameHeight,pixelRatio)
+ cam.aspect=aspect;cam.updateProjectionMatrix()
 }
 resize();addEventListener('resize',resize)
 
-//细雪的漫反射和微小反光跟随观察角度变化
+//用连续的雪面纹理避免移动时高频亮点闪烁
 floorMat.onBeforeCompile=shader=>{
  shader.vertexShader='varying vec3 snowCoord;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n snowCoord=position;')
  shader.fragmentShader=`
  varying vec3 snowCoord;
- float grain(vec2 p){vec3 h=fract(vec3(p.xyx)*.1031);h+=dot(h,h.zxy+33.33);return fract((h.x+h.y)*h.z);}
+ 
  `+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
  vec2 s=snowCoord.xz;
  float span=length(s-cameraPosition.xz);
  float roll=sin(s.x*2.3+sin(s.y*.79)*1.6)+.45*sin(s.x*4.+s.y*1.4);
- float tex=grain(floor(s*84.))-.5;
- float sparkle=step(.992,grain(floor(s*23.)))*smoothstep(.73,.96,sin(s.x*12.+s.y*.27+cameraPosition.z*.59));
- diffuseColor.rgb+=vec3(roll*.013+tex*.036+sparkle*.72)*(1.-smoothstep(5.,30.,span));`)
+ float tex=sin(s.x*4.7+s.y*.9)*cos(s.x*1.7-s.y*2.6);
+ diffuseColor.rgb+=vec3(roll*.011+tex*.006)*(1.-smoothstep(5.,30.,span));`)
 }
 const pickupN=320,shards=new Float32Array(pickupN*3).fill(-1000),burstGeo=new T.BufferGeometry(),burstState=[]
 burstGeo.setAttribute('position',new T.BufferAttribute(shards,3))
@@ -3064,6 +4140,7 @@ function resetMap(){
  course.traverse(m=>{if(m.isMesh&&(m.material!==mergedMat||m.userData.unique))m.geometry.dispose();if(m.isInstancedMesh)m.dispose()})
  course.clear();objects=[];design();sections.clear();for(let i=-100;i<300;i+=100)populate(i)
 }
+let cameraVel=0,cameraLane=0
 function view(dt){
  let menu=state==='menu',moving=state==='play',k=menu?0:smooth(travel/.68),tempo=elapsed
  let y=groundY(dist),x=center(dist)+lane
@@ -3071,16 +4148,20 @@ function view(dt){
  const a=(orbit+.079*sin(tempo*.37))*(1-k)
  let zoom=isPortrait?max(9,4.3/aspect):6
  let fov=mix(58,58+min(17,speed*.52)+(isPortrait?10:0),k)
- cam.fov=decay(cam.fov,fov,7,dt)
+ cam.fov=decay(cam.fov,fov,travel<1?7:4,dt)
+ // Stabilize the camera independently of the actual steering and collisions.
+ if(travel<.06||menu||dt>.25){cameraVel=vel;cameraLane=lane}
+ cameraVel=decay(cameraVel,vel,11,dt)
+ cameraLane=decay(cameraLane,lane,17,dt)
  let lean=vel*.042
- let follow=isPortrait?8.55:6.95,side=(lane*.139+vel*.049)*(isPortrait?.48:1);cam.position.set(x+sin(a)*zoom*(1-k)-k*side,y+mix(1.45,(isPortrait?4.48:3.96)+alt*.56,k),-dist+mix(zoom*cos(a),follow,k))
+ let follow=isPortrait?8.55:6.95,side=(lane*.101+cameraVel*.031)*(isPortrait?.48:1);cam.position.set(x+sin(a)*zoom*(1-k)-k*side+(cameraLane-lane)*.54*k,y+mix(1.45,(isPortrait?4.48:3.96)+alt*.56,k),-dist+mix(zoom*cos(a),follow,k))
  cam.lookAt(x+((isPortrait?.097:.25)*(center(dist+18)-center(dist))+.15*side)*k,y+mix(1.02,1.65+alt*.26+(groundY(dist+9)-groundY(dist)+1.38)*.52,k),-dist-4.9*k)
- cam.rotateZ((-lean*.095+(center(dist+10)-center(dist))*.007)*k)
+ cam.rotateZ((-cameraVel*.00095+(center(dist+10)-center(dist))*.003)*k)
  cam.clearViewOffset()
  rider.position.set(x,y+alt-.041,-dist)
  rider.rotation.set(-Math.atan(slope(dist)),PI-lean*.54-(center(dist+6)-center(dist))*.073,0);
  board.rotation.z=lean*.12;body.rotation.y=.036*sin(tempo*4);
- rider.visible=flash<.04||cool<=0||Math.floor(cool*8)%3!==1;body.rotation.z=mix(.073,-lean*.38,k)
+ rider.visible=true;body.rotation.z=mix(.073,-lean*.38,k)
  upper.rotation.z=.077-.4*lean;upper.rotation.x=.12+.042*sin(tempo*2.55)+.28*k+.21*Number(boost);upper.rotation.y=.075*sin(tempo*3.5)
  upper.position.y=.905+.026*sin(tempo*2.55)-.115*k
  head.rotation.y=-.135+.115*sin(tempo*.87)+lean*.66
@@ -3146,7 +4227,7 @@ function spraySnow(count,burst=false){
  }}
 const tracks=new Float32Array(170*18).fill(-2000),trackGeo=new T.BufferGeometry()
 trackGeo.setAttribute('position',new T.BufferAttribute(tracks,3))
-const track=new T.Mesh(trackGeo,new T.MeshBasicMaterial({color:0x6792c1,transparent:true,opacity:.39,depthWrite:false,side:T.DoubleSide}))
+const track=new T.Mesh(trackGeo,new T.MeshBasicMaterial({color:0x6792c1,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2,transparent:true,opacity:.32,depthWrite:false,side:T.DoubleSide}))
 track.frustumCulled=false;scene.add(track);let lastD=-1,lastX=0,trailN=0
 function trails(dt){
  if(alt<=.06){
@@ -3155,7 +4236,7 @@ function trails(dt){
  if(dist-lastD>.43){
  if(lastD>=0){
  let w=.074;for(let ski of [-.31,.31]){let i=trailN++%170*18
- for(let [xx,d,s] of [[x,dist,1],[lastX,lastD,-1],[x,dist,-1],[lastX,lastD,-1],[x,dist,1],[lastX,lastD,1]]){tracks[i++]=xx+ski+s*w;tracks[i++]=groundY(d)+.015;tracks[i++]=-d}
+ for(let [xx,d,s] of [[x,dist,1],[lastX,lastD,-1],[x,dist,-1],[lastX,lastD,-1],[x,dist,1],[lastX,lastD,1]]){tracks[i++]=xx+ski+s*w;tracks[i++]=groundY(d)+.024;tracks[i++]=-d}
  trackGeo.attributes.position.needsUpdate=true}
  }lastD=dist;lastX=x}
  }else lastD=-1
@@ -3902,7 +4983,7 @@ function refresh(){
  }
  text('goal',h)
  if(travel>alertUntil)text('notice','')
- el('flash').style.opacity=flash
+ el('flash').style.opacity=flash*.32
  el('hud').classList.toggle('rush',boost||boostUntil>travel)
 }
 function braking(){return down('brake')||keys.KeyS||keys.ArrowDown}
@@ -4065,14 +5146,14 @@ function begin(i,checkpoint){
  dist=lane=vel=alt=vertical=points=collected=chain=cool=flash=travel=spin=airtime=flight=passed=orbit=aim=freeze=hits=brakeTime=assist=alertUntil=0
  speed=8;energy=i===2?[78,100,58][free?1:book.choice]:100;boost=friend=wait=false;waitAt=[110,180,260][free?1:book.choice]
  clearFX();resetMap();cam.fov=50;el('notice').textContent='';el('chap').textContent=maps[i].name
- el('world').style.filter=i===4?'none':'saturate(.91)'
+ el('world').style.filter=''
  if(checkpoint)restoreCheckpoint(checkpoint)
  play();refresh()
 }
 return {capture,picture,begin,play,pause(){state='pause';keys={};buffered=0;stopAudio()},press(c){keys[c]=true;if(c==='Space')buffered=.18},release(c){delete keys[c]},jump(){if(!wait)buffered=.18},mode:()=>mode}
 
 }
-home();
+openJourney();
 </script><!-- 
 Copyright © 2010-2023 three.js authors
 
